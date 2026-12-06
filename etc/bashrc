@@ -34,12 +34,29 @@ for _root_cd_parent in "${STUFF-}" "${CODE-}" "${LEAN-}" "${DOCUMENTS-}" "${PIN-
 done
 unset _root_cd_parent
 
-# The lowercase name also matches $HOME/.config/yhwh through CDPATH.
+# Give a name an explicit destination before Bash searches CDPATH.
+declare -gA cd_overrides
+cd_overrides+=(
+    [yhwh]="$ROOT/src/the-third-mountain/YHWH"
+)
+
 cd() {
-    if [ "$#" -eq 1 ] && [ "$1" = yhwh ]; then
-        set -- "$ROOT/src/the-third-mountain/YHWH"
+    if (( $# )) && [[ -n ${CDPATH-} ]]; then
+        local name=${!#} destination
+        name=${name%/}  # Readline adds a slash when it completes a directory.
+        case $name in
+            ''|-*|/*|.|./*|..|../*) ;;
+            *)
+                destination=${cd_overrides[$name]-}
+                if [[ -n $destination ]]; then
+                    set -- "${@:1:$#-1}" "$destination"
+                fi
+                ;;
+        esac
     fi
-    builtin cd "$@"
+
+    builtin cd "$@" || return
+    # Put arbitrary cd hooks here
 }
 
 # Anything with .sh on the end is an importable, not an executable.
@@ -100,6 +117,3 @@ complete -o filenames -F _import_complete import
 
 # Make sure we can edit this file from anywhere.
 alias brcr='${EDITOR:-vi} "$ROOT/etc/bashrc" && source "$ROOT/etc/bashrc"'
-
-# Are we ready to abandon c? :D
-# alias c=cd
