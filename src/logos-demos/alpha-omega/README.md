@@ -5,8 +5,8 @@ The Nameless · 0x0A P.A.
 | Target | Output |
 | --- | --- |
 | `make website` | `dist/index.html` |
-| `make serve` | Local preview at `http://127.0.0.1:8000/` |
-| `make book` | `build/alpha-omega.pdf` |
+| `make serve` | Local preview at `http://127.0.0.1:8430/` |
+| `make pdf` | `build/alpha-omega.pdf` |
 | `make ebook` | `build/alpha-omega.epub` |
 | `make dict` | `etc/dict/` |
 | `make check` | Validate term definitions and reading references |
