@@ -17,9 +17,9 @@
 !/src/the-old-books/seneh-nahas-hasen/
 !/src/thedynamiclinker/
 /src/thedynamiclinker/*
-!/src/thedynamiclinker/humans-science-nature/
+!/src/thedynamiclinker/human-says-nonsense/
 /src/*/*/__pycache__/
 /src/*/*/index.html
 /src/*/*/sources.html
 /src/logos-demos/alpha-omega/witnesses.html
-/src/thedynamiclinker/humans-science-nature/dist/
+/src/thedynamiclinker/human-says-nonsense/dist/
