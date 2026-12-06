@@ -23,6 +23,64 @@ else
     unset _root_prefixes
 fi
 
+if ! declare -F c p o >/dev/null; then
+    _root_dirs_lib="${EXEC:-$HOME/src/exec}/lib/bash"
+    if [[ ! -r $_root_dirs_lib/dirs.sh ]]; then
+        _root_dirs_lib="$ROOT/src/thedynamiclinker/exec/lib/bash"
+    fi
+    PATH="$_root_dirs_lib:$PATH" source "$_root_dirs_lib/dirs.sh"
+    unset _root_dirs_lib
+fi
+
+declare -gA dirs _root_dir_paths
+exclude_orgs=(yhwhs-sacred-landfill)
+exclude_repos=()
+
+_root_load_dirs() {
+    local org repo name key excluded gits_bin=gits
+    local -a gits_args=(-l -C "$ROOT")
+    local -A paths=([root]="$ROOT")
+
+    for excluded in "${exclude_orgs[@]}"; do
+        gits_args+=(-x "src/$excluded")
+    done
+    while IFS= read -r org; do
+        [[ -d $ROOT/src/$org ]] || continue
+        for excluded in "${exclude_orgs[@]}"; do
+            [[ $org == "$excluded" ]] && continue 2
+        done
+        paths[$org]="$ROOT/src/$org"
+    done < <(command ls -1 -- "$ROOT/src")
+
+    if ! command -v gits >/dev/null; then
+        gits_bin="${EXEC:-$HOME/src/exec}/bin/gits"
+    fi
+    while IFS= read -r repo; do
+        [[ $repo == "$ROOT/"* ]] || continue
+        key=${repo#"$ROOT/"}
+        key=${key#src/}
+        name=${repo##*/}
+        for excluded in "${exclude_repos[@]}"; do
+            [[ $name == "$excluded" || $key == "$excluded" ]] && continue 2
+        done
+        # Keep the first short name when two repos share one.
+        [[ ${paths[$key]+x} ]] || paths[$key]=$repo
+        [[ ${paths[$name]+x} ]] || paths[$name]=$repo
+    done < <("$gits_bin" "${gits_args[@]}" </dev/null)
+
+    for key in "${!_root_dir_paths[@]}"; do
+        if [[ ${dirs[$key]-} == "${_root_dir_paths[$key]}" ]]; then
+            unset 'dirs[$key]'
+        fi
+    done
+    _root_dir_paths=()
+    for key in "${!paths[@]}"; do
+        dirs[$key]=${paths[$key]}
+        _root_dir_paths[$key]=${paths[$key]}
+    done
+}
+_root_load_dirs
+
 # Anything with .sh on the end is an importable, not an executable.
 _import_files() (
     unset GLOBIGNORE
