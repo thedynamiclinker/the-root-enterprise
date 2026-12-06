@@ -5,6 +5,7 @@ The Nameless · 0x0A P.A.
 | Target | Output |
 | --- | --- |
 | `make website` | `dist/index.html` |
+| `make serve` | Local preview at `http://127.0.0.1:8000/` |
 | `make book` | `build/humans-science-nature.pdf` |
 | `make ebook` | `build/humans-science-nature.epub` |
 | `make dict` | `etc/dict/` |
@@ -19,3 +20,5 @@ Open the generated `etc/dict` as a folder root in YHWH. Each extensionless note 
 `etc/imports` and the shared build tools are snapshots distributed with this edition. In the multi-repo workspace, refresh them using `make sync` from Alpha Omega. The edition's own reading and definitions stay in its local `etc`.
 
 The website builds all seven readers into the same offline bundle. Its six entrance readings live in `etc/reading.txt`, and the portal layout lives in `src/portal.py` and `src/portal.css`.
+
+Run `make serve PORT=8080` to use a different port. Press Ctrl+C to stop the server.
