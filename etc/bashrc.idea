@@ -1,0 +1,138 @@
+# root/etc/bashrc
+# The Root Enterprise's custom ~/.bashrc. Woot!
+
+# AGENT:
+#
+# Look in
+# ~/src/exec/lib/bash/paths.sh
+# Copy those functions into this file, we're going to generalize them
+# in order to solve some...
+
+# PROBLEMS WITH THE SHELL THAT PREVENT MOST DEVS FROM LEARNING IT
+# FOR SOME GODDAMN REASON I WILL NEVER UNDERSTAND BUT WE'RE GONNA
+# FIX THAT ONCE AND FOR ALL GODDAMMIT AMEN ok let's go...
+
+# We need a function that can be used *inside shell files*
+# to refer to "this file" and it needs to work whether the
+# file is being *executed* OR *sourced*! That's not hard,
+# we already do it in our die macro in ~/src/exec iirc so
+# define a function called `cwf` and make it return the
+# current working file (e.g., $0) if executing, and the
+# equivalent of ${BASH_SOURCE[0]} if being sourced, and
+# /dev/stdin (or maybe the output of the $(tty) command
+# if run interactively at a terminal, whatever's the most
+# principled and substitutable in other contexts, so...
+
+# Then we need to be able to type things like
+# up .git           # meaning all the parent dirs that contain a .git in them (linearly ordered)
+# dn bin            # meaning all the child dirs that contain a bin in them (variable orders)
+# up bin lib etc    # meaning all the parent dirs that contain a bin lib and etc in them (roughly, all the prefixes)
+# up bin lib etc --from $path   # self explanatory
+
+# these should all be shell functions, not executables.
+
+# so, that would simplify this
+export ROOT="$(dirname "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")")"
+
+# and this, which is just saying "this file is in a prefix, add that prefix's bin to $PATH"
+export PATH="${ROOT}/bin:${ROOT}/lib/bash:${PATH}"
+
+# prefixes in my generalized sense: are a thing with a bin lib etc, roughly
+# prefixes in my generalized sense: belong to roughly two types: src and dst
+# a src prefix is like a repo with a bin lib and etc
+# a dst prefix is somewhere that is or SHOULD have
+#   its bin in $PATH
+#   its lib in $LD_LIBRARY_PATH
+#   its lib/python*/ in $PYTHONPATH
+#   its usr/share/man in $MANPATH, or share/man in $MANPATH, which is ugly so let's say instead...
+#   its etc/man in $MANPATH
+#
+#   ALL THESE PROBLEMS ARE SOLVABLE WITH SIMPLE SHELL FUNCTIONS!
+#   We're gonna write those shell functions
+
+#   AGENTS: Write them for me in this file and then move my comments
+#   around (deleting this note to you) in biblical redactor style
+#   without adding much text except glue prose to mine, but keep
+#   mine as the skeleton or holy text to treat as 'the thing to
+#   edit 90% just by moving sentences around. got it? good)
+
+# Now, we need a default dst prefix to install stuff to,
+# since everyone is afraid and spent the last decade plus
+# moving into "virtual" environments and neglecting the
+# damn physical one. Let's call it $PREFIX like everyone
+# else (i.e., ./configure (i.e., autoconf)) does.
+# also fuck ~/.local, it's a ghost town, let's do...
+
+export PREFIX="$HOME/.global"
+
+# we need functions like this
+# add_prefix "$PREFIX"
+
+# adding a prefix automatically adds a configurable set of
+# 1. dirs in that prefix's root
+#    to
+# 2. paths in the shell's environment
+
+# for example
+
+add_to_path "$PREFIX/bin"               # add an alias for this function called add_to_bin_path, gotta teach people things
+add_to_man_path "$PREFIX/usr/share/man" # or rather, etc/man, gotta teach people things
+add_to_ld_library_path "$PREFIX/lib"    # make this function an alias for a more primitive 'add_to_lib_path'
+
+# in other words, after a minor refactor,
+# these just become the nearly trivial
+
+#add_to_bin_path "$PREFIX/bin"
+#add_to_etc_path "$PREFIX/etc"
+#add_to_lib_path "$PREFIX/lib"
+
+# at which point we realize we also
+# need to define an abbreviation...
+
+# add_prefix "$PREFIX"
+#
+# or if you prefer
+#
+# add_world
+#
+# a world (distro) is a bunch of places (dirs) and things (files)
+# a place (dir) can have many different arch'es (architectures)
+# a place (dir) by default has no arch (its an an-arch-ic place)
+# a place (dir) with the 'civ' arch is what we call a generalized prefix (civilized)
+# a place (dir) with the 'civ' arch has a bin lib etc, and that's the only requirement
+# a place (dir) with the 'civ' arch can be a 'destination' (dst) or a 'source' (src)
+# a place (dir) with the 'civ' arch that is a src has a bin lib etc and its for source code, so it has a .git
+# a place (dir) with the 'civ' arch that is a dst has a bin lib etc and its for installing things, its a destination, so its things (bin lib etc) go in various paths
+# ... you can *find* things in a dst. a dst is like a big city.
+# ... you can *make* things in a src. a src is like a small startup.
+# so, that's all we need. no new *real* concepts that didn't already exist if you've ever done linux from scratch.
+# we just needed some names, and some conventions, and some shell functions to manage those named things in a conventional way
+# now...
+
+######################
+### the dirs array ###
+### ============== ###
+### places w names ###
+######################
+
+declare -A dirs
+
+dirs+=(
+    [root]="${ROOT}"
+    [root/bin]="${ROOT}/bin"
+    [root/lib]="${ROOT}/lib"
+    [root/etc]="${ROOT}/etc"
+)
+
+###############
+### EXODUS! ###
+###############
+
+cd() {
+    builtin cd "$@" || return
+    # Put arbitrary cd hooks here
+}
+
+# make sure we can edit this file from anywhere
+alias brcr="$EDITOR $ROOT/etc/bashrc && source $ROOT/etc/bashrc"    # this should be easier
+

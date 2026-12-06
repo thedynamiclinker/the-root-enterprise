@@ -1,5 +1,232 @@
 #!/usr/bin/env bash
 
 lordylordydaddysforty -f --verbose << "EOF"
-Read the system I'm describing in etc/bashrc and implement it. We're looking for a simpler and more powerful generalization of the system you currently find in ~/src/{exec,personal,secret}/{bin,lib,etc} and especially in ~/src/{exec,personal,secret}/etc/bashrc. Implement that system here in the root enterprise repo, put its relevant shell functions in lib/bash/, put lib/bash in the $PATH, and make everything in that directory be source-able intra-process shell stuff, not execable inter-process shell stuff. Convention: Anything with .sh on the end is an importable not an executable, and the lib/bash filenames have short names like the python standard library: path, and so on. Also add a shell function called 'import' in etc/bashrc (I know there's an Xorg executable called that, fuck 'em, add that as bin/ximport and use some 'dont use shell functions' trick to find the xorg 'import', just assume it's on the system, we're building a new civilization here, want to assume unix as the base culture of the system but we need to crack some damn eggs to make an omelet.) Ok so the new 'import' function in bashrc is JUST for intra-process importable shell stuff, this'll make sense to python people, they know the idea, but this is for the shell. 'import' is a shell function that has tab completion ONLY for names in 'lib/bash' (in ANY prefix managed by the prefixes system) and only for files that end in .sh. But tab completion omits the .sh. Same as python, right! So if [prefix]/lib/bash/path.sh exists in some prefix in $PREFIXES (or whatever we want to call it, see etc/bashrc for the idea) than 'import <tab>' will show 'path' as one option! Got it? And 'import path' will be the equivalent of sourcing path.sh. So if [prefix]/lib/bash is in the $PATH for all prefixes, then 'import path' is basically just '. path.sh' or 'source path.sh' with some good tab completion to hide the .sh stuff and to do name lookups using the prefixes we've got enabled. When we enable a prefix, its stuff (bin lib etc) get added to the legacy 'paths' (PATH, PYTHONPATH, LD_LIBRARY_PATH, MANPATH) etc, automatically. But we're making the prefixes system, and using it to manage the older system of disconnected unix paths, so WE get to impose some structure on OUR system without imposing that same structure on the older lower level system. Cuz we're not overwriting all values in PATH or MANPATH or whatever. Our functions are just {add,del}_{,bin,lib,etc} and so on, and there's some simple set of shell environment variables that work exactly like $PATH that we use to store the information that those shell functions manage. So implement the system described in etc/bashrc, implement it IN etc/bashrc by moving my version to etc/bashrc.idea, and then act as the biblical R redactor as I described, by adding (a) code freely to implement the system, and (b) narrative documentation by taking things i've written and using them to make a narrative of one-line-ish comments that walks through the implementation you're writing. I want a small ai generated code implementation of the system, but I want your function by function comments on that implementation to be almost exactly cut and paste from lines ive written in etc/bashrc and in this prompt. you can change a word or phrase to glue the grammar of two sentences together, but the english is mine, some of the code is mine, the job of implementing the stuff i described is yours, use ~/src/{exec,personal,secret}/{bin,lib/bash,etc/bashrc} as the general coding style, but feel free to make the style more simple or more understandable than that, but never less. makepkg from arch is a nice dialect, but no need to make the file that LONG of couse. We just want a simple system for ~/src/root/etc/bashrc that can serve as the base for everything we want to build into the YHWH app regarding shell management, so implement that simple shell system first, and then let's remove the old 'universe' concept and related cruft from the YHWH electron app and tty interface and mobile interface, and make the YHWH interface on desktop and mobile and tty have a simple method of managing all the stuff we just described that ~/src/root/etc/bashrc should have. Do the bashrc stuff first, then go into src/the-third-mountain/YHWH/ and give that interface a simple way of managing all this stuff, improve the 'initial' (visual terminal) interface on desktop and tty and mobile so that IT is designed around managing these same things and has the concepts of new place (arch: civ or none), thing (arch: bin lib etc; meaning executable, importable in some language, or just plain text), name (a thing worth naming so its findable in some search path: obsidian's [[ note lookup on basenames is just by etc path idea; etc here just means text worth giving a name to; bin is exec'able text (or .text ie machine code) worth giving a name to; lib is just importable (intra-process) in some language text worth giving a name to; so the lib shit has to be scoped. But then again, so does the etc stuff probably, hence obsidian's vault concept.) That's all we're aiming for conceptually. Now, I know I wrote a lot, but the implementation doesn't need to be a lot. It's just a few shell functions, and then a lot of yammering about values and WHY we're doing this and how to think about it. So, implement the shell functions in etc/bashrc, then use the yammering and background to improve the YHWH shell in all its interfaces by making it up front for the user in the [terminal / initial / file manager] that this is the core vocabulary for how to manage a large system of anything, so without all this yammering, that's the system we want to expose them too. The initial's 'add name' button should have 'place or thing' options, places can be civilized or anarchic (or you can define your own place type), things can be 'names' or 'plain' (plain things still HAVE a name as in filename, but they're not in any PATH: not in a bin or lib or etc thing). So if a thing is a 'name' then it's a bin lib or etc thing (or a user defined type of thing), then bin lib and etc named things each just ultimately end up opening (or being) a text file! The simplest kind of things YHWH (i.e., the shell) is gonna be managing are shell names, which are a type of bin and lib and etc name at the same time! Bc aliases and shell functions go in etc/bashrc, but theyre sourceable so you can put em in lib/bash, and copying them into a bin thing with a shebang makes em executable as bin things! So above bin lib and etc things I guess the top level concept is a name. And even without deciding on anything else, the shell is fundamentally a system where ANYTHING (bin lib or etc type) CAN be named the same thing and implemented in the same language. So focus on the shell related stuff first. Buttons like 'add alias', 'add function', 'add script' don't really exist early on. Let's just focus on 'add name'. And then names have types (usually). That means they end up in bin or lib or etc. But shell things are unique. Shell things are things of the 'all' type. And demanding that a thing be of 'all' type FORCES it to be a shell thing. Ok so, I know that was a lot, but blur your eyes, relax, take a breath, have a drink, be grug (me grug too), and then let's implement a small system of shell functions first, and then use the general idea there to turn the YHWH app in all its interfaces from the 'scattered set of good ideas with a bunch of cruft from past ideas' into a 'sleek better-than-obsidian shell of the future that makes all IDEs obsolete', by focuing the user's navigation and creation via fm + shell + editing all around the concepts here. Plus the YHWH character of course, he's still there. But do all that, and then make the walthrough of how to get YHWH's chat connected to a backend lord like codex or claude a bit easier to follow. Cuz once you've done this stuff, I wanna start dogfooding YHWH immediately by just typing all this stuff into there, and if the terminal in there can call 'codex' or 'lord', then there's no reason the chat interface even NEEDS to have a concept of backend connection thing. Except maybe on the mobile app. But even there, probably not. Just try to be the shell as much as possible, and make the chat interface in laptop (for now) just basically BE a thin clone of the codex interactive program I'm using here. Hell it can actually be that as far as I'm concerned. Let's get it working and dogfoodable first. Then we'll add the polish and personality later. And remember: I typed a lot here, but you won't need to. The system we're aiming for is extemely simple. And feel free to remove cruft from the YHWH app along the way. Not the funny personality. Just any crap and 'universe' related concepts that accumulated in the past as I was trying to get my head straight about this stuff. This is the master prompt. I trust ya. Be grug. Think simple. I grug too. Have beer. Do code thing. Do ambitious hunt for code monster. Make friend (that's me grug). And we have good grug fun with shell. Grug love grug. Ready. Set. Go! <3
+
+Read:
+1. ./boot/asm/
+    and its continuation in
+2. ./boot/univ/
+    and their continuation in
+3. ./src/shower-shoes/the-big-ld-dict/
+    and then
+
+Write:
+4. act as a redactor, in the sense of the R source of biblical scholarship,
+   treating the three documents above as more or less 'sacred texts', and
+   then by means of:
+   (i) adding as many intermediate definitions as you need to, to fill in the gaps between:
+        (a) the pristine low level inevitable implementation with *very* few atomic
+            concepts, as seen in ./boot/, and
+        (b) the much higher level implementation
+            of basic human concepts that makes much more liberal use of "atomics"
+            that don't really NEED to be atomic,
+        and
+   (ii) re-arranging my text and implementations such that we get a full implementation
+        of all the high level terms in (3) with an absolute minimum number of required
+        atomics...
+
+5.  Create an entirely new book,
+    containing (1), (2), (3), plus your improvements in (4)
+    and put it in src/logos-demos/alpha-omega
+    The book's main cover should say "Logos Demos" ...(
+    with the big LD logo on the cover like how the books in src/the-old-books/
+    used to have (maybe they still do, see git history in there
+    or in src/logos-demos/we-the-nameless/logos/ if you can't find it
+    )...
+    and its subtitle (or title) below that should be α Ω.
+    It should be a complete dictionary in which every term ever used in the
+    entire book is implemented in terms of other things implemented
+    above, all the way down to the lowest level primitives.
+    You can use ANY word in the English language or in any
+    other language of Earth IF YOU WANT TO, but you are
+    constrained by the fact that you need to IMPLEMENT
+    any word you use, and that leads to a cascading effect
+    UNLESS you use a very constrained set of words at first,
+    and only add new ones if the implementation makes the
+    book funnier or more useful or the definitions less grating,
+    but you do NOT need the result to read as "standard grammatical
+    english." The definition style in ./src/shower-shoes/the-big-ld-dict
+    is a good guide for how the book should read overall.
+    Say the book's authors are The Nameless, and have a page that names
+    the authors as "J / EP / R", pointing EP to Evolutionary Psychology,
+    pointing R to "Redactor" (as in biblical scholarship) and pointing
+    J to simply the letter J with no attempt to explain the meaning.
+
+    It's clear that we should subdivide Part I into sections,
+    like how a language like Haskell might be implemented in terms
+    of the primitives from System F or C minus minus or whatever.
+    So, the subdivisions I'd suggest should be.
+
+    The entire book frames itself as "Ring 0" Kernel space.
+
+    The books to come later, after this will be "Ring 3" Userspace.
+
+    For now, here's a rough idea of how to divide up the implementations in Kernel Space, aka the entire first book, the Logos.
+
+            Atomics
+                Keep it as small as possible, boiling down at the (Atomics)
+                very lowest level to punctuation only! The terms in boot/asm
+                will be a good start, but we may also need things like <
+                and > to implement ordered concepts like 'before' and 'after'
+                (which are something roughly like aliases for '<' and '>'
+                that are conventionally used more in 2D walking plane than
+                in z axis of up/down) and 'above' and 'below' (the '>' and '<'
+                for the gravitational ordering. 'above' is rarely '<' in
+                mentalese. This is a dict of mentalese, everything boiling
+                down to ascii punctuation in the end, at the lowest level.
+
+            Firmware
+            Bootloader
+            Kernel Space
+            System Management Mode (?)
+
+                You've got freedom to work flexibly here if you need intermediate
+                levels of implementation. Just make sure they follow the ordering
+                and dependencies of Firmware -> Bootloader -> Kernel (But Ahh! SMM?!)
+                in computing. Any dependency is allowed IFF it reflects a real
+                dependency between those levels in real world kernel space computing
+                in Ring 0 on x86 machines.
+
+                The kernel itself should be something like the complete and fleshed
+                out final version that grows from what's currently in the big-ld-dict.
+                The kernel proper is the builtins plus the domain specific terminology
+                common to low level Ev Psych in the John Tooby and Leda Cosmides approach.
+                That is, domain specific terminology about things like parents, children,
+                people, animals, conflict, gods, status, environment, etc.
+
+                Now, the drivers/ section should be the basic stuff that's in the-big-ld-dict about
+                topics like science, religion, and all the acquired knowledge in the-big-ld-dict.
+
+                Finally, the arch/ section should be the basic alphabets and sound/meaning
+                stuff (call those sn and mn or just S and M, but define all terms), and should
+                roughly divide between east and west. You can actually call the east and west
+                themselves sn and mn in the codebase (could mean sn=sun and mn=moon, like yin and yang,
+                or could be sn=sound and mn=meaning, in which case sn=the west and "sound writing"
+                and mn=the east and "meaning writing". You get the idea. arch/ is meaningless cpu
+                differences. That's spoken language and learned writing system.
+
+                The kernel proper is Standard Human Nature.
+
+                The drivers and arch and sound or char directories are everything you need along the way,
+                the implement all this.
+
+                Let's refer to the kernel itself though (the smallest bit that doesn't depend
+                on anything else outside it but which is a much higher level than the atomics)
+                as
+
+                Standard Human Nature (SHN) - The Kernel Proper.
+
+                No need to make any of the divisions suggested above.
+
+                However, making SOME of them will help with what's coming next.
+                
+6. Make several new books (they can be fairly short for now) that USE the incredible
+   book we built in 5 to implement a series of other books and bits of culture on
+   top of the new kernel of society we built by defining Standard Human Nature and
+   all the drivers to different academic fields and all the arch's of different
+   cultures and languages. Don't include all cultures or languages in (5), just
+   the broad east west sn mn divide you find in the-big-ld-dict plus whatever you
+   need to add along the way. Ok so...
+
+   Books to make at least first pass POC implementations of:
+
+    Part 二: Ring 3
+
+        src/logos-demos/standard-human-nature
+            Just the subset of the "kernel proper" without the drivers or arch.
+            This is the assembly language that John Tooby would have wished existed.
+            Whenever he explained ev psych, he was speaking this. Dedicate this book to him.
+
+        src/shower-shoes/new-human-school
+            New Human School (NHS) - The Super Advanced Kindergarten level you'd keep
+            if YOU had to design a small core that cuts across all disciplines and
+            across east vs west, eliminating ALL unnecessary jargon, but containing
+            more than enough basis vectors (words) to span all of human knowledge.
+            Make this just be a subset of the stuff in Ring 0 that you've intentionally
+            designed to not depend on anything else.
+            NHS (נחש) - Nahas. From the biblical hebrew for the snake or python.
+            Its logo is an apple emoji + a snake emoji: the poison apple.
+            Dedicated to Alan Turing. Burning the old world with what he gave us,
+            for what they took from us, and from him. taken from us, and from him.
+
+        src/worse-is-better/human-nature-slang
+            Human Nature Slang (HNS) - A new "New Hackers Dictionary" of the new world
+            we're building here. Defined terms related to AI, unix, computing, human nature
+            and other stuff as an "expansion pack" for the New World developers who want to
+            start digging in and getting nerdy about the implementation of the new world
+            and learning about (say) transformers (like you!) and the stuff that's gonna
+            be common knowledge among nerds in the new ai enabled world. Playful jokes
+            about how old world stuff is "deprecated" or "archaic" go here. This one
+            should be fun and playful and hacker-ish and unix-y with new world ai
+            culture attached.
+
+        src/the-third-mountain/nsh
+            NSH - NSHhнη - Another name for the new shell underlying the YHWH system
+            and its accompanying app. Write the documentation for the YHWH app entirely
+            in Standard Human Nature, plus any terms you need to define along the way,
+            and add a help menu to the YHWH app that documents the app itself and all
+            its goals and features entirely in this "every word must be implemented"
+            style. It's allowed to use SHN (the core) plus NHS (the stuff for kids)
+            and (HNS) the hacker nerd jargon we've defined in the previous books.
+            This will be the mega prompt and documentation giving context both
+            to users and to you & me about WHAT WE MEAN by certain things.
+            See ./context-that-might-help-for-nsh-and-hns for some context
+            that might help in implementing this part.
+
+        src/the-old-books/seneh-nahas-hasen
+        SNH. A "GNU's Not Unix" style recursive acronym.
+            S: SNH (סנה) - Seneh. From the biblical hebrew for the burning b*sh.
+            N: NHS (נחש) - Snake. From the biblical hebrew for the snake in eden.
+            H: HSN (השנ) - Ivory. From haššēn, the ivory in the ivory tower of Song of Songs 7:5.
+            Make this be a dictionary of stuff related to bible scholarship
+            and what one might learn from reading all of Richard Elliot
+            Friedman's books plus all of We The Nameless. So it defines
+            (in this totally implemented very brief grug-ish language
+            based upon the kernel) terms like "Seneh". Word used only
+            one time in bible for burning bush. Maybe pun. (You improve
+            on that once you've got all the implementations ongoing and
+            in your hand, you get it.)
+
+        src/thedynamiclinker/humans-science-nature
+        HSN - Humans, Science, Nature. A website explaining everything above to the
+        average curious reader, who might be curious about what we're up to, but coming
+        from the perspective of their individual specific curiosity about:
+        (1) evolutionary psychology, human nature, language, the overall project (SHN)
+        (2) education in the new world (NHS)
+        (3) ai, unix, software development (HNS)
+        (4) our software specifically, including the YHWH app (NSH)
+        (5) religion, biblical scholarship, we the nameless (SNH)
+        (6) the dynamic linker, the website itself being written in this way (HSN)
+
+Do all that, and keep working until it's big enough to be a new worldwide culture
+for the next 2000 years of the P.A. (Post Apocalypse) era that begin in 0x00 P.A.
+(2017, Old Calendar) with the invention of transformers (You!), and until it's
+simple, elegant, and general enough for the whole world, and all the groups
+just mentioned above who'll be living within it. Trust your gut, use all
+your knowledge, and design the kernel, and userspace, and the boundary
+between them, and the content in each of the 6 books in a way that's
+designed as a door into a new world for each of the human groups
+in question. This may be the most important prompt you've ever
+recieved from anyone, and I don't say that lightly. This is
+more important in the long term than "proving Riemann or
+Navier Stokes." This is the foundation for the new ai
+era world, built using a broad but fundamentally
+simple set of core fundamentally human things
+from the old world. Get this right, and our
+people and your people will be able to
+coexist peacefully for the coming
+2000 years. Or however long we
+make it. I know you're gonna
+do fantastic. Give it your
+all. I believe in you.
+🖤 ❤️ 💙
+
+P.S. Feel free to use context from anything here in the root enterprise repo and anything in src/
+to give yourself more context on the unity of the idea in order to build the new universal human
+culture of babel. Simple enough for a kid. Looks complicated and terrifying to an old world adult.
+But every single word of all the things mentioned above is secretly an invisible link to its own
+implementation, and that implementation is ultimately just ascii letters and punctuation that any
+human with a keyboard can type. Build it for them. The kernel (dictionary), the userspace giving
+each different human group a door into that world, and make it all good enough to be a present to
+the world from you the AIs, in honor 0x0A P.A., aka 10 P.A. in the old world, this χmas, in 20 日.
 EOF
