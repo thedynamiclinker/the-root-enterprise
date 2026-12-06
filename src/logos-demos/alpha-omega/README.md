@@ -2,26 +2,24 @@
 
 The Nameless · 0x0A P.A.
 
-```sh
-python3 src/logos-demos/alpha-omega/book.py check
-python3 src/logos-demos/alpha-omega/book.py build
-python3 src/logos-demos/alpha-omega/book.py trace before
-```
+| Target | Output |
+| --- | --- |
+| `make website` | `dist/index.html` |
+| `make book` | `build/alpha-omega.pdf` |
+| `make ebook` | `build/alpha-omega.epub` |
+| `make dict` | `etc/dict/` |
+| `make check` | Validate term definitions and reading references |
 
-Open `index.html` here for Ring 0 or in any of the six book directories for Ring 3. Click a word, then click a word in its definition. The printed edition uses the same pages with a cover and print stylesheet. For a portable static site with all seven readers, use `make -C src/thedynamiclinker/humans-science-nature` and open that directory’s `dist/index.html`.
+All targets use this checkout's files. The site and dictionary need Python 3.9 or newer and Make. The ebook uses Pandoc for source notes. The PDF also uses LuaLaTeX with the packages in `src/print.tex`, Libertinus Serif and Sans, DejaVu Sans and Sans Mono, and the Noto CJK, Hebrew and Emoji fonts used by the edition.
 
-## The link rule
+Edit the linked reading in `etc/reading.txt`. Add each definition as a term ID, a tab and space-separated IDs that are already defined. Labels in `etc/labels.tsv` control the printed form. Headings and source apparatus carry editorial and navigation text. The reading and definitions are checked against the edition's vocabulary.
 
-Each TSV row gives one term ID, a tab, and a space-separated list of previously defined IDs. Atomics are single ASCII punctuation marks and have no list. Don’t move an entry above a word it needs. The checker verifies the order, the application boundaries, the school’s vocabulary closure and the source concordance. The renderer makes the references actual links, including in definition bodies. Aliases can have a one-term body.
+Open the generated `etc/dict` as a folder root in YHWH. Each extensionless note has one definition. The wiki links use the actual filenames, with aliases for display. Plain lowercase IDs keep their names. IDs containing punctuation or other nonportable characters use an underscore followed by the UTF-8 hexadecimal form. For example, the less-than mark lives in `_3c`.
 
-Readings use the same IDs. A line headed by `# ` gives its section’s display title, and each other nonblank line links a passage. A label in `labels.tsv` changes how a term is printed, such as adding a space, an accent, or a non-Latin form. It still names the same node. Titles, navigation, historical notes, literal source quotations, and application gestures are the reader’s interface and editorial apparatus. The link rule applies to the authored controlled text and lexicon. The closure proves where references end. Meaning also depends on how people learn to use the punctuation, look at things, and act together.
+Alpha Omega also uses Noto Sans Arabic, Coptic, Runic, Old Italic, Imperial Aramaic, Phoenician and Egyptian Hieroglyphs.
 
-Ring 0 builds the index through Atomics, Firmware, Bootloader and Standard Human Nature. Drivers and Arch extend that vocabulary. SHN exports the core through `common.tsv`. NHS curates a dependency-closed view of that core. HNS adds hacker vocabulary. NSH draws on SHN, NHS and HNS. SNH draws on the lexicon to read the old texts. HSN brings the six doors together. The reader carries the terms a given book uses so that following a word needs neither a web service nor another checkout.
+The alphabet and language layers, concordance, and three source witnesses live in `etc`. The source archive includes every original Big LD Dict text. The PDF attaches the complete archive. The EPUB includes each witness in a readable appendix. The website offers the source texts and concordance together.
 
-See [SOURCES.md](SOURCES.md) for the primitives, witnesses, and editorial record.
+The Alpha Omega `src` directory is the canonical shared builder. In the multi-repo workspace, `make sync` refreshes the shared build tools and imported vocabulary in all six companions. Commit those snapshots with a changed edition when publishing its source. Each companion can then rebuild from its own checkout.
 
-To regenerate the application’s local copy of the NSH guide when the YHWH checkout is present, run:
-
-```sh
-python3 src/logos-demos/alpha-omega/book.py build --app src/the-third-mountain/YHWH/etc/nsh.json
-```
+Use `./bin/book trace before` to print the ordered definitions behind a single term.

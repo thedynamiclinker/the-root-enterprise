@@ -14,8 +14,8 @@ import sys
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 
-ROOT = Path(__file__).resolve().parents[3]
-ALPHA = ROOT / "src/logos-demos/alpha-omega"
+PROJECT = Path(__file__).resolve().parents[1]
+SOURCE = PROJECT / "src"
 
 
 @dataclass(frozen=True)
@@ -26,11 +26,6 @@ class Book:
     short: str
     mark: str
     dedication: str = ""
-
-    @property
-    def source(self):
-        return ROOT / "src" / self.path
-
 
 BOOKS = (
     Book("alpha", "logos-demos/alpha-omega", "Logos Demos", "α Ω", "α Ω"),
@@ -44,6 +39,11 @@ BOOKS = (
     Book("hsn", "thedynamiclinker/humans-science-nature", "Humans, Science, Nature", "HSN", "⋮"),
 )
 BOOK = {book.key: book for book in BOOKS}
+IMPORTS = {
+    "alpha": (), "shn": ("alpha",), "nhs": ("alpha",),
+    "hns": ("alpha",), "nsh": ("alpha", "hns"), "snh": ("alpha",),
+    "hsn": ("alpha", "shn", "nhs", "hns", "nsh", "snh"),
+}
 LAYERS = (
     ("atomics", "Atomics"), ("firmware", "Firmware"), ("bootloader", "Bootloader"),
     ("shn", "Standard Human Nature · Kernel Proper"), ("common", "Common words"),
@@ -52,6 +52,8 @@ LAYERS = (
 CORE = tuple(layer for layer, _ in LAYERS[:5])
 TERM_ID = re.compile(r"[^\s#\x00-\x1f\x7f]+")
 VERSION = "0x0A P.A."
+ASSETS = ("book.css", "reader.js")
+WITNESS_FILES = ("concordance.tsv", "witnesses/asm", "witnesses/univ", "witnesses/big-ld-dict.json.gz")
 
 
 class BookError(ValueError):
@@ -68,7 +70,7 @@ class Term:
 def lines(path):
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if line.strip() and not line.lstrip().startswith("# "):
-            yield f"{path.relative_to(ROOT)}:{number}", line
+            yield f"{path}:{number}", line
 
 
 def pairs(path):
@@ -86,41 +88,47 @@ def check_tokens(tokens, allowed, site):
 
 
 class Lexicon:
-    def __init__(self):
+    def __init__(self, sources, readers):
+        self.sources = sources
         self.terms = {}
         self.labels = {}
         self.layers = {}
         self.chapters = {}
         self.views = {}
         for layer, _ in LAYERS:
-            path = ALPHA / f"{layer}.tsv"
+            path = sources["alpha"] / f"{layer}.tsv"
             if layer != "common" or path.exists():
                 self.load(path, layer, "alpha", set(self.terms))
-        self.load_labels(ALPHA / "labels.tsv", "alpha")
+        self.load_labels(sources["alpha"] / "labels.tsv", "alpha")
         self.views["alpha"] = set(self.terms)
-        self.chapters["alpha"] = self.reading(BOOK["alpha"], self.views["alpha"], required=False)
+        if "alpha" in readers:
+            self.chapters["alpha"] = self.reading("alpha", self.views["alpha"], required=False)
         core = {word for layer in CORE for word in self.layers.get(layer, ())}
         self.views["shn"] = core
-        self.chapters["shn"] = self.reading(BOOK["shn"], core)
-        exports_path = BOOK["nhs"].source / "exports.txt"
-        exports = {word for _, line in lines(exports_path) for word in line.split()}
-        check_tokens(sorted(exports), core, exports_path.relative_to(ROOT))
-        if not exports:
-            raise BookError("New Human School must export a vocabulary")
-        self.views["nhs"] = self.closure(exports)
-        self.chapters["nhs"] = self.reading(BOOK["nhs"], self.views["nhs"])
+        if "shn" in readers:
+            self.chapters["shn"] = self.reading("shn", core)
+        if "nhs" in readers:
+            exports_path = sources["nhs"] / "exports.txt"
+            exports = {word for _, line in lines(exports_path) for word in line.split()}
+            check_tokens(sorted(exports), core, exports_path)
+            if not exports:
+                raise BookError("New Human School must export a vocabulary")
+            self.views["nhs"] = self.closure(exports)
+            self.chapters["nhs"] = self.reading("nhs", self.views["nhs"])
         for key in ("hns", "nsh", "snh", "hsn"):
+            if key not in sources:
+                continue
             imports = {
                 "hns": core,
                 "nsh": core | set(self.layers.get("hns", ())),
                 "snh": self.views["alpha"],
                 "hsn": set(self.terms),
             }[key].copy()
-            book = BOOK[key]
-            self.load(book.source / "terms.tsv", key, key, imports, required=False)
-            self.load_labels(book.source / "labels.tsv", key)
-            self.chapters[key] = self.reading(book, imports)
-            used = {word for chapter in self.chapters[key] for line in chapter["lines"] for word in line}
+            self.load(sources[key] / "terms.tsv", key, key, imports)
+            self.load_labels(sources[key] / "labels.tsv", key)
+            if key in readers:
+                self.chapters[key] = self.reading(key, imports)
+            used = {word for chapter in self.chapters.get(key, ()) for line in chapter["lines"] for word in line}
             self.views[key] = self.closure(used | set(self.layers.get(key, ())))
 
     def load(self, path, layer, book, allowed, *, required=True):
@@ -141,7 +149,7 @@ class Lexicon:
             allowed.add(key)
             entries.append(key)
         if required and not entries:
-            raise BookError(f"{path.relative_to(ROOT)}: empty layer")
+            raise BookError(f"{path}: empty layer")
 
     def load_labels(self, path, book):
         if not path.exists():
@@ -153,8 +161,8 @@ class Lexicon:
                 raise BookError(f"{site}: repeated or empty label for {key}")
             self.labels[key] = label
 
-    def reading(self, book, allowed, *, required=True):
-        path = book.source / "reading.txt"
+    def reading(self, key, allowed, *, required=True):
+        path = self.sources[key] / "reading.txt"
         if not path.exists() and not required:
             return []
         result = []
@@ -162,7 +170,7 @@ class Lexicon:
             text = text.strip()
             if not text:
                 continue
-            site = f"{path.relative_to(ROOT)}:{number}"
+            site = f"{path}:{number}"
             if text.startswith("# "):
                 result.append({"title": text[2:], "lines": []})
                 continue
@@ -172,7 +180,7 @@ class Lexicon:
             check_tokens(words, allowed, site)
             result[-1]["lines"].append(words)
         if not result or any(not chapter["lines"] for chapter in result):
-            raise BookError(f"{path.relative_to(ROOT)}: every chapter needs a line")
+            raise BookError(f"{path}: every chapter needs a line")
         return result
 
     def closure(self, roots):
@@ -215,10 +223,11 @@ def write(path, content):
 
 class Witnesses:
     def __init__(self, lexicon):
-        with gzip.open(ALPHA / "witnesses/big-ld-dict.json.gz", "rt", encoding="utf-8") as archive:
+        alpha = lexicon.sources["alpha"]
+        with gzip.open(alpha / "witnesses/big-ld-dict.json.gz", "rt", encoding="utf-8") as archive:
             entries = json.load(archive)
         self.texts = {
-            f"boot/{name}": (ALPHA / "witnesses" / name).read_bytes().decode()
+            f"boot/{name}": (alpha / "witnesses" / name).read_bytes().decode()
             for name in ("asm", "univ")
         }
         self.texts.update({f"big-ld-dict/{path}": text for path, text in entries.items()})
@@ -227,12 +236,12 @@ class Witnesses:
         self.boot_lines = {}
         for path, text in list(self.texts.items())[:2]:
             self.boot_lines[path] = text.splitlines()
-        path = ALPHA / "concordance.tsv"
+        path = alpha / "concordance.tsv"
         with path.open(encoding="utf-8") as concordance:
             if concordance.readline().strip() != "source\tterm":
-                raise BookError(f"{path.relative_to(ROOT)}: expected source and term columns")
+                raise BookError(f"{path}: expected source and term columns")
             for i, row in enumerate(concordance, 2):
-                site = f"{path.relative_to(ROOT)}:{i}"
+                site = f"{path}:{i}"
                 source, tab, word = row.rstrip("\r\n").partition("\t")
                 if not tab or word not in lexicon.views["alpha"]:
                     raise BookError(f"{site}: unknown term {word!r}")
@@ -354,11 +363,13 @@ def notes_page(source, title, css):
 
 
 class Reader:
-    def __init__(self, lexicon, witnesses, output):
+    def __init__(self, lexicon, witnesses, output, edition):
         self.lexicon = lexicon
         self.witnesses = witnesses
-        self.folders = {book.key: book.source for book in BOOKS}
-        if output is not None:
+        self.output = output
+        self.home = edition
+        self.folders = {edition: output}
+        if edition == "hsn":
             self.folders = {book.key: output / book.key for book in BOOKS}
             self.folders["hsn"] = output
 
@@ -367,6 +378,9 @@ class Reader:
 
     def page_link(self, start, target):
         return self.relative(start, self.folders[target] / "index.html")
+
+    def asset(self, start, name):
+        return self.relative(start, self.output / name)
 
     def term_link(self, word):
         label = escape(self.lexicon.label(word))
@@ -444,14 +458,14 @@ class Reader:
     def render(self, book):
         key = book.key
         lex = self.lexicon
-        css = self.relative(key, self.folders["alpha"] / "book.css")
-        js = self.relative(key, self.folders["alpha"] / "reader.js")
-        site = self.page_link(key, "hsn")
-        alpha = self.page_link(key, "alpha")
+        css = self.asset(key, "book.css")
+        js = self.asset(key, "reader.js")
+        site = self.page_link(key, self.home)
+        current = {key: ' aria-current="page"'}
         nav = " ".join(
             f'<a href="{self.page_link(key, item.key)}"'
-            f'{" aria-current=\"page\"" if item.key == key else ""}>{escape(item.short)}</a>'
-            for item in BOOKS if item.key != "hsn"
+            f'{current.get(item.key, "")}>{escape(item.short)}</a>'
+            for item in BOOKS if item.key in self.folders
         )
         mark = f'<p class="mark" aria-hidden="true">{escape(book.mark)}</p>'
         if key == "alpha":
@@ -473,30 +487,39 @@ class Reader:
                 f'<a href="#layer-{layer}">{escape(title)}</a>'
                 for layer, title in LAYERS if lex.layers.get(layer)
             ) + ' <a href="#credits">Credits</a>'
-        doors = ""
+        opening = f'<header class="cover">{mark}<div><p class="ring">{ring} <span>{VERSION}</span></p><h1>{escape(book.title)}</h1>{subtitle}{author}{dedication}</div></header>'
+        readings = self.render_readings(book)
+        portal_css = ""
+        toc = f'<nav class="toc" aria-label="On this page">{headings} <a href="#dictionary">Dictionary</a></nav>'
         if key == "hsn":
-            doors = '<nav class="doors" aria-label="Read the books">' + "".join(
-                f'<a href="{self.page_link(key, item.key)}"><span>{escape(item.short)}</span>'
-                f'{escape(item.title)}</a>' for item in BOOKS[:-1]
-            ) + "</nav>"
+            from portal import render_portal
+            opening = ""
+            readings = render_portal(
+                lex.chapters[key], self.passage,
+                lambda target: self.page_link(key, target),
+            )
+            portal_css = '<link rel="stylesheet" href="portal.css">'
+            toc = ""
         display = f"{book.title} · α Ω" if key == "alpha" else book.title
         data = json_text(lex.payload(lex.views[key]))
+        apparatus = self.extras(book)
         return f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(display)}</title>
 <link rel="stylesheet" href="{css}">
+{portal_css}
 <script src="{js}" defer></script>
 <body class="{key}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast"><a href="{site}" class="brand">Humans<span> / </span>Science<span> / </span>Nature</a><nav aria-label="Books">{nav}</nav></header>
+<header class="mast"><a href="{site}" class="brand">{escape(BOOK[self.home].title)}</a><nav aria-label="Books">{nav}</nav></header>
 <main id="main">
-<header class="cover">{mark}<div><p class="ring">{ring} <span>{VERSION}</span></p><h1>{escape(book.title)}</h1>{subtitle}{author}{dedication}</div></header>
-{self.extras(book)}
-{doors}
-<nav class="toc" aria-label="On this page">{headings} <a href="#dictionary">Dictionary</a></nav>
-{self.render_readings(book)}
+{opening}
+{toc}
+{apparatus if key != "hsn" else ""}
+{readings}
+{apparatus if key == "hsn" else ""}
 <section class="dictionary" id="dictionary">
 <h2>Dictionary</h2>
 <label class="filter" hidden>Find a word <input type="search" id="word-search" autocomplete="off"></label>
@@ -504,7 +527,7 @@ class Reader:
 {self.dictionary(book)}
 </section>
 </main>
-<footer><a href="{alpha}">Logos Demos · α Ω</a><a href="{site}">Humans, Science, Nature</a></footer>
+<footer><a href="{site}">{escape(BOOK[self.home].title)}</a></footer>
 <dialog id="definition" aria-labelledby="definition-title">
 <div class="dialog-tools"><button type="button" id="definition-back">Back</button><form method="dialog"><button type="submit">Close</button></form></div>
 <h2 id="definition-title"></h2><p id="definition-body"></p><a id="entry-link">Go to dictionary entry</a>
@@ -515,23 +538,28 @@ class Reader:
 """
 
     def build(self):
-        write(self.folders["alpha"] / "witnesses.html", self.witnesses.render(self.lexicon).encode())
-        for book in BOOKS:
-            write(self.folders[book.key] / "index.html", self.render(book).encode())
+        for key, folder in self.folders.items():
+            book = BOOK[key]
+            write(folder / "index.html", self.render(book).encode())
             notes = self.notes_source(book)
             if notes:
-                css = self.relative(book.key, self.folders["alpha"] / "book.css")
+                css = self.asset(book.key, "book.css")
                 page = notes_page(notes.read_text(encoding="utf-8"), book.title, css)
-                write(self.folders[book.key] / "sources.html", page.encode())
-        for name in ("book.css", "reader.js", "ld.svg", "concordance.tsv",
-                     "witnesses/asm", "witnesses/univ", "witnesses/big-ld-dict.json.gz"):
-            source = ALPHA / name
-            write(self.folders["alpha"] / name, source.read_bytes())
+                write(folder / "sources.html", page.encode())
+        for name in ASSETS:
+            write(self.output / name, (SOURCE / name).read_bytes())
+        if self.home == "hsn":
+            write(self.output / "portal.css", (SOURCE / "portal.css").read_bytes())
+        if self.witnesses:
+            alpha = self.folders["alpha"]
+            html = self.witnesses.render(self.lexicon).replace('href="book.css"', f'href="{self.asset("alpha", "book.css")}"')
+            write(alpha / "witnesses.html", html.encode())
+            write(alpha / "ld.svg", (SOURCE / "ld.svg").read_bytes())
+            for name in WITNESS_FILES:
+                write(alpha / name, (self.lexicon.sources["alpha"] / name).read_bytes())
 
-    @staticmethod
-    def notes_source(book):
-        return next((book.source / name for name in ("SOURCES.md", "sources.md")
-                     if (book.source / name).is_file()), None)
+    def notes_source(self, book):
+        return notes_source(self.lexicon.sources[book.key])
 
 
 def app_export(lexicon):
@@ -540,33 +568,138 @@ def app_export(lexicon):
     return json_text({"chapters": chapters, "terms": lexicon.payload(lexicon.closure(words))}) + "\n"
 
 
+def notes_source(folder):
+    return next((folder / name for name in ("SOURCES.md", "sources.md")
+                 if (folder / name).is_file()), None)
+
+
+def note_name(word):
+    if re.fullmatch(r"[a-z0-9][a-z0-9_-]*", word):
+        return word
+    # Leave punctuation and nonportable characters out of wiki link targets.
+    return "_" + word.encode().hex()
+
+
+def export_dictionary(lexicon, key):
+    folder = PROJECT / "etc/dict"
+    manifest = PROJECT / "build/dict-files.json"
+    view = set(lexicon.views[key])
+    if key not in ("alpha", "nhs", "shn"):
+        view.update(lexicon.views["shn"])
+    names = {word: note_name(word) for word in view}
+
+    def link(word):
+        filename = names[word]
+        label = lexicon.label(word)
+        alias = f"|{label}" if label != filename and not any(c in label for c in "|[]") else ""
+        return f"[[{filename}{alias}]]"
+
+    previous = set(json.loads(manifest.read_text(encoding="utf-8"))) if manifest.is_file() else set()
+    current = set(names.values())
+    if folder.is_symlink():
+        raise BookError(f"dictionary output is a symbolic link: {folder}")
+    if folder.exists():
+        for path in folder.iterdir():
+            if path.is_symlink() or not path.is_file() or path.name not in current | previous:
+                raise BookError(f"unexpected entry in generated dictionary: {path}")
+    for word, entry in lexicon.terms.items():
+        if word in view:
+            body = " ".join(map(link, entry.body)) if entry.body else "∎"
+            write(folder / names[word], f"# {lexicon.label(word)}\n\n{body}\n".encode())
+    for name in previous - current:
+        if note_name(name) == name or re.fullmatch(r"_[a-f0-9]+", name):
+            (folder / name).unlink(missing_ok=True)
+    write(manifest, (json_text(sorted(current)) + "\n").encode())
+    print(f"{len(current)} extensionless entries → {folder}")
+
+
+def sync_projects():
+    workspace = PROJECT.parent.parent
+    projects = {book.key: workspace / book.path for book in BOOKS}
+    for key, project in projects.items():
+        if (project / "etc/edition").read_text(encoding="utf-8").strip() != key:
+            raise BookError(f"expected the {key} checkout at {project}")
+
+    shared = ("src/book.py", "src/publishing.py", "src/print.tex", "src/epub.css", "src/ld.svg", "bin/book")
+    shared += tuple(f"src/{name}" for name in ASSETS)
+    for edition, dependencies in IMPORTS.items():
+        if edition == "alpha":
+            continue
+        project = projects[edition]
+        for name in shared:
+            source = PROJECT / name
+            write(project / name, source.read_bytes())
+        (project / "bin/book").chmod(0o755)
+        for key in dependencies:
+            source = projects[key] / "etc"
+            files = ["labels.tsv", "terms.tsv"] if key != "alpha" else [
+                "labels.tsv", *(f"{layer}.tsv" for layer, _ in LAYERS),
+            ]
+            if edition == "hsn":
+                files.extend(("reading.txt", "exports.txt", "SOURCES.md", "sources.md"))
+                if key == "alpha":
+                    files.extend(WITNESS_FILES)
+            for name in files:
+                if (source / name).is_file():
+                    write(project / "etc/imports" / key / name, (source / name).read_bytes())
+        print(f"Updated build tools and imported vocabulary in {project}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("check", "build", "trace"))
+    parser.add_argument("command", choices=("check", "website", "book", "ebook", "dict", "trace", "sync"))
     parser.add_argument("term", nargs="?")
-    parser.add_argument("--output", type=Path, help="assemble a portable site at this directory")
-    parser.add_argument("--app", type=Path, help="also write the NSH help JSON to this path")
+    parser.add_argument("--output", type=Path, help="override the site directory or PDF/EPUB path")
+    parser.add_argument("--app", type=Path, help="also write the NSH or HSN build's help JSON to this path")
     args = parser.parse_args()
     if (args.command == "trace") != (args.term is not None):
         parser.error("trace requires a term and the other commands take no term")
-    if args.command != "build" and (args.output is not None or args.app is not None):
-        parser.error("--output and --app apply to build")
+    if args.output and args.command not in ("website", "book", "ebook"):
+        parser.error("--output applies to website, book and ebook")
+    if args.app and args.command != "website":
+        parser.error("--app applies to website")
     try:
-        lexicon = Lexicon()
-        witnesses = Witnesses(lexicon)
-        if args.command == "trace":
+        etc = PROJECT / "etc"
+        key = (etc / "edition").read_text(encoding="utf-8").strip()
+        if key not in BOOK:
+            raise BookError(f"{etc / 'edition'}: unknown edition {key}")
+        if args.command == "sync":
+            if key != "alpha":
+                raise BookError("sync from the Alpha Omega checkout")
+            sync_projects()
+            return 0
+        if args.app and key not in ("nsh", "hsn"):
+            raise BookError("--app requires the NSH or HSN edition")
+        book = BOOK[key]
+        sources = {dep: etc / "imports" / dep for dep in IMPORTS[key]}
+        sources[key] = etc
+        readers = set(sources) if key == "hsn" else {key}
+        lexicon = Lexicon(sources, readers)
+        witnesses = Witnesses(lexicon) if "alpha" in readers else None
+        if args.command == "website":
+            output = args.output.resolve() if args.output else PROJECT / "dist"
+            Reader(lexicon, witnesses, output, key).build()
+            if args.app:
+                write(args.app, app_export(lexicon).encode())
+            print(output / "index.html")
+        elif args.command in ("book", "ebook"):
+            from publishing import build_epub, build_pdf
+            extension, build = ("pdf", build_pdf) if args.command == "book" else ("epub", build_epub)
+            output = args.output.resolve() if args.output else PROJECT / f"build/{Path(book.path).name}.{extension}"
+            build(book, lexicon, output, logo=SOURCE / "ld.svg", notes=notes_source(etc),
+                  witnesses=witnesses if key == "alpha" else None)
+            print(output)
+        elif args.command == "dict":
+            export_dictionary(lexicon, key)
+        elif args.command == "trace":
             check_tokens([args.term], lexicon.terms, "trace")
             closure = lexicon.closure([args.term])
             for word, term in lexicon.terms.items():
                 if word in closure:
                     print(f"{word}\t{' '.join(term.body)}")
         else:
-            if args.command == "build":
-                Reader(lexicon, witnesses, args.output.resolve() if args.output else None).build()
-                if args.app:
-                    write(args.app, app_export(lexicon).encode())
             print(f"{len(lexicon.terms)} linked terms · {len(lexicon.layers['atomics'])} punctuation atomics")
-    except (OSError, BookError) as error:
+    except (OSError, ValueError) as error:
         print(error, file=sys.stderr)
         return 1
     return 0
