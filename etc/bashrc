@@ -92,3 +92,6 @@ complete -o filenames -F _import_complete import
 
 # Make sure we can edit this file from anywhere.
 alias brcr='${EDITOR:-vi} "$ROOT/etc/bashrc" && source "$ROOT/etc/bashrc"'
+
+# Are we ready to abandon c? :D
+alias c=cd
