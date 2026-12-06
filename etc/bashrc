@@ -34,6 +34,14 @@ for _root_cd_parent in "${STUFF-}" "${CODE-}" "${LEAN-}" "${DOCUMENTS-}" "${PIN-
 done
 unset _root_cd_parent
 
+# The lowercase name also matches $HOME/.config/yhwh through CDPATH.
+cd() {
+    if [ "$#" -eq 1 ] && [ "$1" = yhwh ]; then
+        set -- "$ROOT/src/the-third-mountain/YHWH"
+    fi
+    builtin cd "$@"
+}
+
 # Anything with .sh on the end is an importable, not an executable.
 _import_files() (
     unset GLOBIGNORE
