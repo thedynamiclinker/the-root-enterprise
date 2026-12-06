@@ -102,4 +102,4 @@ complete -o filenames -F _import_complete import
 alias brcr='${EDITOR:-vi} "$ROOT/etc/bashrc" && source "$ROOT/etc/bashrc"'
 
 # Are we ready to abandon c? :D
-alias c=cd
+# alias c=cd
