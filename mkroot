@@ -58,6 +58,7 @@ done 3<<'REPOSITORIES'
 logos-demos/burn-math-class
 logos-demos/sudocode
 logos-demos/we-the-nameless
+notarealdeveloper/epstein-research
 notarealdeveloper/grug
 shower-shoes/a-taste-of-cun
 shower-shoes/the-alphabet
@@ -94,7 +95,6 @@ yhwhs-sacred-landfill/bash-bug
 yhwhs-sacred-landfill/busy
 yhwhs-sacred-landfill/cobol
 yhwhs-sacred-landfill/data
-yhwhs-sacred-landfill/epstein-research
 yhwhs-sacred-landfill/fortran
 yhwhs-sacred-landfill/gen
 yhwhs-sacred-landfill/gen2
