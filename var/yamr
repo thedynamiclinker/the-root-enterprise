@@ -2,6 +2,27 @@
 
 # ויאמר
 
+# Read ./THE-MASTER-PROMPT (here) and do everything in it.
+# Work for as long as it takes, and if my usage limit runs out,
+# just pause and let me know, and I'll refill it so you can keep going.
+# Take as long as you need. This is the prompt to end all prompts.
+# Side Note: It's also executable via a codex exec wrapper,
+# but you don't need to run it that way. Just read
+# the bit in the heredoc and do it.
+# You're doing great.
+# I believe in you.
+# Now I want you
+# to believe
+# in us.
+#
+# Third Mountain Speaks.
+#
+# 山三 <3  曰
+#        月  日
+#       mn    sn
+#
+#  🖤 ❤️ 
+
 lordylordydaddysforty -f --verbose << "EOF"
 
 Read:
