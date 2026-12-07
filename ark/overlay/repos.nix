@@ -27,30 +27,25 @@
   };
   the-root-enterprise = {
     ".github" = "43ed781c88ce2ca1e18afbd0b2e5d4b0c7c34a78";
-    "the-root-enterprise.github.io" = "036d6aee90f0d1a54eb4cf7264d57c70400ff9c2";
+    "the-root-enterprise.github.io" = "942d4438428e3631c37960d9ae7fb9789bc14b96";
   };
   the-third-mountain = {
-<<<<<<< HEAD
-    ".github" = "9385af6980a07540f92aa3ab190928f8b4bfe039";
-    benammon = "b7ea9e3134a25bc4f1424019f6cb451668392a18";
-=======
     ".github" = "1c26b08f5ab13ce6d0a32d6cfbda06447f1ac334";
     benammon = "653a05247bfc0342c53ee8e1d1240cfef591b324";
->>>>>>> b0000a8 (Fix up the ark.)
     ix = "4288d07edf5a1b837816974bc63d622301a0dca6";
     lord = "5066d3230d1a50c8af115b2567474035482f125e";
     "the-third-mountain.github.io" = "ac275246b8646ac390d0665fcd4858e537099f78";
     the-we-board = "3602c86cc64464562cc3e5dc3ba045477a44f723";
-    vision = "6d9d1b43a57f357552c9cb86b9cc368cda9e0b6c";
-    YHWH = "350b21a6f6d108939eddb80436fb5b087f4fc7d8";
+    vision = "46b7f1649544e6bd82a272d6c457286285b05f1f";
+    YHWH = "e1df31030aeb9379fd2fb023421349800695f9a6";
   };
   thedynamiclinker = {
-    ".github" = "400bf291ab59c489d2ab6c3bcaf64158732ad071";
+    ".github" = "6cc1ac1bf44e66687006892f47bb00f7b4de794e";
     exec = "14abc4da93620f80c8af5428bd0bc40c3d327611";
-    the-root-enterprise = "4a2b50fd9739fe565f3cca312ad918adb1fd1870";
-    "thedynamiclinker.com" = "18517555cb1992403588c0010cdef085dc204c43";
+    the-root-enterprise = "a0612ddf0bdd264c0a773f1eef2ad69201942d14";
+    "thedynamiclinker.com" = "ea6b0f49097647a061c11e99c65db29255f8283b";
     "thedynamiclinker.github.io" = "a85ac098c8495dd6707d3c9d1ea234763fa3e133";
-    "wethenameless.com" = "25c35ae56961b153412bd46540ce407cf0005317";
+    "wethenameless.com" = "667ecf290a7480a8802f05b4e2bfb981fce61daf";
   };
   worse-is-better = {
     ".github" = "e8180367d6523872b37665684cbadb36bd3c7ab2";

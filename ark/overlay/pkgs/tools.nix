@@ -75,7 +75,7 @@
     pname = "vision";
     version = "0.1.0";
     src = source "the-third-mountain" "vision"
-      "sha256-LEhwOcD5pLgEyA5nxxsiD4dt97b6rv2S8x3+cOHJyig=";
+      "sha256-fsEL3XB/SQZXJZBNY1t3D4Osmg7BxHmEtrKBH1DVPTI=";
     nativeBuildInputs = [ makeWrapper ];
     buildInputs = [ bash ];
     dontBuild = true;

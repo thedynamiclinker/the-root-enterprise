@@ -30,17 +30,13 @@ in
 
   YHWH = final.callPackage ./pkgs/yhwh.nix {
     src = source "the-third-mountain" "YHWH"
-      "sha256-0P/2rdk3D0cNvX0icS6ncQFf54mRQhdJFhlaGl1jAIM=";
+      "sha256-RHshdrMfo/awvopQAW9+hOTLAB6EvwyMrnjFMqzK2xU=";
   };
 
   benammon = final.callPackage ./pkgs/benammon.nix {
     inherit (final) YHWH;
     src = source "the-third-mountain" "benammon"
-<<<<<<< HEAD
-      "sha256-KxNBFin9Zuy5DWANK5BRTm8EqtS5anb28beKMNT/pEI=";
-=======
       "sha256-Fgt01KS5AFp7i+k6/rESP2sV7SB3MBXAVLQYzieF6Ao=";
->>>>>>> b0000a8 (Fix up the ark.)
   };
 
   # Existing installed configurations may still use the old package name.
