@@ -98,7 +98,6 @@
     we = "db8d86276cf5d7ceda3e9aa6b6eb05d14e2993c2";
     wfs = "879681bb882d39255bdaaf3c520c9c86560058dc";
     white = "380b8b7d70cd52661e16912426bcb05e5a93c4e4";
-    wnixpkgs = "818176c54c7b37a873ebdda2860bd62228a4640a";
     wtf-was-this-root = "dbfa1576322eafd3951c6d3427d53bf0aadec84d";
     yhwh-learns-biblical-hebrew = "a939ebcaaf08f9ab153da4a912edec57fe857a65";
     yhwh-shell = "48992814e26b50f1489c2d319892ef027ffbe84c";

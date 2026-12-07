@@ -7,7 +7,7 @@
 
   inputs = {
 
-    nixpkgs.url  = "github:yhwhs-sacred-landfill/wnixpkgs/ark";
+    nixpkgs.url  = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
       url = "github:nix-community/home-manager";
