@@ -35,7 +35,7 @@ in
 
   binnamon = final.callPackage ./pkgs/binnamon.nix {
     inherit (final) YHWH;
-    src = source "the-third-mountain" "binnamon"
+    src = source "the-third-mountain" "benammon"
       "sha256-KxNBFin9Zuy5DWANK5BRTm8EqtS5anb28beKMNT/pEI=";
   };
 

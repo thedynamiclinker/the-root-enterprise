@@ -21,7 +21,7 @@
   };
   the-third-mountain = {
     ".github" = "9385af6980a07540f92aa3ab190928f8b4bfe039";
-    binnamon = "b7ea9e3134a25bc4f1424019f6cb451668392a18";
+    benammon = "b7ea9e3134a25bc4f1424019f6cb451668392a18";
     ix = "4288d07edf5a1b837816974bc63d622301a0dca6";
     lord = "5066d3230d1a50c8af115b2567474035482f125e";
     the-we-board = "3602c86cc64464562cc3e5dc3ba045477a44f723";

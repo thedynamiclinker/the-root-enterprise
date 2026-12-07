@@ -25,7 +25,7 @@ runCommand "binnamon-${runtime.version}" {
   passthru.providedSessions = [ "binnamon-session" ];
   meta = {
     description = "Cinnamon desktop with the YHWH workspace";
-    homepage = "https://github.com/the-third-mountain/binnamon";
+    homepage = "https://github.com/the-third-mountain/benammon";
     mainProgram = "binnamon-session";
     platforms = lib.platforms.linux;
   };
