@@ -1,0 +1,33 @@
+.TH "BIBLE" 1 "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+bible \- query and plot a Hebrew and English Bible corpus
+.SH SYNOPSIS
+.B bible cat
+.RI "[\fB\-l\fR " language "] " reference
+.PP
+.B bible grep
+.RI "[\fB\-l\fR " language "] " regex " [" reference ]
+.PP
+.B bible plot
+.RI "[books|chapters|chapter|verses] [" reference ]
+.SH DESCRIPTION
+The Bible package locates the We The Nameless checkout by looking for
+\fIeng/\fR or \fIheb/\fR in its source tree's ancestor directories,
+so use an editable install from \fIpkg/bible/\fR to keep the corpus available.
+It infers chapter and verse counts and uses Jewish book order.
+\fBcat\fR reads a book, chapter, or verse, and \fBgrep\fR searches for a
+regular expression, optionally restricted to a reference.
+Both accept \fBeng\fR, \fBheb\fR, or \fBboth\fR as the language.
+.PP
+Plots include book counts, chapter totals by book, and verse totals
+within a chapter. Pass \fB\-\-output\fR to save a figure.
+Chapter and verse plotting modes support the text measurements exposed
+in their subcommand help.
+.SH EXAMPLES
+.nf
+bible cat \-l both "gen 22:1"
+bible plot chapters exodus \-\-words \-\-output exodus.png
+.fi
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless/pkg/bible

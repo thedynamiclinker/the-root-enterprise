@@ -1,0 +1,37 @@
+.TH "JWNIX" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+jwnix \- educational x86 kernel with BIOS and UEFI boot paths
+.SH DESCRIPTION
+
+jwnix demonstrates how a freestanding x86 kernel boots, writes to a
+framebuffer, and handles keyboard input.
+.B make
+builds the BIOS image. Run
+.B ./build
+from the checkout to boot it in QEMU.
+.B make efi
+builds
+.IR jasonwnix-efi.img ,
+and
+.B make iso
+builds the UEFI-bootable
+.IR jasonwnix.iso .
+.PP
+Building requires GCC, GNU Make and binutils, and NASM. The EFI image
+also uses mtools, and the ISO uses mkisofs. The UEFI boot path requires a
+64-bit firmware environment, Secure Boot disabled, and an RGB or BGR GOP
+mode of at least 640 by 400.
+.SH FILES
+.TP
+.I boot/
+BIOS boot sector, assembly entry points, and UEFI loader.
+.TP
+.I kernel/ and drivers/
+Terminal, framebuffer, and PS/2 input code.
+.TP
+.I build
+Local QEMU launcher.
+.SH SEE ALSO
+.BR jwnix-build (1)
+.SH SOURCE
+.I "src/worse-is-better/jwnix"

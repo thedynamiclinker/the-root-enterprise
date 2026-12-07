@@ -1,0 +1,22 @@
+.TH "landfill-python-packages" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-python-packages \- Nix overlay for selected Python packages
+.SH DESCRIPTION
+An overlay adds Python package recipes through pythonPackagesExtensions. The
+flake exposes packages and the overlay for use by other configurations. The
+recipes include assure, embd, LightGBM and webfs.
+.SH FILES
+.TP
+.I "default.nix"
+Overlay and package extension list.
+.TP
+.I "flake.nix"
+Flake outputs.
+.TP
+.I "*.nix"
+Individual package recipes.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/python-packages"
+.SH SEE ALSO
+.BR "landfill-overlay" (7),
+.BR "landfill-assure" (7)

@@ -1,0 +1,21 @@
+.TH "WE-BOOK-SUBSET" 1 "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+we-book-subset \- list or resolve a We The Nameless selection
+.SH SYNOPSIS
+.B bin/book\-subset \-\-list
+.PP
+.B bin/book\-subset \-\-output\-name
+.I target
+.SH DESCRIPTION
+The selection registry supplies Make's individual book, chapter, and
+source-stratum targets, and is shared by the print and ebook pipelines.
+\fB\-\-list\fR shows the buildable selections.
+\fB\-\-output\-name\fR prints the canonical output basename for an alias.
+Book aliases can yield the same basename, while uppercase and lowercase
+source selections may select different passages.
+.SH SEE ALSO
+.BR we-build (1),
+.BR we-the-nameless (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless/bin

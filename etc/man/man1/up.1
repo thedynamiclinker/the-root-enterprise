@@ -1,0 +1,21 @@
+.TH "UP" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+up \- publish selected files to a provider directory
+.SH SYNOPSIS
+.B up
+.RB [ -- ]
+.RI [ name " ...]"
+.SH DESCRIPTION
+Publish named files or directories to the provider selected by
+.BR un .
+With no operands, update paths already present in the provider.
+This mode is limited to tracked paths for Git-managed providers.
+.PP
+The default Git-managed transfer fetches, commits selected changes, and
+pushes to the upstream branch. Resolve divergence or overlapping
+incoming changes before publishing. A rejected push leaves the local commit.
+.SH SEE ALSO
+.BR un (1),
+.BR dn (1)
+.SH SOURCE
+.I src/the-third-mountain/lord/bin/up

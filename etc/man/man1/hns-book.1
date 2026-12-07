@@ -1,0 +1,28 @@
+.TH "HNS-BOOK" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+hns\-book \- build or inspect the Human Nature Slang edition
+.SH SYNOPSIS
+.B ./bin/book
+.RB { check | website | book | ebook | dict | graph }
+.br
+.B ./bin/book trace
+.I TERM
+.SH DESCRIPTION
+Run the build entry point from the Human Nature Slang checkout.
+.B check
+validates the edition,
+.B dict
+exports notes, and
+.B graph
+writes the vocabulary graph as JSON.
+.B trace
+prints a term's definition dependencies.
+Use
+.B \-\-output
+to choose an output path for the website, book, ebook, or graph.
+The launcher uses
+.B PYTHON
+if set, or
+.BR python3 .
+.SH SEE ALSO
+.BR human-nature-slang (7)

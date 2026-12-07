@@ -1,0 +1,35 @@
+.TH "WE-PROGRESS" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+we\-progress \- report the verse due in a timed Bible reading
+.SH SYNOPSIS
+.B we-progress
+.RB [ \-\-at
+.IR "DATE TIME" ]
+.br
+.B we-progress
+.B \-\-update
+.RI [ VERSE " ...]"
+.br
+.B we-progress
+.B \-\-update \-\-interactive
+.SH DESCRIPTION
+Compute the scheduled Bible verse from the configured start time, start
+verse, and reading rate. With
+.B \-\-at
+the command evaluates a specific local date and time instead of the
+current time. A date and time can be separated by a space or T.
+.PP
+.B \-\-update
+sets the start time and can also set a new start verse.
+.B \-\-interactive
+prompts for a starting book, chapter, and verse when updating.
+.SH FILES
+.TP
+.I ~/.we\-progress
+Schedule configuration. The command creates this file with defaults
+when it is first used.
+.SH EXAMPLES
+.EX
+we\-progress \-\-at '2026-12-06 15:30'
+we\-progress \-\-update Gen 3:4
+.EE

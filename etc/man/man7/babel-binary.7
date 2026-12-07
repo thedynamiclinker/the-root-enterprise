@@ -1,0 +1,36 @@
+.TH "BABEL-BINARY" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+babel\-binary \- mixed-language shared-library linking demonstration
+.SH DESCRIPTION
+
+Babel is a Linux x86-64 demonstration that links a C driver to shared
+libraries written in C, Rust, NASM assembly, and Cython. The driver
+prints each result and passes it to the next function.
+.B make
+builds
+.I ./babel
+and keeps its shared libraries in
+.IR lib/ .
+The link step records the build directory's library path. Rebuild after
+moving the checkout.
+.PP
+The build uses GNU Make, GCC, GNU binutils, NASM, Rust, Python development
+headers and library, and Cython. Its recipe uses Bash-style brace expansion,
+so select Bash with
+.B make SHELL=/bin/bash
+on systems whose default Make shell lacks that expansion, using the
+installed Bash path.
+.SH FILES
+.TP
+.I src/main.c
+C driver and printed results.
+.TP
+.I Makefile
+Language-specific build steps and final link.
+.TP
+.I lib/
+Generated shared objects.
+.SH SEE ALSO
+.BR babel-demo (1)
+.SH SOURCE
+.I "src/worse-is-better/babel"

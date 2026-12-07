@@ -1,0 +1,28 @@
+.TH "landfill-cowsay" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-cowsay \- print a speech bubble from the data fixture
+.SH SYNOPSIS
+.B "./bin/cowsay [OPTION ...] [MESSAGE ...]"
+.SH DESCRIPTION
+The bundled Perl cowsay program reads message words from its arguments or
+from standard input and formats a speech bubble. It looks for cow
+descriptions in its configured search path. The source checkout preserves the
+script as an executable data fixture.
+.SH OPTIONS
+.TP
+.B "\-f FILE"
+Select a cow description.
+.TP
+.B "\-l"
+List available cow descriptions.
+.TP
+.B "\-W WIDTH"
+Set the wrapping width.
+.SH FILES
+.TP
+.I "bin/cowsay"
+Reference Perl executable.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/data"
+.SH SEE ALSO
+.BR "landfill-data" (7)

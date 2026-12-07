@@ -1,0 +1,27 @@
+.TH "GIT-REPOS" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+git\-repos \- list GitHub repositories for an account or the authenticated user
+.SH SYNOPSIS
+.B git repos
+.RB [ \-s | \-u | \-v ]
+.RI [ OWNER ]
+.SH DESCRIPTION
+Query GitHub through the authenticated
+.B gh
+client and print repositories from all returned pages.
+A user or organization name selects that owner's listing. With no owner,
+the command keeps repositories that are owned by the authenticated user
+or by an organization from the authenticated repository listing.
+.SH OPTIONS
+.TP
+.BR "\-s" ", " "\-\-simple"
+Print owner and repository names. This is the default.
+.TP
+.BR "\-u" ", " "\-\-urls"
+Print clone URLs.
+.TP
+.BR "\-v" ", " "\-\-verbose"
+Print names and clone URLs in columns.
+.SH SEE ALSO
+.BR git (1),
+.BR exec-suite (7)

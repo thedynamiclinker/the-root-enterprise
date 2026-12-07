@@ -1,0 +1,36 @@
+.TH "HSN-BOOK" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+hsn\-book \- build or inspect the Humans, Science, Nature edition
+.SH SYNOPSIS
+.B ./bin/book
+.RB { check | website | book | ebook | dict | graph }
+.br
+.B ./bin/book trace
+.I TERM
+.SH DESCRIPTION
+The checkout's Python entry point validates the edition and builds its
+reading and dictionary outputs.
+.B trace
+inspects a term's definition dependencies.
+.B graph
+exports JSON for downstream readers.
+.B \-\-output
+overrides the output location for
+.BR website ,
+.BR book ,
+.BR ebook ,
+and
+.BR graph .
+.PP
+The script uses
+.B PYTHON
+if set, or
+.BR python3 .
+The PDF workflow calls LuaLaTeX and the ebook source notes use Pandoc.
+.PP
+On a website build,
+.BI "\-\-app " FILE
+also writes the edition's application help JSON.
+.SH SEE ALSO
+.BR human-says-nonsense (7),
+.BR super-human-nonsense (7)

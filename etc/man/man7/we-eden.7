@@ -1,0 +1,18 @@
+.TH "WE-EDEN" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+we-eden \- typeset the standalone Eden material from the Genesis apocrypha
+.SH DESCRIPTION
+This directory has a self-contained LuaLaTeX entry point for the Eden
+material and shares definitions through \fIwelibc.tex\fR.
+.SH BUILD TARGETS
+Plain \fBmake\fR builds \fImaster.pdf\fR.
+It opens the PDF when \fBxdg-open\fR is available.
+Intermediate files and the TeX variable tree go under \fIbuild/\fR.
+Saved variants live in \fIversions/\fR.
+The historical \fBlong\fR and \fBshort\fR targets expect their variant
+sources beside the Makefile.
+.SH SEE ALSO
+.BR we-the-nameless (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless/apocrypha/01-genesis/eden

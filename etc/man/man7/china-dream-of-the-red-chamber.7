@@ -1,0 +1,30 @@
+.TH "CHINA-DREAM-OF-THE-RED-CHAMBER" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+china-dream-of-the-red-chamber \- read and rebuild the bilingual edition of Dream of the Red Chamber
+.SH DESCRIPTION
+The earlier 120-chapter corpus pairs Joly through chapter 56 and Bonsall OCR thereafter. The Bonsall OCR and draft alignment still require review.
+.SH BUILD TARGETS
+In the Old Books China checkout, run \fBmake dream-of-the-red-chamber\fR to
+stage and open the checked-in reading PDF.
+Run \fBmake rebuild-dream-of-the-red-chamber\fR to typeset the editable sources into
+\fIbuild/dream-of-the-red-chamber.pdf\fR.
+.PP
+The title directory has its own Make entry points.
+Run \fBmake pdf\fR there to typeset the reading edition or
+\fBmake validate\fR to inspect its data.
+In the We The Nameless demos collection, the parent aliases include
+\fBmake dream-of-the-red-chamber\fR and \fBmake dream-of-the-red-chamber-ebook\fR.
+.SH FILES
+.I README.md
+records the witnesses, numbering, and alignment status.
+\fIcorpus.json.gz\fR stores normalized text and source evidence.
+In the generated \fItex/\fR passages, the third verse argument is
+reserved for commentary.
+.SH SEE ALSO
+.BR old-books-china (7),
+.BR we-logos-demos (7)
+.SH SOURCE
+.PP
+.I src/the-old-books/china/china-dream-of-the-red-chamber
+.PP
+.I src/logos-demos/we-the-nameless/logos/demos/china-dream-of-the-red-chamber

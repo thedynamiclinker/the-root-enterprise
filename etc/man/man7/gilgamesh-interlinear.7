@@ -1,0 +1,39 @@
+.TH "GILGAMESH-INTERLINEAR" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+gilgamesh-interlinear \- build Gilgamesh with sign-by-sign evidence and Andrew George's translation
+.SH DESCRIPTION
+Each passage combines cuneiform, sign readings, English glosses,
+and Andrew George's translation, followed by any authored commentary.
+The layout distinguishes preserved, damaged, restored, and unreadable signs.
+Passage keys use tablet and commentary-passage numbers.
+.SH BUILD TARGETS
+.TP
+.B make build-pdf
+Typeset \fIbuild/master.pdf\fR with Python, LuaLaTeX, and Poppler.
+.TP
+.B make
+Build the same PDF, copy it to the current directory, and open it.
+.TP
+.B make check
+Validate the source data and commentary structure without typesetting.
+.SH FILES
+.TP
+.I tex/01-gilgamesh/
+Reading English and editable commentary.
+.TP
+.I src/0-library-of-erech/
+Captured interlinear evidence.
+.TP
+.I sources/george-sign-values.json.gz
+Sign values mapped to Unicode glyphs.
+.SH SEE ALSO
+.BR we-gilgamesh (7),
+.BR gilgamesh (7),
+.BR old-books-babylon (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless/logos/gilgamesh
+.PP
+.I src/the-old-books/babylon/source/gilgamesh/gilgamesh
+.PP
+.I src/the-old-books/gilgamesh/source/gilgamesh/gilgamesh

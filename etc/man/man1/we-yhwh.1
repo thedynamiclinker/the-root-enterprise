@@ -1,0 +1,33 @@
+.TH "WE-YHWH" 1 "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+we-yhwh \- query We The Nameless source-aware corpus data with yhwh
+.SH SYNOPSIS
+.B yhwh
+.RI "[\fB\-\-corpus\fR " path "] " command " [" options ]
+.SH DESCRIPTION
+The \fByhwh\fR Python package parses source-colored Biblical Hebrew and
+English TeX into addressed verses and attributed text spans.
+The command can also read a built JSONL or SQLite corpus.
+For TeX, select the root with \fB\-\-corpus\fR or
+\fBWE_THE_NAMELESS\fR. The older \fBYHWH_CORPUS\fR variable and the
+current directory are fallbacks.
+.SH COMMANDS
+.TP
+.B info, validate
+Summarize the corpus or inspect verse and span integrity.
+.TP
+.BI "search " query
+Find Hebrew or English occurrences. Use \fB\-\-regex\fR for regex
+matching or the subcommand's language, source, and book filters.
+.TP
+.B freq, profile, characteristic, attribute
+Inspect token counts, source associations, and fitted source models.
+.TP
+.BI "build " output
+Export records and optional SQLite, frequency, and model artifacts.
+.SH SEE ALSO
+.BR we-the-nameless (7),
+.BR bible (1)
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless/pkg/yhwh

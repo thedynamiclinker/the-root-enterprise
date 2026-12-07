@@ -1,0 +1,19 @@
+.TH "landfill-white" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-white \- remove leading ASCII spaces from standard input
+.SH SYNOPSIS
+.B "make build"
+.br
+.B "./white < FILE"
+.SH DESCRIPTION
+Build with Lake via the Makefile, then feed text to white on standard input.
+It trims leading ASCII spaces each time it reads a line and writes the
+resulting line to standard output. Tabs and trailing spaces are preserved.
+.SH FILES
+.TP
+.I "Main.lean"
+Stream filter and theorem about its trimming function.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/white"
+.SH SEE ALSO
+.BR "landfill-white" (7)

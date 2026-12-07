@@ -1,0 +1,35 @@
+.TH "QDE-SESSION" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+qde-session \- LightDM session and YHWH desktop bridge
+.SH DESCRIPTION
+Choose
+.B QDE
+in LightDM. The launcher starts its own KWin Wayland compositor and
+opens the built YHWH desktop. Set
+.B QDE_YHWH_CHECKOUT
+if the checkout is outside
+.IR ~/src/root/src/the-third-mountain/YHWH .
+A source checkout needs
+.B make build
+before first launch.
+.PP
+Ctrl+1 through Ctrl+9 and Alt+1 through Alt+9 select visible tabs.
+Ctrl+Shift+E toggles Files, Ctrl+Shift+B toggles the maximized terminal,
+and Ctrl+Shift+F hides or restores the two panes. Ctrl+Shift+Alt+R
+toggles full-desktop recording with system audio.
+.SH FILES
+.TP
+.I $XDG_CONFIG_HOME/qde
+QDE's KWin configuration.
+.TP
+.I $XDG_STATE_HOME/qde/yhwh
+YHWH window state for the QDE session.
+.TP
+.I session/
+LightDM session launcher and bridge to KWin.
+.SH SEE ALSO
+.BR qde (7),
+.BR qde-recorder (1),
+.BR yhwh-default (1)
+.SH SOURCE
+.I src/the-third-mountain/qde/qde

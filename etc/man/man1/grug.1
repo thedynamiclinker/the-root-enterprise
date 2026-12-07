@@ -1,0 +1,51 @@
+.TH "GRUG" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+grug \- run named Bash recipes or walk executable paths
+.SH SYNOPSIS
+.B grug
+.RB [ \-f
+.IR FILE ]
+.RI [ NAME " ... [\-\- " WORD " ...]]"
+.br
+.B grug
+.RB [ \-f
+.IR FILE ]
+.B cat
+.I NAME
+.br
+.B grug
+.RB [ \-f
+.IR FILE ]
+.B source
+.I NAME
+.SH DESCRIPTION
+With a recipe file, show its top-level names or run the named recipe.
+With a directory or executable path, descend through the directories and
+invoke the executable with the remaining arguments.
+.B \-\-
+separates a recipe or executable name from its arguments.
+.PP
+.B grug cat NAME
+prints the selected recipe as a Bash function.
+Source the runner in Bash to make
+.B grug source NAME
+define functions in the current shell.
+.SH OPTIONS
+.TP
+.BI "\-f " FILE
+Read recipes from the specified file.
+.TP
+.BR "\-h" ", " "\-\-help"
+Show usage.
+.TP
+.B \-\-bash-completion
+Print Bash completion setup for the runner.
+.SH ENVIRONMENT
+.TP
+.B GRUG_FILE
+Recipe file. The default lookup checks the current directory for an
+appropriate file with the invocation name.
+.SH SEE ALSO
+.BR grug-recipes (5),
+.BR notarealdeveloper-grug (7),
+.BR worse-is-better-grug (7)

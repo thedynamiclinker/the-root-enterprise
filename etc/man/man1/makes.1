@@ -1,0 +1,59 @@
+.TH "MAKES" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+makes \- discover Makefile directories and run GNU Make
+.SH SYNOPSIS
+.B makes
+.RI [ OPTIONS ]
+.RB [ \-\- ]
+.I MAKE-ARGUMENT
+.RI [ ...]
+.br
+.B makes
+.RI [ OPTIONS ]
+.BR "tab" " | " "\-\-list"
+.br
+.B makes
+.BI "\-\-if " TARGET
+.RI [ MAKE-ARGUMENTS " ...]"
+.SH DESCRIPTION
+Find directories containing Makefiles and run GNU Make in each selected
+directory. A piped directory list replaces discovery.
+.B tab
+lists explicit targets in each directory. When listing or filtering
+targets, the tool parses the Makefiles with GNU Make.
+.SH OPTIONS
+.TP
+.BR "\-C " DIR ", " "\-\-directory " DIR
+Search under DIR. The default is the current directory.
+.TP
+.BR "\-l" ", " "\-\-list"
+List absolute Makefile directories when no Make arguments are supplied.
+.TP
+.BR "\-i " TARGET ", " "\-\-if " TARGET
+Select directories that declare TARGET. Run TARGET when no other Make
+arguments are supplied.
+.TP
+.BR "\-x " PATH ", " "\-\-exclude " PATH
+Skip matching directories and descendants. A bare name matches at any
+depth. Begin a relative path with
+.B ./
+to anchor it at the search root.
+.TP
+.BR "\-L" ", " "\-\-follow"
+Follow directory symlinks.
+.TP
+.B \-\-
+Pass the following arguments directly to Make.
+Use
+.B makes \-\- tab
+to build a target literally named
+.BR tab .
+.SH EXAMPLES
+.EX
+makes \-C src \-lx node_modules
+makes \-C src tab
+.EE
+.SH SEE ALSO
+.BR make (1),
+.BR gits (1),
+.BR exec-suite (7)

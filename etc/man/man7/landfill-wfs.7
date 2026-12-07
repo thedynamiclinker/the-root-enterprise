@@ -1,0 +1,26 @@
+.TH "landfill-wfs" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-wfs \- Wnix From Scratch image builds
+.SH DESCRIPTION
+Wnix From Scratch is a Nix-built system experiment with bootable and
+container variants. The flake offers QEMU and initrd launchers plus an ISO
+and Docker image. The guest includes the wnix command for installing
+packages.
+.SH USAGE
+.B "make iso"
+.br
+.B "make qemu"
+.SH FILES
+.TP
+.I "flake.nix"
+Buildable artifacts and launchers.
+.TP
+.I "root/"
+Files included in the system image.
+.TP
+.I "Makefile"
+QEMU, ISO, initrd and container wrappers.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/wfs"
+.SH SEE ALSO
+.BR "landfill-wfs" (1)

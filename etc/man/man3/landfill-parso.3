@@ -1,0 +1,19 @@
+.TH "landfill-parso" "3" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-parso \- parse Python into a concrete syntax tree
+.SH DESCRIPTION
+Import parso and call parso.parse(source) to parse Python source. A returned
+tree can reproduce the input with get_code(). Load a grammar with
+parso.load_grammar(), then use its parse and iter_errors methods to recover a
+tree and enumerate syntax problems.
+.SH FILES
+.TP
+.I "README.rst"
+Parser examples and source installation.
+.TP
+.I "docs/"
+Grammar and syntax tree reference.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/parso"
+.SH SEE ALSO
+.BR "landfill-parso" (7)

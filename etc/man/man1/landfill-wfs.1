@@ -1,0 +1,22 @@
+.TH "landfill-wfs" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-wfs \- launch the Wnix From Scratch images
+.SH SYNOPSIS
+.B "make qemu"
+.br
+.B "make initrd"
+.br
+.B "make docker"
+.SH DESCRIPTION
+The default Makefile target builds the ISO and starts QEMU. The initrd target
+starts the alternate QEMU boot path with the kernel and generated initramfs.
+The docker target loads and runs the built wnix image. Run targets are
+intended for the x86-64 Linux system defined by the flake.
+.SH FILES
+.TP
+.I "flake.nix"
+Machine images and QEMU launchers.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/wfs"
+.SH SEE ALSO
+.BR "landfill-wfs" (7)

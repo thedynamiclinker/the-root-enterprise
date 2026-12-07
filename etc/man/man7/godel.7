@@ -1,0 +1,33 @@
+.TH "GODEL" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+godel \- Python experiments with Gödel's definition of computation
+.SH DESCRIPTION
+
+The checkout explores the numbered functions in Gödel's 1931 paper and
+their relationship to the built-ins and standard library of μ-lang.
+The scripts include definitions and assertions that can be read
+alongside the paper. Run
+.B make pdf
+to open the included PDF with
+.BR xdg-open ,
+or set
+.B OPEN
+to another viewer.
+.SH FILES
+.TP
+.I godel
+Main Python implementation.
+.TP
+.I the-nus-and-at-two
+Variant with logged calls to memoized functions.
+.TP
+.I the-mus-and-utf8
+UTF-8 routines written from first principles.
+.TP
+.I gödel.pdf
+Checked-in PDF.
+.SH SEE ALSO
+.BR godel (1),
+.BR sudocode (7)
+.SH SOURCE
+.I "src/worse-is-better/godel"

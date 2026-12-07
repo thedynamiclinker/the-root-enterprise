@@ -1,0 +1,42 @@
+.TH "YHWH-THREE" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+yhwh-three \- open the YHWH desktop with animated surfaces
+.SH SYNOPSIS
+.B yhwh-three
+.RI [ path ]
+.RB [ \-\-root
+.IR path ]
+.br
+.B yhwh open three
+.RI [ path ]
+.SH DESCRIPTION
+Three uses the default YHWH workspace with animated lettering, pane outlines,
+and navigation transitions. Text and file controls remain selectable
+throughout. The effects stop when typing begins, a window is hidden,
+or the operating system requests reduced motion.
+.PP
+Open Settings, then Appearance, then Impossible surfaces to configure
+motion. Build with
+.B make three-build
+or build and launch with
+.B make three
+from the parent repository.
+.SH FILES
+.TP
+.I rc.three
+Three reads this after
+.I rc
+at each configuration scope. Set
+.B spatial_effects=false
+to turn off effects.
+.TP
+.I state-three/
+Three-specific state under the YHWH configuration directory.
+Set
+.B YHWH_THREE_DATA_DIR
+to choose another location.
+.SH SEE ALSO
+.BR yhwh (1),
+.BR yhwh-default (1)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/src/yhwh-three

@@ -1,0 +1,31 @@
+.TH "A-TASTE-OF-CUN" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+a-taste-of-cun \- build Remembering Sumerian, a beginner guide to 500 signs and written words
+.SH DESCRIPTION
+Remembering Sumerian uses a Heisig-inspired order to introduce cuneiform
+signs and words in five groups of one hundred.
+\fIbook.lua\fR supplies sign data to the LuaLaTeX manuscript.
+.SH BUILD TARGETS
+.TP
+.B make build
+Use latexmk and LuaLaTeX to write \fIbuild/remembering-sumerian.pdf\fR.
+.TP
+.B make pdf
+Copy the built PDF to \fIa-taste-of-cun.pdf\fR at the checkout root
+and open it using \fBOPEN\fR, which defaults to \fBxdg-open\fR.
+.TP
+.B make install
+Install the reading PDF under \fBPREFIX\fR/\fIshare/a-taste-of-cun\fR
+and the JSON sign data under \fBPREFIX\fR/\fIlib/a-taste-of-cun/src\fR.
+The default prefix is \fI~/.global\fR.
+Use \fBmake develop\fR for links and \fBmake uninstall\fR for removal.
+.SH FILES
+.I remembering-sumerian.tex
+controls the chapter order.
+.I src/sumerian-heisig-*.json
+holds sign data, and
+.I fonts/NotoSansCuneiform-Regular.ttf
+supplies the cuneiform face.
+.SH SOURCE
+.PP
+.I src/shower-shoes/a-taste-of-cun

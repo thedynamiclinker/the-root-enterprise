@@ -1,0 +1,31 @@
+.TH "WE-EBOOK" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+we-ebook \- render reflowable EPUB 3 from the We The Nameless manuscript
+.SH DESCRIPTION
+The ebook renderer converts the semantic TeX manuscript to structured
+content, then uses Pandoc 3 to package XHTML, CSS, navigation, fonts,
+and images. It validates the archive before replacing the destination.
+.SH BUILD TARGETS
+Run these commands from the main checkout root.
+.TP
+.B make genesis-ebook
+Write the development edition to \fIebook/genesis.epub\fR.
+Substitute another book, chapter, or source selection for \fBgenesis\fR.
+.TP
+.B make genesis-ebook-release
+Build the EPUB and require EPUBCheck as well as internal validation.
+.TP
+.B make genesis-ebook-check
+Validate the existing Genesis archive.
+.TP
+.B make check-ebook
+Run the renderer regression tests.
+.SH CONFIGURATION
+Set \fBEBOOK_COVER\fR to a cover basename or \fBnone\fR.
+Set \fBAPOCRYPHA=canonical\fR to omit in-scope apocrypha.
+.SH SEE ALSO
+.BR we-build (1),
+.BR we-the-nameless (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless/ebook

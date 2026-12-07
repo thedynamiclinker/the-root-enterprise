@@ -1,0 +1,19 @@
+.TH "landfill-gen-http" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-gen-http \- send one standard-input prompt to a chat-completions endpoint
+.SH SYNOPSIS
+.B "gen-http < PROMPT"
+.SH DESCRIPTION
+The adapter reads a prompt from standard input and sends it to the chat-
+completions endpoint in GEN_URL, with the model name in GEN_MODEL. GEN_KEY
+supplies a bearer token when the endpoint requires one. The response text is
+written to stdout. Missing or empty response content yields a failing jq
+status.
+.SH FILES
+.TP
+.I "bin/gen-http"
+Bash adapter using curl and jq.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/gen"
+.SH SEE ALSO
+.BR "landfill-gen" (1)

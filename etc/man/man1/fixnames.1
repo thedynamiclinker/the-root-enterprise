@@ -1,0 +1,27 @@
+.TH "FIXNAMES" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+fixnames \- normalize filename strings and optionally rename files
+.SH SYNOPSIS
+.B fixnames
+.RB [ \-s | \-n | \-i ]
+.I NAME
+.RI [ ...]
+.SH DESCRIPTION
+The command folds ASCII uppercase to lowercase, replaces spaces and selected
+separators with hyphens, and removes punctuation used in imported filenames.
+It sources
+.I log.sh
+from the shell's search path.
+.SH OPTIONS
+.TP
+.BR "\-s" ", " "\-\-string"
+Write normalized strings. This is the default.
+.TP
+.BR "\-n" ", " "\-\-dry-run"
+Show the planned names.
+.TP
+.BR "\-i" ", " "\-\-inline"
+Rename the supplied files.
+.SH SEE ALSO
+.BR exec-suite (7),
+.BR transcript (1)

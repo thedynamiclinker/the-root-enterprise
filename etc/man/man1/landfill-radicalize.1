@@ -1,0 +1,21 @@
+.TH "landfill-radicalize" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-radicalize \- generate the character-component JSON Lines index
+.SH SYNOPSIS
+.B "python radicalize.py"
+.SH DESCRIPTION
+Execute the Python generator from the checkout directory. It reads
+primitives.txt relative to the current directory, emits intermediate records
+on standard output and replaces radicalize.jsonl with the final index. The
+separate shell script filters the existing JSON Lines file using grep.
+.SH FILES
+.TP
+.I "primitives.txt"
+Colon-delimited source data.
+.TP
+.I "radicalize.jsonl"
+Generated index.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/radicalize"
+.SH SEE ALSO
+.BR "landfill-radicalize" (7)

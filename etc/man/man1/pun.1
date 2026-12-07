@@ -1,0 +1,25 @@
+.TH "PUN" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+pun \- map the working directory into or out of /root
+.SH SYNOPSIS
+.B pun
+.RB [ \-p | \-\-parents ]
+.SH DESCRIPTION
+Print the corresponding path with
+.I /root
+added or removed. If the working directory is
+.IR /root ,
+the destination is
+.IR / .
+Use
+.B \-p
+to create a missing destination when mapping into
+.IR /root .
+.PP
+When sourced, the file defines a
+.B pun
+shell function that changes the calling shell's directory.
+.SH SEE ALSO
+.BR lord (7)
+.SH SOURCE
+.I src/the-third-mountain/lord/bin/pun

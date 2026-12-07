@@ -1,0 +1,23 @@
+.TH "landfill-texs" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-texs \- plain TeX, LaTeX and LuaLaTeX examples
+.SH DESCRIPTION
+The checkout puts three TeX toolchains side by side. Its top-level Makefile
+delegates PDF, DVI and cleanup targets to the example directories. Each
+example records its own engine and viewer commands.
+.SH FILES
+.TP
+.I "1-tex/"
+Plain TeX and pdfTeX example.
+.TP
+.I "2-latex/"
+LaTeX and pdfLaTeX example.
+.TP
+.I "3-lualatex/"
+LuaLaTeX and font example.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/texs"
+.SH SEE ALSO
+.BR "landfill-tex-example" (7),
+.BR "landfill-latex-example" (7),
+.BR "landfill-lualatex-example" (7)

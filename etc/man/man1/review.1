@@ -1,0 +1,38 @@
+.TH "REVIEW" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+review \- read and manage a prepared Git review in a terminal
+.SH SYNOPSIS
+.B review
+.RB [ \-\-root
+.IR directory ]
+.RB [ start | status | show ]
+.br
+.B review \-\-root
+.I directory
+.B show \-\-diff
+.SH DESCRIPTION
+Open the interactive session with
+.B start
+or read its current state with
+.BR status .
+.B show
+prints the current review round.
+.B \-\-diff
+includes every patch in that round.
+The workspace must contain
+.IR .review/plan.json .
+.PP
+The terminal command and THWH share the Python review engine, state file,
+and lock. The interface supports comments, change requests, edits, and
+acceptance of prepared paired commits. Run
+.B review \-\-help
+for the full command list.
+.SH FILES
+.TP
+.IR .review/plan.json ", " .review/state.json
+Workspace plan and review progress.
+.SH SEE ALSO
+.BR thwh (1),
+.BR yhwh-company (7)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/lib/company

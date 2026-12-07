@@ -1,0 +1,29 @@
+.TH "landfill-the-radicals" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-the-radicals \- course in kanji and traditional hanzi
+.SH DESCRIPTION
+The course pairs traditional hanzi and Joyo kanji with short memory cues.
+Lessons introduce recurring components before characters that combine them.
+LuaLaTeX, latexmk and Python 3.9 or newer turn the checked-in study tables
+and TeX sources into the book.
+.SH USAGE
+.B "make build"
+.br
+.B "make pdf"
+.SH FILES
+.TP
+.I "assembly/study.tsv"
+Character, keyword and memory-cue table.
+.TP
+.I "assembly/shapes.tsv"
+Shape index source.
+.TP
+.I "ld/the-radicals.tex"
+Book entry point.
+.TP
+.I "build/the-radicals.pdf"
+Generated book.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/the-radicals"
+.SH SEE ALSO
+.BR "landfill-radicalize" (7)

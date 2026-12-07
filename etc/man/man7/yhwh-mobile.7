@@ -1,0 +1,38 @@
+.TH "YHWH-MOBILE" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+yhwh-mobile \- YHWH workspace for Android, iPhone, and iPad
+.SH DESCRIPTION
+Capacitor packages the desktop renderer for mobile. The app provides a
+file drawer, tab switcher, note editor, and programmable Initial. Use edge
+swipes to access Files and the Logos menu to open the Initial. Tablets
+show a wider layout and visible tab strip.
+.PP
+Native adapters provide storage and application operations within the phone's
+available permissions. The Initial runs in the app workspace, and Eternal
+keeps local conversation history.
+.SH BUILD
+From the parent YHWH checkout,
+.B make mobile-build
+builds shared assets,
+.B make mobile-sync
+copies them into both native projects, and
+.B make mobile-check
+runs storage, model, and browser UI checks.
+.B make android-apk
+produces an Android debug APK.
+.B make ios
+syncs and opens the iOS project in Xcode on macOS.
+.SH FILES
+.TP
+.I android/
+Gradle project.
+.TP
+.I ios/App/App.xcodeproj
+Xcode project.
+.SH SEE ALSO
+.BR yhwh (7),
+.BR yhwh-default (1),
+.BR yhwh-health (7),
+.BR ten-is-time (7)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/src/yhwh-mobile

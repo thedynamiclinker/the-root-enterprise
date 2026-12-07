@@ -1,0 +1,23 @@
+.TH "landfill-assure" "3" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-assure \- normalize common Python input types
+.SH DESCRIPTION
+Import assure to call its input-normalization helpers. plural(value) wraps
+scalar strings, numbers, bytes and booleans in a one-element list.
+singular(value) unwraps nested singletons until it reaches one of those
+scalar types. The bytes, stream and vector modules expose their functions
+through the same package.
+.SH FILES
+.TP
+.I "src/assure/__init__.py"
+Exported functions.
+.TP
+.I "tests/test_assure_vector.py"
+Vector examples.
+.TP
+.I "tests/test_assure_stream.py"
+Stream examples.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/assure"
+.SH SEE ALSO
+.BR "landfill-assure" (7)

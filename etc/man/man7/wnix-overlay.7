@@ -1,0 +1,25 @@
+.TH "WNIX-OVERLAY" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+wnix\-overlay \- standalone WNIX Nix package overlay
+.SH DESCRIPTION
+The overlay flake exports
+.B overlays.default
+and package outputs for
+.BR x86_64-linux .
+The default package collects the overlay's derivations into a build environment.
+From the overlay directory, run
+.B make check
+to check the flake, or
+.B nix build
+to build the default package.
+.SH FILES
+.TP
+.I flake.nix
+Overlay and build environment outputs.
+.TP
+.I src/bin/
+Package definitions and overrides.
+.SH SEE ALSO
+.BR wnix-config (7)
+.SH SOURCE
+.I "src/notarealdeveloper/nix/overlay"

@@ -1,0 +1,39 @@
+.TH "OLD-BOOKS-INDIA" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+old-books-india \- Sanskrit and English editions of the Gita and the Indian epics
+.SH DESCRIPTION
+The reading files open with Brāhmī titles and a writing-history plate. The source keeps Devanagari available alongside the modern Brāhmī transliteration. The two longer epics' source alignments and OCR still need editorial review.
+Run the targets below from the collection root.
+.SH BOOK TARGETS
+.nf
+bhagavad-gita
+mahabharata
+ramayana
+.fi
+.SH BUILD TARGETS
+.TP
+.BI "make " book
+Stage the selected reading PDF from \fIeditions/\fR and open it
+with \fBROOT_OPEN\fR, which defaults to \fBxdg-open\fR.
+Plain \fBmake\fR selects \fBbhagavad-gita\fR.
+.TP
+.B make build
+Stage the checked-in PDFs in \fIbuild/\fR.
+.TP
+.BI "make rebuild-" book
+Typeset the editable source and stage its PDF in \fIbuild/\fR.
+.TP
+.B make check
+Validate the available source data.
+.TP
+.B make install, make develop
+Copy or link the reading PDFs under
+\fBPREFIX\fR/\fIshare/doc/old-books/india/\fR.
+The default prefix is \fI~/.global\fR.
+.SH FILES
+.I SCRIPT-HISTORY.md
+provides source or writing-history notes.
+See the editable edition's README for text witnesses and review status.
+.SH SOURCE
+.PP
+.I src/the-old-books/india

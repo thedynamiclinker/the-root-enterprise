@@ -1,0 +1,24 @@
+.TH "landfill-gen" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-gen \- bootstrap commands and text-agent adapters
+.SH DESCRIPTION
+This New World bootstrap package includes a ports frontend and single-request
+agent filters. The ports frontend lists, fetches and installs repositories
+from a configured ports Makefile. The ask action reads one prompt from stdin
+and writes the response to stdout.
+.SH FILES
+.TP
+.I "bin/gen"
+Ports and agent frontend.
+.TP
+.I "bin/gen-http"
+Chat-completions HTTP adapter.
+.TP
+.I "bin/gen-codex"
+Read-only Codex CLI adapter.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/gen"
+.SH SEE ALSO
+.BR "landfill-gen" (1),
+.BR "landfill-gen2" (1),
+.BR "landfill-nsh" (7)

@@ -1,0 +1,31 @@
+.TH "RUBBERHOSE" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+rubberhose \- historical Rubberhose encrypted storage source
+.SH DESCRIPTION
+Rubberhose 0.8.3 is an alpha snapshot of an encrypted storage experiment.
+The source tree includes a command-line client, a userspace daemon,
+kernel device code, and design documentation. The original guide
+describes its extent and keymap file formats.
+Use this checkout to study the implementation and its historical interfaces.
+.SH FILES
+.TP
+.I README
+Original build and test instructions.
+.TP
+.I doc/hose.1
+Original manual for the client.
+.TP
+.I doc/ARCHITECTURE
+Design notes.
+.TP
+.I hose/ and hosed/
+Client and daemon source.
+.TP
+.I confused/
+Build-time C configuration-code generator.
+.SH SEE ALSO
+.BR rubberhose-hose (1),
+.BR rubberhose-hosed (7),
+.BR rubberhose-confused (7)
+.SH SOURCE
+.I "src/worse-is-better/rubberhose"

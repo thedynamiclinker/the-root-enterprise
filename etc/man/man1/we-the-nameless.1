@@ -1,0 +1,19 @@
+.TH "WE-THE-NAMELESS" 1 "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+we-the-nameless \- open the installed We The Nameless reading PDF
+.SH SYNOPSIS
+.B we-the-nameless
+.SH DESCRIPTION
+Open the reading PDF with \fBOPEN\fR, or with \fBxdg-open\fR by default.
+The launcher first looks for \fIshare/we-the-nameless/master.pdf\fR
+relative to its installation prefix.
+When run as \fIbin/we-the-nameless\fR in a manuscript checkout, it can
+fall back to \fImaster.pdf\fR beside \fImaster.tex\fR.
+.SH EXIT STATUS
+The launcher returns 1 when it cannot read the PDF.
+Otherwise it executes the viewer and returns its status.
+.SH SEE ALSO
+.BR we-the-nameless (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless

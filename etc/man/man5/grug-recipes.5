@@ -1,0 +1,25 @@
+.TH "GRUG-RECIPES" "5" "2026-12-06" "Root Enterprise" "File Formats"
+.SH NAME
+grug\-recipes \- named recipe files for grug
+.SH DESCRIPTION
+In a recipe file, a name followed by a colon begins a recipe. Multiword
+names can form a hierarchy. A command can follow the colon on the same line
+or appear on indented lines below the name. Bash positional parameters
+refer to arguments passed after the recipe name and optional
+.BR \-\- .
+A setup section can contain shell aliases, exports and source lines.
+.PP
+The runner executes recipe bodies as Bash code. Review unfamiliar files
+before running them.
+.SH EXAMPLES
+.EX
+notes: find . \-type f \-name '*.md'
+notes first:
+    notes | head \-n 1
+.EE
+.PP
+Run
+.B grug notes first
+to print the first result.
+.SH SEE ALSO
+.BR grug (1)

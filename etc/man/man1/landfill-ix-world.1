@@ -1,0 +1,22 @@
+.TH "landfill-ix-world" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-ix-world \- run commands in guest package roots
+.SH SYNOPSIS
+.B "ix-world --help"
+.br
+.B "ix-world run WORLD COMMAND [ARG ...]"
+.br
+.B "ix-world source WORLD DIRECTORY COMMAND [ARG ...]"
+.SH DESCRIPTION
+The archived New World filesystem includes ix-world to initialize and enter
+alternate package roots. Run it inside the assembled system as root. The run
+action uses a named world under /pkg. The source action also makes a supplied
+directory available to the guest command.
+.SH FILES
+.TP
+.I "ix-world"
+Guest world and package-root management.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/root/dst/bin"
+.SH SEE ALSO
+.BR "landfill-root" (7)

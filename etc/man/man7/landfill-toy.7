@@ -1,0 +1,22 @@
+.TH "landfill-toy" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-toy \- minimal Toybox container image
+.SH DESCRIPTION
+The Nix flake builds a container organized around Toybox. The Makefile builds
+and loads the image under the name toy and can start an interactive
+container.
+.SH USAGE
+.B "make build"
+.br
+.B "make run"
+.SH FILES
+.TP
+.I "flake.nix"
+Nix image definition.
+.TP
+.I "Makefile"
+Build, run and cleanup targets.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/toy"
+.SH SEE ALSO
+.BR "landfill-busy" (7)

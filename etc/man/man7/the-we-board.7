@@ -1,0 +1,44 @@
+.TH "THE-WE-BOARD" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+the-we-board \- Android keyboard for character conversion by keyword or reading
+.SH DESCRIPTION
+We Board is an Android input method. Type a reading or an English keyword
+and tap a suggestion to insert the corresponding character or phrase.
+Examples include
+.B nan
+for 男 and
+.B munus
+for 𒊩. Use the toolbar to switch between Convert and ABC. The chevron opens
+the full suggestion grid.
+.PP
+Open
+.B Try it
+to enable and select the keyboard. The default Space key keeps what you
+typed. Enable exact matches with Space in Preferences if you want
+Space to convert. Configure input and output language pairs in
+.BR "Suggestion languages" .
+.SH BUILD
+Run
+.B make apk
+to produce
+.IR build/weboard-debug.apk .
+.B make core-test
+tests the dictionary core without an Android SDK.
+.B make device-install
+builds and installs the APK on an adb-connected device.
+Use JDK 17 and Android SDK platform 35 with build tools 35.0.0.
+.SH FILES
+.TP
+.I app/src/main/assets/dictionary.txt
+Bundled keyword dictionary.
+.TP
+.I words/
+Curated source mappings for
+.BR "make dictionary" .
+.TP
+.I core/
+Java dictionary parser and candidate index.
+.SH SEE ALSO
+.BR we-board-dictionary (5)
+.SH SOURCE
+.I src/the-third-mountain/the-we-board

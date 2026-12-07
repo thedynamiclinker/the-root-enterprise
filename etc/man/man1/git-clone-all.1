@@ -1,0 +1,19 @@
+.TH "GIT-CLONE-ALL" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+git\-clone\-all \- clone the GitHub repositories listed for an owner
+.SH SYNOPSIS
+.B git clone-all
+.I OWNER
+.RI [ DIRECTORY ]
+.SH DESCRIPTION
+Query
+.B git repos
+for the owner's listing and clone each result in
+.IR DIRECTORY/owner/repository .
+The destination uses lowercase owner and repository names. Existing
+destination directories are skipped. The default directory is the current
+working directory.
+.SH SEE ALSO
+.BR git-repos (1),
+.BR git-clone (1),
+.BR exec-suite (7)

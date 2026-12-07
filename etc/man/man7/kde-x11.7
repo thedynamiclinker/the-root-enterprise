@@ -1,0 +1,27 @@
+.TH "KDE-X11" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+kde-x11 \- Plasma Workspace X11 session for WNIX
+.SH DESCRIPTION
+KDE X11 is a Plasma Workspace 6.6.6 fork for WNIX. Choose
+.B KDE
+at the login screen to start Plasma Shell and KWin on Xorg. The session
+entry runs
+.BR startplasma-x11 .
+.PP
+The source tree includes workspace applets, runners, wallpapers,
+configuration modules, task and notification libraries, and
+session startup.
+.SH FILES
+.TP
+.I login-sessions/kde.desktop.cmake
+Installed KDE session definition.
+.TP
+.I startkde/
+Plasma session startup code.
+.TP
+.I kcms/
+Workspace settings modules.
+.SH SEE ALSO
+.BR qde (7)
+.SH SOURCE
+.I src/the-third-mountain/kde-x11

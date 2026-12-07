@@ -1,0 +1,50 @@
+.TH "ALPHA-OMEGA" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+alpha-omega \- build a linked reading edition and maintain its shared vocabulary
+.SH DESCRIPTION
+Alpha Omega is the source edition for the shared Logos Demos vocabulary. It defines the core terms and alphabet and language layers, and ships a concordance and source witnesses.
+Run the targets below from the checkout root.
+Website generation needs Python 3.9 or newer.
+The EPUB uses Pandoc for source notes, and the PDF uses LuaLaTeX
+and the fonts listed in the repository README.
+.SH BUILD TARGETS
+.TP
+.B make website
+Generate the linked site in \fIdist/\fR.
+This is the default target.
+.TP
+.B make serve
+Build the website and preview it on \fB127.0.0.1:8430\fR.
+Set \fBPORT\fR to use a different port.
+.TP
+.B make book
+Write \fIbuild/alpha-omega.pdf\fR.
+Use \fBmake pdf\fR to build and open it.
+.TP
+.B make ebook
+Write \fIbuild/alpha-omega.epub\fR.
+.TP
+.B make dict
+Export the linked dictionary to \fIetc/dict/\fR for use as a YHWH folder root.
+.TP
+.B make check
+Check term definitions and reading references.
+.TP
+.B make sync
+Refresh shared builder and vocabulary snapshots across the related
+checkouts in the workspace.
+This writes to companion repositories.
+.SH FILES
+.I etc/reading.txt
+contains the linked reading.
+.I etc/labels.tsv
+maps IDs to printed labels.
+.I etc/witnesses/
+and
+.I etc/concordance.tsv
+contain source evidence and the concordance.
+.SH SEE ALSO
+.BR logos-book (1)
+.SH SOURCE
+.PP
+.I src/logos-demos/alpha-omega

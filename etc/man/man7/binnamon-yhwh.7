@@ -1,0 +1,24 @@
+.TH "BINNAMON-YHWH" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+binnamon-yhwh \- YHWH workspace integration for Binnamon
+.SH DESCRIPTION
+The Binnamon workspace adapter starts the YHWH Electron app from an existing
+checkout. It presents native applications and the Nemo-managed desktop in
+tabs. The Cinnamon panel still lists the associated windows.
+.PP
+Use Super+Shift+Esc to return to the workspace. Ctrl+Shift+E toggles Files,
+Ctrl+Shift+B toggles the maximized terminal, and Ctrl+Shift+F toggles both
+panes as a group. The Profile Pictures panel opens the signed-in user's
+shared YHWH picture settings.
+.SH FILES
+.TP
+.I yhwh
+Shell launcher for the configured checkout.
+.TP
+.I electron/
+Workspace bridge code loaded by the Electron launcher.
+.SH SEE ALSO
+.BR binnamon (7),
+.BR yhwh-default (1)
+.SH SOURCE
+.I src/the-third-mountain/binnamon/binnamon

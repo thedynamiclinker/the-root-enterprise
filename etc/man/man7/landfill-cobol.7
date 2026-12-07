@@ -1,0 +1,19 @@
+.TH "landfill-cobol" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-cobol \- GnuCOBOL hello-world example
+.SH DESCRIPTION
+A small COBOL program with a Makefile for the compile-and-run cycle. The
+build target calls GnuCOBOL’s cobc with executable output and creates
+\&./hello. The clean target removes that build product.
+.SH USAGE
+.B "make build"
+.br
+.B "make run"
+.br
+.B "make clean"
+.SH FILES
+.TP
+.I "hello.cob"
+COBOL source.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/cobol"

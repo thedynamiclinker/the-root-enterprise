@@ -1,0 +1,45 @@
+.TH "TEXT" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+text \- look up text in character tables or reverse lines or characters
+.SH SYNOPSIS
+.B text
+.RB { sn | S | mn | M | bidi | BD | B | D }
+.RI [ ARG " ...]"
+.SH DESCRIPTION
+.B text
+dispatches to one of the adjacent Exec commands and passes through
+the remaining arguments.
+.TP
+.BR sn ", " S
+Search the kanji table with Mandarin Pinyin and Japanese kana.
+.TP
+.BR mn ", " M
+Search the kanji table with Chinese forms and English Remembering the
+Kanji keywords.
+.TP
+.BR bidi ", " BD
+Reverse line order by default, or pass options through to the filter.
+.B B
+selects its character mode and
+.B D
+selects its line mode.
+.SH LOOKUP OPTIONS
+For
+.B sn
+and
+.BR mn ,
+arguments or standard input supply case-insensitive grep patterns.
+Empty input lists all entries. Output is tab-separated. Select columns
+with
+.BR \-z ,
+.BR \-a ,
+or
+.BR \-n .
+The kanji column is always included.
+.SH EXAMPLES
+.EX
+text sn \-z 'root'
+text bidi \-\-help
+.EE
+.SH SEE ALSO
+.BR exec-suite (7)

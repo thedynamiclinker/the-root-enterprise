@@ -1,0 +1,42 @@
+.TH "YHWH-NHS" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+yhwh-nhs \- review Markdown flashcards from the YHWH curriculum
+.SH SYNOPSIS
+.B nhs
+.RB [ \-i | \-\-el ]
+.RB [ \-\-track
+.BR east | west | all ]
+.RB [ \-\-grade
+.IR grade ]
+.RI [ file | directory | - " ...]"
+.SH DESCRIPTION
+This is the
+.B nhs
+program shipped in YHWH. Supply cards as a Markdown file, a directory
+of Markdown files, or standard input. With no operands it reads piped
+input when present and otherwise uses the bundled curriculum.
+.SH OPTIONS
+.TP
+.B \-i
+Review interactively. When input is piped, answers use the controlling
+terminal.
+.TP
+.B \-\-el
+Emit one
+.I nhs.card/v1
+JSON record per line.
+.TP
+.BR \-\-ordered ", " \-\-shuffle
+Keep curriculum order or shuffle the selected cards.
+.TP
+.BI \-\-limit " N"
+Limit the number of cards.
+.SH EXAMPLE
+.EX
+nhs \-\-el \-\-track east \-\-grade k \-\-limit 10
+.EE
+.SH SEE ALSO
+.BR yhwh (7),
+.BR nsh (7)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/bin/nhs

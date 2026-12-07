@@ -1,0 +1,30 @@
+.TH "CHINA-I-CHING" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+china-i-ching \- read and rebuild the bilingual edition of I Ching
+.SH DESCRIPTION
+The 64 hexagrams and the Ten Wings paired with James Legge's English. Judgment and line-statement matches keep their explicit anchors.
+.SH BUILD TARGETS
+In the Old Books China checkout, run \fBmake i-ching\fR to
+stage and open the checked-in reading PDF.
+Run \fBmake rebuild-i-ching\fR to typeset the editable sources into
+\fIbuild/i-ching.pdf\fR.
+.PP
+The title directory has its own Make entry points.
+Run \fBmake pdf\fR there to typeset the reading edition or
+\fBmake validate\fR to inspect its data.
+In the We The Nameless demos collection, the parent aliases include
+\fBmake i-ching\fR and \fBmake i-ching-ebook\fR.
+.SH FILES
+.I README.md
+records the witnesses, numbering, and alignment status.
+\fIcorpus.json.gz\fR stores normalized text and source evidence.
+In the generated \fItex/\fR passages, the third verse argument is
+reserved for commentary.
+.SH SEE ALSO
+.BR old-books-china (7),
+.BR we-logos-demos (7)
+.SH SOURCE
+.PP
+.I src/the-old-books/china/china-i-ching
+.PP
+.I src/logos-demos/we-the-nameless/logos/demos/china-i-ching

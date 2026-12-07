@@ -1,0 +1,29 @@
+.TH "GROUPBY" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+groupby \- group delimited rows by a selected field
+.SH SYNOPSIS
+.B groupby
+.RB [ \-f
+.IR FIELD ]
+.RB [ \-F
+.IR SEPARATOR ]
+.RI [ FILE ]
+.SH DESCRIPTION
+Read delimited records using pandas, put rows with the same key into the
+same group, and write one line for each group. Field numbering starts at
+one. The default grouping field is 1. Read from standard input when no
+file is supplied.
+.SH OPTIONS
+.TP
+.BI "\-F " PATTERN
+Input field separator. The default matches runs of whitespace.
+.TP
+.BI "\-1 " STRING
+Output separator between the key and the remaining fields.
+.TP
+.BI "\-2 " STRING
+Output separator between the remaining fields.
+Both output separators default to a tab.
+.SH SEE ALSO
+.BR awk (1),
+.BR exec-suite (7)

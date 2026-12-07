@@ -1,0 +1,35 @@
+.TH "landfill-nsh" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-nsh \- run shell code or open the New World shell REPL
+.SH SYNOPSIS
+.B "nsh [OPTION ...] [FILE [ARG ...]]"
+.br
+.B "nsh -c SOURCE [NAME [ARG ...]]"
+.SH DESCRIPTION
+nsh runs shell source first. Supply source with -c, a file, or stdin. A
+terminal invocation without arguments starts a REPL. Set NSH_SHELL to choose
+the interpreter. A nitpick value of 2 selects native-only behavior, which is
+useful for scripts that need conventional shell behavior.
+.SH OPTIONS
+.TP
+.B "\-c SOURCE"
+Read source from the argument.
+.TP
+.B "\-n LEVEL"
+Set nitpick behavior from 0 to 2.
+.TP
+.B "\-\-check FILE"
+Check a file using the native parser.
+.SH FILES
+.TP
+.I "bin/nsh"
+Lowercase entry point to the common launcher.
+.TP
+.I "share/new-world/repl.sh"
+Interactive implementation.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/nsh"
+.SH SEE ALSO
+.BR "landfill-nsh" (7),
+.BR "landfill-nhs" (1),
+.BR "landfill-at" (1)

@@ -1,0 +1,38 @@
+.TH "SINAMMON" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+sinammon \- open the YHWH workspace in GTK and WebKitGTK
+.SH SYNOPSIS
+.B sinammon
+.RI [ path ]
+.br
+.B sinammon \-\-check\-runtime
+.br
+.B yhwh open sinammon
+.RI [ path ]
+.SH DESCRIPTION
+Sinammon opens the shared YHWH files, editor, terminal, and settings in a GTK 3
+window. Cinnamon CJS hosts the native window. WebKitGTK displays the
+shared renderer, while Node supplies filesystem and shell operations.
+.PP
+Build and register the user desktop entry with
+.B make sinammon-install
+from the YHWH checkout. The runtime needs CJS, GTK 3, and WebKitGTK
+4.1 with WebKitGTK 2.40 or later. Use
+.B \-\-check\-runtime
+to check availability without opening a window.
+.SH ENVIRONMENT
+.TP
+.B SINAMMON_CJS
+Select a CJS executable.
+.TP
+.B GI_TYPELIB_PATH
+Provide GObject introspection libraries from another installation.
+.TP
+.B SINAMMON_DATA_DIR
+Override Sinammon's separate window and reading state directory.
+.SH SEE ALSO
+.BR yhwh (1),
+.BR yhwh-default (1),
+.BR binnamon (7)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/src/yhwh-sinammon

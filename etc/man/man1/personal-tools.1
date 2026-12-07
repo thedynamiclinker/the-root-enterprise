@@ -1,0 +1,35 @@
+.TH "PERSONAL-TOOLS" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+personal\-tools \- personal media, text, and development utilities
+.SH DESCRIPTION
+These executables live under
+.I bin/
+in the personal checkout. Install the parent directory on
+.B PATH
+or invoke the script by its checkout path.
+.TP
+.BR atbash " [" TEXT " ...]"
+Reverse the alphabet mapping for supported scripts. Arguments are joined
+by spaces. With no arguments, the filter reads standard input.
+.TP
+.BI "lean-new " NAME
+Initialize a Lean project through Lake using the script's Lean configuration.
+.TP
+.B lean-run
+In a Lake project, query Lake for the local package and run its executable.
+.TP
+.BR ffmpeg-split ", " ffmpeg-slice ", " ffmpeg-cat-better
+Split a file into time windows, concatenate selected windows from one input,
+or join compatible MKV inputs. See
+.BR personal-ffmpeg (1) .
+.TP
+.BR transcript
+Download subtitles for one or more videos and write transcripts. See
+.BR transcript (1) .
+.TP
+.B we-progress
+Calculate a Bible reading position from a timed schedule. See
+.BR we-progress (1) .
+.SH SEE ALSO
+.BR notarealdeveloper-personal (7),
+.BR personal-templates (7)

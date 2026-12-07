@@ -1,0 +1,40 @@
+.TH "SUDOCODE" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+sudocode \- read, typeset, and install The Book of Roots
+.SH DESCRIPTION
+Sudocode is The Book of Roots, a company handbook for developers arranged
+as a Unix-style Obsidian vault.
+The root \fIREADME.md\fR starts the reading, the vault holds linked notes,
+and \fIusr/share/dict/\fR holds the dictionary used by The Big LD Dict.
+.SH BUILD TARGETS
+.TP
+.B make pdf
+Assemble the Markdown, typeset \fIsrc/sudocode.pdf\fR, and open it.
+Set \fBOPEN=true\fR to suppress the viewer.
+Set \fBIMAGE_TRANSCRIPTS=1\fR to print draft OCR and ASCII transcriptions
+beside the manuscript images.
+.TP
+.B make install
+Copy the dictionary and README under \fBPREFIX\fR, which defaults to
+\fI/usr/local\fR.
+.TP
+.B make develop
+Link the dictionary and README from the checkout.
+This target requires an empty \fBDESTDIR\fR.
+.TP
+.B make uninstall
+Remove the installed dictionary entries and README for the same prefix.
+.SH FILES
+.TP
+.I src/BUILD.md
+Build dependencies, print navigation, and Obsidian publishing notes.
+.TP
+.I src/dictionary.mk
+Dictionary and README install rules.
+.SH SEE ALSO
+.BR sudocode-assemble (1),
+.BR sudocode-compilation (7),
+.BR the-big-ld-dict (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/sudocode

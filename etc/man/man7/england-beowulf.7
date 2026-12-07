@@ -1,0 +1,30 @@
+.TH "ENGLAND-BEOWULF" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+england-beowulf \- read and rebuild the bilingual edition of Beowulf
+.SH DESCRIPTION
+The complete 43-fitt Old English witness is paired with J. Lesslie Hall. The fitt matches are explicit and internal boundaries approximate.
+.SH BUILD TARGETS
+In the Old Books England checkout, run \fBmake beowulf\fR to
+stage and open the checked-in reading PDF.
+Run \fBmake rebuild-beowulf\fR to typeset the editable sources into
+\fIbuild/beowulf.pdf\fR.
+.PP
+The title directory has its own Make entry points.
+Run \fBmake pdf\fR there to typeset the reading edition or
+\fBmake validate\fR to inspect its data.
+In the We The Nameless demos collection, the parent aliases include
+\fBmake beowulf\fR and \fBmake beowulf-ebook\fR.
+.SH FILES
+.I README.md
+records the witnesses, numbering, and alignment status.
+\fIcorpus.json.gz\fR stores normalized text and source evidence.
+In the generated \fItex/\fR passages, the third verse argument is
+reserved for commentary.
+.SH SEE ALSO
+.BR old-books-england (7),
+.BR we-logos-demos (7)
+.SH SOURCE
+.PP
+.I src/the-old-books/england/england-beowulf
+.PP
+.I src/logos-demos/we-the-nameless/logos/demos/england-beowulf

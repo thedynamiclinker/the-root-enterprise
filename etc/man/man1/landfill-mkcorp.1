@@ -1,0 +1,21 @@
+.TH "landfill-mkcorp" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-mkcorp \- generate and build Hello Corporation examples
+.SH SYNOPSIS
+.B "./mkcorp"
+.SH DESCRIPTION
+Run mkcorp from a dedicated working directory with the development tools from
+nix develop. It creates a hello directory, generates sample projects and
+attempts their build and installation. It also writes a top-level Makefile
+and .gitignore in the invocation directory.
+.SH FILES
+.TP
+.I "mkcorp"
+Bash generator.
+.TP
+.I "flake.nix"
+Development shell containing build tools.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/hello-corporation"
+.SH SEE ALSO
+.BR "landfill-hello-corporation" (7)

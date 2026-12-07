@@ -1,0 +1,47 @@
+.TH "OLD-BOOKS-CHINA" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+old-books-china \- eleven bilingual reading editions of Chinese classics
+.SH DESCRIPTION
+The anthology includes philosophical sayings, ritual texts, poetry, a military treatise, and the Dream of the Red Chamber. The collection's Dream build uses the earlier bilingual corpus. The standalone illustrated edition is documented in \fBdream\fR(7).
+Run the targets below from the collection root.
+.SH BOOK TARGETS
+.nf
+analects
+art-of-war
+book-of-documents
+book-of-rites
+classic-of-poetry
+doctrine-of-the-mean
+dream-of-the-red-chamber
+great-learning
+i-ching
+mencius
+spring-and-autumn-annals
+.fi
+.SH BUILD TARGETS
+.TP
+.BI "make " book
+Stage the selected reading PDF from \fIeditions/\fR and open it
+with \fBROOT_OPEN\fR, which defaults to \fBxdg-open\fR.
+Plain \fBmake\fR selects \fBanalects\fR.
+.TP
+.B make build
+Stage the checked-in PDFs in \fIbuild/\fR.
+.TP
+.BI "make rebuild-" book
+Typeset the editable source and stage its PDF in \fIbuild/\fR.
+.TP
+.B make check
+Validate the available source data.
+.TP
+.B make install, make develop
+Copy or link the reading PDFs under
+\fBPREFIX\fR/\fIshare/doc/old-books/china/\fR.
+The default prefix is \fI~/.global\fR.
+.SH FILES
+.I VERSE_CONCORDANCE.md
+provides source or writing-history notes.
+See the editable edition's README for text witnesses and review status.
+.SH SOURCE
+.PP
+.I src/the-old-books/china

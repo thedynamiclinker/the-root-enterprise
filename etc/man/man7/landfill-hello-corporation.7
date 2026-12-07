@@ -1,0 +1,25 @@
+.TH "landfill-hello-corporation" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-hello-corporation \- hello-world build and toolchain exercise
+.SH DESCRIPTION
+The Hello Corporation uses Hello World to explore build tooling and developer
+environments. The Nix development shell bundles C, Rust, Haskell and Python
+tools. The mkcorp script generates and builds example projects under a hello
+directory in the caller’s working directory.
+.SH USAGE
+.B "nix develop"
+.SH FILES
+.TP
+.I "README.md"
+Project story and build walkthrough.
+.TP
+.I "flake.nix"
+Development shell and hello-corporation command.
+.TP
+.I "mkcorp"
+Example project generator.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/hello-corporation"
+.SH SEE ALSO
+.BR "landfill-mkcorp" (1),
+.BR "landfill-hellos" (7)

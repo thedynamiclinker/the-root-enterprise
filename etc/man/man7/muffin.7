@@ -1,0 +1,24 @@
+.TH "MUFFIN" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+muffin \- window manager and compositor for Binnamon
+.SH DESCRIPTION
+Muffin is a Mutter fork adapted for Cinnamon. The Binnamon desktop uses it
+for window placement, focus, compositing, workspaces, and display layout.
+.PP
+The source includes Clutter for scene graphs and Cogl for graphics
+acceleration. The checkout uses Meson and includes distro packaging metadata.
+.SH FILES
+.TP
+.I src/
+Window management and compositor code.
+.TP
+.IR clutter/ ", " cogl/
+Bundled graphics libraries.
+.TP
+.I doc/man/muffin.1
+Manual for the standalone window manager.
+.SH SEE ALSO
+.BR binnamon (7),
+.BR nemo (7)
+.SH SOURCE
+.I src/the-third-mountain/muffin

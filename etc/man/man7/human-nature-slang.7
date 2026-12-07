@@ -1,0 +1,48 @@
+.TH "HUMAN-NATURE-SLANG" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+human\-nature\-slang \- linked-vocabulary edition of Human Nature Slang
+.SH DESCRIPTION
+
+The checkout builds an offline website, a PDF, an EPUB, and a directory
+of dictionary notes. From the checkout, run
+.B make website
+for
+.IR dist/index.html ,
+.B make book
+for
+.IR build/human-nature-slang.pdf ,
+.B make ebook
+for the EPUB, or
+.B make dict
+for the dictionary. Use
+.B make check
+to validate the reading and term references.
+.B make serve
+previews the website on loopback port 8451 unless
+.B PORT
+overrides it.
+.PP
+The web and dictionary builders use Make and Python 3.9 or newer. EPUB
+source notes use Pandoc. PDF output also uses LuaLaTeX and the fonts
+listed in the checkout README.
+.SH FILES
+.TP
+.I etc/reading.txt
+Reading with links to term IDs.
+.TP
+.I etc/terms.tsv
+Definitions as a tab-separated term ID and referenced terms.
+.TP
+.I etc/labels.tsv
+Display labels.
+.TP
+.I etc/dict/
+Generated notes for use as a YHWH folder root.
+.TP
+.I bin/book
+Edition build entry point.
+.SH SEE ALSO
+.BR hns-book (1),
+.BR human-says-nonsense (7)
+.SH SOURCE
+.I "src/worse-is-better/human-nature-slang"

@@ -1,0 +1,23 @@
+.TH "landfill-lualatex-example" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-lualatex-example \- build the LuaLaTeX example
+.SH DESCRIPTION
+The example uses LuaLaTeX to build and open its PDF. Its directory also
+contains a font-copy helper, and the edit target uses the Makefile’s editor
+setting.
+.SH USAGE
+.B "make pdf"
+.SH FILES
+.TP
+.I "lualatex.tex"
+LuaLaTeX source.
+.TP
+.I "copyfonts"
+Font-copy helper.
+.TP
+.I "Makefile"
+Build and viewer settings.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/texs/3-lualatex"
+.SH SEE ALSO
+.BR "landfill-texs" (7)

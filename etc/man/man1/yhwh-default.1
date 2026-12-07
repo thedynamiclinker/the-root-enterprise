@@ -1,0 +1,58 @@
+.TH "YHWH-DEFAULT" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+yhwh-default \- open and manage the default graphical YHWH workspace
+.SH SYNOPSIS
+.B yhwh-default
+.RI [ path ]
+.RB [ \-\-theme
+.IR name ]
+.br
+.B yhwh-default
+.I command
+.RI [ argument " ...]"
+.SH DESCRIPTION
+Open a directory or file in the graphical workspace. Each tab has an
+independent current directory, document, and shell. Files are regular
+filesystem entries. Inside an integrated terminal,
+.B yhwh open
+returns the selected file to the originating app tab.
+.PP
+Ctrl+Shift+E toggles Files. Ctrl+B toggles the terminal. Ctrl+T opens a
+tab, Ctrl+W closes the current tab, and Alt+Backspace opens the parent
+directory. Choose Settings, then Profiles, to edit the User and Root
+profile pictures.
+.SH COMMANDS
+.TP
+.BR open " [" \fIpath\fP "]"
+Open a file or directory relative to the calling directory.
+.TP
+.BR create ", " read ", " append ", " prepend
+Create a file, print its contents, append text, or prepend text.
+Run
+.B yhwh-default help
+for operands and the input format.
+.TP
+.BR list ", " search ", " move ", " rename
+Inspect or change filesystem entries. Move and rename protect existing
+destination files.
+.TP
+.BR config " [" \fIpath\fP "]"
+Print resolved configuration for a path as JSON.
+.TP
+.BR "avatar get" ", " "avatar set" ", " "avatar reset"
+Inspect, change, or restore a role's picture. Roles are
+.B user
+and
+.BR root .
+.SH EXAMPLES
+.EX
+yhwh-default ~/Documents
+yhwh-default avatar get user
+yhwh-default config .
+.EE
+.SH SEE ALSO
+.BR yhwh (1),
+.BR yhwh-three (1),
+.BR sinammon (1)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/src/yhwh-default

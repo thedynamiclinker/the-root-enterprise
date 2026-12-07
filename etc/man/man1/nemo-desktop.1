@@ -1,0 +1,31 @@
+.TH "NEMO-DESKTOP" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+nemo-desktop \- provide Cinnamon desktop icons
+.SH SYNOPSIS
+.B nemo-desktop
+.RI [ option " ...]"
+.SH DESCRIPTION
+Nemo Desktop manages desktop icons separately from the Nemo file manager.
+In Binnamon it uses Cinnamon work rectangles to keep icon placement
+inside the desktop's working area.
+.SH OPTIONS
+.TP
+.B \-\-quit
+Quit the desktop provider.
+.TP
+.B \-\-debug
+Enable diagnostics. Set
+.B NEMO_DEBUG
+to select topics such as
+.B Desktop
+or
+.BR Actions .
+.TP
+.BR \-\-help ", " \-\-version
+Print option help or the installed version.
+.SH SEE ALSO
+.BR nemo (1),
+.BR nemo (7),
+.BR binnamon (7)
+.SH SOURCE
+.I src/the-third-mountain/nemo/src/nemo-desktop-main.c

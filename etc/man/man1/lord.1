@@ -1,0 +1,67 @@
+.TH "LORD" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+lord \- send a prompt through an installed model CLI
+.SH SYNOPSIS
+.B lord
+.RI [ option " ...]"
+.RI [ request " ...]"
+.br
+.B lord
+.RI [ option " ...]"
+.B \-\-file
+.IR file " [argument ...]"
+.br
+.B lord auth
+.BR login | status
+.RB [ codex | claude ]
+.SH DESCRIPTION
+Lord wraps an installed Codex or Claude CLI. Pass a prompt as arguments
+or standard input.
+.B \-\-file
+reads a prompt file and supplies the remaining shell-quoted arguments
+to it.
+.B lord auth status
+checks provider login. A successful
+.B lord auth login
+saves the provider selection.
+.SH OPTIONS
+.TP
+.BI \-\-effort " level"
+Set effort using 0 through 5 or the names none, low, medium, high, xhigh,
+and max. The
+.B lord
+entry point defaults to medium. Other runner names use their own defaults.
+.TP
+.BI \-\-permission " mode"
+Select text, read, or write. The short forms are
+.BR \-n ,
+.BR \-i ,
+and
+.BR \-f .
+Text is the default. Filesystem modes use Codex.
+.TP
+.BI \-\-program " file"
+Supply readable program context.
+.TP
+.BR \-v ", " \-\-verbose
+Report the backend, effort, and permission on standard error.
+.SH ENVIRONMENT
+.TP
+.B LORD_BACKEND
+Override the executable with a runner accepting prompt arguments and
+standard input.
+.TP
+.BR LORD_CODEX ", " LORD_CLAUDE
+Override the provider executable.
+.SH FILES
+.TP
+.I $XDG_CONFIG_HOME/lord/provider
+Saved provider selection, using
+.I ~/.config
+when XDG_CONFIG_HOME is unset.
+.SH SEE ALSO
+.BR lord (7),
+.BR two (1),
+.BR yhwh (1)
+.SH SOURCE
+.I src/the-third-mountain/lord/bin/lord

@@ -1,0 +1,30 @@
+.TH "THE-ALPHABET" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+the-alphabet \- build the illustrated alphabet history Don't Finish the Pyramids
+.SH DESCRIPTION
+The manuscript follows the history of letters from Egyptian signs through
+Proto-Sinaitic, Paleo-Hebrew, Aramaic, and Hebrew to Greek, Latin, and Cyrillic.
+The appendices include a family table, sources, image credits,
+and the International Phonetic Alphabet.
+.SH BUILD TARGETS
+.TP
+.B make build
+Use latexmk and LuaLaTeX to generate \fIbuild/the-alphabet.pdf\fR.
+.TP
+.B make pdf
+Build, copy to \fIthe-alphabet.pdf\fR at the checkout root, and open it.
+This is also the default workflow.
+.TP
+.B make install
+Install the PDF under \fBPREFIX\fR/\fIshare/the-alphabet\fR and chapter sources
+under \fBPREFIX\fR/\fIlib/the-alphabet/chapters\fR.
+The default prefix is \fI~/.global\fR.
+Use \fBmake develop\fR for links and \fBmake uninstall\fR for removal.
+.SH FILES
+.I the-alphabet.tex
+sets the chapter order.
+.I format/book.tex
+defines the layout, and \fIassets/\fR holds illustrations.
+.SH SOURCE
+.PP
+.I src/shower-shoes/the-alphabet

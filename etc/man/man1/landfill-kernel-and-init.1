@@ -1,0 +1,20 @@
+.TH "landfill-kernel-and-init" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-kernel-and-init \- run Linux with a single statically linked init
+.SH SYNOPSIS
+.B "nix run .#qemu"
+.SH DESCRIPTION
+Start the flake’s qemu app from the checkout. It launches an x86-64 guest
+with 256 MiB, the built Linux kernel and a compressed initramfs. Kernel
+output uses the host terminal via the serial console.
+.SH FILES
+.TP
+.I "init.c"
+Program to run as PID 1.
+.TP
+.I "flake.nix"
+QEMU app definition.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/kernel-and-init"
+.SH SEE ALSO
+.BR "landfill-kernel-and-init" (7)

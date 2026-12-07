@@ -1,0 +1,33 @@
+.TH "landfill-lord" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-lord \- send a text request to a selected runner
+.SH SYNOPSIS
+.B "lord [OPTION ...] [REQUEST ...]"
+.br
+.B "lord auth login [codex|claude] [OPTION ...]"
+.br
+.B "lord auth status [codex|claude]"
+.SH DESCRIPTION
+lord reads a request from arguments, standard input or both. The invoked name
+selects default effort. law selects none, lawd selects low, lord selects
+medium and lorde selects high. The auth subcommands delegate login and status
+to the chosen provider.
+.SH OPTIONS
+.TP
+.B "\-\-effort LEVEL"
+Override the reasoning effort preset.
+.TP
+.B "\-\-permission LEVEL"
+Choose text, read or write permission.
+.TP
+.B "\-\-program FILE"
+Attach a prose program to the request.
+.SH FILES
+.TP
+.I "bin/lord"
+Runner and provider commands.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/lord"
+.SH SEE ALSO
+.BR "landfill-lord" (7),
+.BR "landfill-LD" (1)

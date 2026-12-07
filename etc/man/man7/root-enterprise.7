@@ -1,0 +1,35 @@
+.TH "ROOT-ENTERPRISE" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+root\-enterprise \- workspace for the Root Enterprise projects
+.SH DESCRIPTION
+The workspace groups independent Git checkouts by owner under
+.I src/\c
+\&. Its shell setup exposes local prefixes and Bash modules.
+Run workspace tools from this directory to discover projects without relying
+on individual checkout locations.
+.PP
+.B gits \-C src \-l
+lists checkouts.
+.B makes \-C src \-l
+lists Makefile directories.
+Use
+.B man \-M "$PWD/etc/man" 7 root-enterprise
+to open this page from the checkout.
+.SH FILES
+.TP
+.I mkroot
+Clone the curated workspace repository list.
+.TP
+.I etc/bashrc
+Set up workspace paths, prefixes, and shell functions.
+.TP
+.I etc/man-catalog.tsv
+Map workspace paths to manual page names and sections.
+.SH SEE ALSO
+.BR root-manual (7),
+.BR mkroot (1),
+.BR root-bashrc (5),
+.BR gits (1),
+.BR makes (1)
+.SH SOURCE
+.I "."

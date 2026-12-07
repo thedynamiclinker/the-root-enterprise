@@ -1,0 +1,43 @@
+.TH "BURN-MATH-CLASS" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+burn-math-class \- build the LaTeX editions of Burn Math Class
+.SH DESCRIPTION
+Burn Math Class: And Reinvent Mathematics for Yourself is Jason Wilkes's
+book developing mathematics from first principles.
+The LaTeX manuscript spans three acts, with chapterludes, a dictionary,
+an index, and edition-dependent deleted scenes.
+Run the targets below from the checkout root with latexmk, LuaLaTeX,
+the manuscript's TeX packages, and qpdf installed.
+.SH BUILD TARGETS
+.TP
+.B make basic-disclosure
+Write \fIburn-math-class-basic.pdf\fR with the deleted scenes omitted.
+.TP
+.B make segregated-disclosure
+Write \fIburn-math-class.pdf\fR and append the supplied deleted-scene PDFs.
+.TP
+.B make full-disclosure
+Write \fIburn-math-class-full.pdf\fR with the deleted appendix typeset
+from \fIdeleted-scenes/how-the-sausage-is-made.tex\fR.
+.TP
+.B make pdf
+Build the segregated edition and open it.
+Plain \fBmake\fR has the same effect.
+.SH FILES
+.TP
+.I burn-math-class.tex
+Main document, edition switches, and include order.
+.TP
+.I build/
+Per-edition intermediates and default TeX caches.
+.SH ENVIRONMENT
+.B LATEXMK
+and
+.B QPDF
+select the build tools.
+.B OPEN
+defaults to
+.BR xdg-open .
+.SH SOURCE
+.PP
+.I src/logos-demos/burn-math-class

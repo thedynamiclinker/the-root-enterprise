@@ -1,0 +1,23 @@
+.TH "landfill-nhs" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-nhs \- run the New World Python dialect
+.SH SYNOPSIS
+.B "nhs -c SOURCE"
+.br
+.B "nhs [FILE [ARG ...]]"
+.SH DESCRIPTION
+nhs runs Python source from an argument, a file or standard input. With a
+terminal and no source, it opens a REPL with a persistent Python namespace.
+NHS_PYTHON overrides the interpreter choice. NHS_HOME selects the
+configuration directory.
+.SH FILES
+.TP
+.I "bin/nhs"
+Lowercase Python dialect launcher.
+.TP
+.I "share/new-world/python.py"
+Python support.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/nsh"
+.SH SEE ALSO
+.BR "landfill-nsh" (7)

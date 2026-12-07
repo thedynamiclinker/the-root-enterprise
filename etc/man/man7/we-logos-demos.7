@@ -1,0 +1,29 @@
+.TH "WE-LOGOS-DEMOS" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+we-logos-demos \- build the twenty Logos Demos proofs of concept
+.SH DESCRIPTION
+The demos subtree contains bilingual draft editions with captured sources,
+paired passages, editable commentary, and shared publishing tools.
+The catalog includes Mesopotamian, Chinese, Greek, Indian, Latin, and
+Old English works. A book is addressable by its title slug or directory name.
+.SH BUILD TARGETS
+From the demos directory, plain \fBmake\fR shows help.
+\fBmake analects\fR builds that reading PDF, and suffixes such as
+\fB-ebook\fR, \fB-kdp\fR, \fB-lulu\fR, or \fB-suite\fR select other artifacts.
+Run \fBmake pdf\fR or \fBmake ebook\fR from a title's directory.
+.PP
+Use \fBmake status\fR for edition status, \fBmake validate\fR for data
+checks, or \fBmake audit\fR to inspect output evidence.
+See the local \fIREADME.md\fR for the full title table and variant suffixes.
+.SH EDITING
+Normalized corpora live in \fIcorpus.json.gz\fR in each title directory.
+The third argument of each generated TeX verse is the commentary slot.
+Normalization carries it forward and checks source identities.
+.SH SEE ALSO
+.BR we-logos (7),
+.BR old-books-china (7),
+.BR old-books-greece (7),
+.BR old-books-india (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless/logos/demos

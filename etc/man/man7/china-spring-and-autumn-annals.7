@@ -1,0 +1,30 @@
+.TH "CHINA-SPRING-AND-AUTUMN-ANNALS" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+china-spring-and-autumn-annals \- read and rebuild the bilingual edition of Spring and Autumn Annals
+.SH DESCRIPTION
+The chronicle retains twelve dukes and their regnal-year references, with James Legge's English. The Zuo commentary is outside this edition's scope.
+.SH BUILD TARGETS
+In the Old Books China checkout, run \fBmake spring-and-autumn-annals\fR to
+stage and open the checked-in reading PDF.
+Run \fBmake rebuild-spring-and-autumn-annals\fR to typeset the editable sources into
+\fIbuild/spring-and-autumn-annals.pdf\fR.
+.PP
+The title directory has its own Make entry points.
+Run \fBmake pdf\fR there to typeset the reading edition or
+\fBmake validate\fR to inspect its data.
+In the We The Nameless demos collection, the parent aliases include
+\fBmake spring-and-autumn-annals\fR and \fBmake spring-and-autumn-annals-ebook\fR.
+.SH FILES
+.I README.md
+records the witnesses, numbering, and alignment status.
+\fIcorpus.json.gz\fR stores normalized text and source evidence.
+In the generated \fItex/\fR passages, the third verse argument is
+reserved for commentary.
+.SH SEE ALSO
+.BR old-books-china (7),
+.BR we-logos-demos (7)
+.SH SOURCE
+.PP
+.I src/the-old-books/china/china-spring-and-autumn-annals
+.PP
+.I src/logos-demos/we-the-nameless/logos/demos/china-spring-and-autumn-annals

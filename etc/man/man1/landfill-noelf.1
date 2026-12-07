@@ -1,0 +1,23 @@
+.TH "landfill-noelf" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-noelf \- load a raw program built for the noelf loader
+.SH SYNOPSIS
+.B "noelf FILE"
+.br
+.B "make check"
+.SH DESCRIPTION
+The local build names the loader bin/LD. The install target names it noelf
+and copies the supplied examples to lib/noelf under the selected PREFIX. Use
+make check to exercise the two example programs in a temporary directory.
+.SH FILES
+.TP
+.I "src/LD.asm"
+Loader implementation.
+.TP
+.I "Makefile"
+Build, installation and example checks.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/noelf-2"
+.SH SEE ALSO
+.BR "landfill-noelf-2" (7),
+.BR "landfill-noelf" (7)

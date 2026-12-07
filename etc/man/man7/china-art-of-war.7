@@ -1,0 +1,30 @@
+.TH "CHINA-ART-OF-WAR" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+china-art-of-war \- read and rebuild the bilingual edition of The Art of War
+.SH DESCRIPTION
+Thirteen chapters paired with Lionel Giles's English. The edition maps the printed bilingual paragraph and list boundaries.
+.SH BUILD TARGETS
+In the Old Books China checkout, run \fBmake art-of-war\fR to
+stage and open the checked-in reading PDF.
+Run \fBmake rebuild-art-of-war\fR to typeset the editable sources into
+\fIbuild/art-of-war.pdf\fR.
+.PP
+The title directory has its own Make entry points.
+Run \fBmake pdf\fR there to typeset the reading edition or
+\fBmake validate\fR to inspect its data.
+In the We The Nameless demos collection, the parent aliases include
+\fBmake art-of-war\fR and \fBmake art-of-war-ebook\fR.
+.SH FILES
+.I README.md
+records the witnesses, numbering, and alignment status.
+\fIcorpus.json.gz\fR stores normalized text and source evidence.
+In the generated \fItex/\fR passages, the third verse argument is
+reserved for commentary.
+.SH SEE ALSO
+.BR old-books-china (7),
+.BR we-logos-demos (7)
+.SH SOURCE
+.PP
+.I src/the-old-books/china/china-art-of-war
+.PP
+.I src/logos-demos/we-the-nameless/logos/demos/china-art-of-war

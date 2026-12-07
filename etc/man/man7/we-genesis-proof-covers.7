@@ -1,0 +1,22 @@
+.TH "WE-GENESIS-PROOF-COVERS" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+we-genesis-proof-covers \- generate the simple or fancy cover for the Genesis KDP proof
+.SH DESCRIPTION
+Both historical proof-cover directories delegate to the main repository's
+\fBmake cover\fR target using their respective artwork style.
+Run \fBmake\fR from the chosen directory with \fBPROJECT_ROOT\fR set to the
+absolute path to the We The Nameless checkout.
+The historical relative path resolves to the checkout's \fIpub/\fR directory.
+.SH CONFIGURATION
+\fBINTERIOR\fR must name an existing interior PDF.
+\fBOUTPUT\fR selects the cover destination,
+\fBPAPER\fR the paper profile, and \fBVOLUME\fR the displayed volume name.
+The fancy recipe also checks for \fIassets/back.png\fR.
+.SH SEE ALSO
+.BR we-build (1)
+.SH SOURCE
+.I src/logos-demos/we-the-nameless/
+.br
+.I pub/20260914-genesis-kdp-proof-copies/cover/fancy/
+.br
+.I pub/20260914-genesis-kdp-proof-copies/cover/simple/

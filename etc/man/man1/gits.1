@@ -1,0 +1,64 @@
+.TH "GITS" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+gits \- discover Git checkouts and run Git in each selected repository
+.SH SYNOPSIS
+.B gits
+.RI [ OPTIONS ]
+.RB [ \-\- ]
+.I GIT-ARGUMENT
+.RI [ ...]
+.br
+.B gits
+.RI [ OPTIONS ]
+.B \-l
+.SH DESCRIPTION
+Discover Git checkouts under the search directory. For each selected
+repository, print its absolute path in list mode or run Git with the
+supplied arguments. A piped list of repository paths replaces discovery.
+With a piped list, Git receives empty standard input.
+.SH OPTIONS
+.TP
+.BR "\-C " DIR ", " "\-\-directory " DIR
+Search under DIR. The default is the current directory.
+.TP
+.BR "\-l" ", " "\-\-list"
+List matching paths when no Git arguments are supplied.
+.TP
+.BR "\-r" ", " "\-\-red"
+Select repositories with unstaged, untracked, or unmerged changes.
+.TP
+.BR "\-g" ", " "\-\-green"
+Select repositories with staged changes.
+.TP
+.BR "\-d" ", " "\-\-dirty"
+Select repositories matching either dirty-state filter.
+.TP
+.BR "\-a" ", " "\-\-ahead"
+Select clean repositories ahead of their locally recorded upstream.
+.TP
+.BR "\-u" ", " "\-\-unpushed"
+Select dirty repositories, repositories ahead, or local history without an upstream.
+.TP
+.BR "\-p" ", " "\-\-pushed"
+Select repositories with no unpushed work according to local refs.
+.TP
+.BR "\-c" ", " "\-\-changed"
+Require staged, unstaged, or untracked changes.
+.TP
+.BR "\-x " PATH ", " "\-\-exclude " PATH
+Skip PATH and descendants. Relative paths are based on the search root.
+.TP
+.BR "\-L" ", " "\-\-follow"
+Follow directory symlinks during discovery.
+.TP
+.B \-\-
+Pass the remaining arguments to Git, including options shared with gits.
+.SH EXAMPLES
+.EX
+gits \-C src \-l
+gits \-C src \-d status \-\-short
+.EE
+.SH SEE ALSO
+.BR git (1),
+.BR makes (1),
+.BR exec-suite (7)

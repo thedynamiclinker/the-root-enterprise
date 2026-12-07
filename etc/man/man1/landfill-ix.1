@@ -1,0 +1,34 @@
+.TH "landfill-ix" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-ix \- assemble, enter or boot the archived Sinai system
+.SH SYNOPSIS
+.B "make world"
+.br
+.B "make chroot [COMMAND=command]"
+.br
+.B "make check"
+.br
+.B "make boot"
+.br
+.B "make iso"
+.br
+.B "make container"
+.SH DESCRIPTION
+Run Make from the ix checkout. world assembles the filesystem. chroot enters
+it or runs COMMAND when supplied. check exercises the built tree. boot starts
+a QEMU guest. iso and container build their respective images. The default
+ROOT is /mnt/sinai.
+.SH FILES
+.TP
+.I "Makefile"
+Supported public build targets.
+.TP
+.I "bin/ix"
+Internal build driver.
+.TP
+.I "bin/enter"
+Chroot helper.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/ix"
+.SH SEE ALSO
+.BR "landfill-ix" (7)

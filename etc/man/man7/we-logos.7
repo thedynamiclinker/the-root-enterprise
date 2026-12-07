@@ -1,0 +1,39 @@
+.TH "WE-LOGOS" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+we-logos \- build the active Logos Demos commentary collection
+.SH DESCRIPTION
+The Logos Demos publishing subtree holds active numbered commentary books
+and a separate collection of bilingual proofs of concept.
+The active title is Gilgamesh.
+From the We The Nameless checkout, use \fBmake \-C logos\fR to see help.
+.SH BUILD TARGETS
+.TP
+.B make gilgamesh
+Build the active reading PDF.
+.TP
+.B make gilgamesh-ebook
+Build the active ebook.
+.TP
+.B make gilgamesh-suite
+Build the publication suite.
+.TP
+.B make status, make validate, make doctor
+Inspect the active catalog, validate its data, or report dependencies.
+.TP
+.B make normalize
+Regenerate editable text from the reviewed corpus while retaining
+commentary.
+.SH FILES
+.TP
+.I bin/catalog.json.gz
+Active book IDs and slugs used to discover Make targets.
+.TP
+.I bin/shared/opening-definitions.tex
+Opening definitions shared with the demos and interlinear edition.
+.SH SEE ALSO
+.BR we-logos-demos (7),
+.BR we-gilgamesh (7),
+.BR gilgamesh-interlinear (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless/logos

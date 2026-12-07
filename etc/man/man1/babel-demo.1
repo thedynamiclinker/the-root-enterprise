@@ -1,0 +1,13 @@
+.TH "BABEL-DEMO" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+babel\-demo \- run the Babel mixed-language binary
+.SH SYNOPSIS
+.B ./babel
+.SH DESCRIPTION
+From the Babel checkout, build the example and run
+.BR ./babel .
+The executable starts with the integer 1 and calls C, Rust, assembly,
+and Cython functions in that order. It prints their return values and
+uses the last value as its process exit status.
+.SH SEE ALSO
+.BR babel-binary (7)

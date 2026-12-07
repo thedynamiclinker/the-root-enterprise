@@ -1,0 +1,19 @@
+.TH "landfill-at" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-at \- chain stream filters and semantic stages
+.SH SYNOPSIS
+.B "@ STAGE [ARG ...] [@ STAGE [ARG ...]]"
+.br
+.B "@ -- REQUEST"
+.SH DESCRIPTION
+The @ command treats a standalone @ argument as a stage separator. Every
+completed stage passes its output bytes to the next stage. Use @ -- REQUEST
+when the request includes a literal @ token.
+.SH FILES
+.TP
+.I "bin/@"
+Stream pipeline entry point.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/nsh"
+.SH SEE ALSO
+.BR "landfill-nsh" (7)

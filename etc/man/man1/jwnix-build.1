@@ -1,0 +1,15 @@
+.TH "JWNIX-BUILD" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+jwnix\-build \- boot the jwnix BIOS build in QEMU
+.SH SYNOPSIS
+.B ./build
+.SH DESCRIPTION
+Run from the jwnix checkout. The script rebuilds
+.I jasonwnix
+and launches
+.B qemu-system-x86_64
+with the generated image as a raw drive and a monitor on standard input
+and output. When QEMU exits, the script runs
+.BR "make clean" .
+.SH SEE ALSO
+.BR jwnix (7)

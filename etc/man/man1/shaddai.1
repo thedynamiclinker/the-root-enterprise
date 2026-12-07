@@ -1,0 +1,69 @@
+.TH "SHADDAI" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+shaddai \- open the Python YHWH console workspace
+.SH SYNOPSIS
+.B shaddai
+.RB [ \-\-text ]
+.RB [ \-\-prefix
+.IR directory ]
+.RI [ path ]
+.br
+.B shaddai play --
+.IR file " ..."
+.br
+.B shaddai
+.RB [ \-\-smooth
+.RB [ \-\-font\-size
+.IR pixels ]]
+.br
+.B shaddai \-\-doctor
+.SH DESCRIPTION
+Shaddai opens a file browser, editor, media pane, and shell. It can use
+DRM/KMS graphics from an active Linux virtual console and falls back
+to text rendering when graphics are unavailable.
+.B \-\-text
+selects character cells directly.
+.B \-\-smooth
+selects FbTerm where a suitable framebuffer is available.
+The Python package also provides the names
+.B el-shaddai
+and
+.BR yhwh-tty .
+.PP
+F1 shows help, F6 cycles panes, F12 shows resolved keys, and
+F10 quits. Alt+P opens Commands. Use Ctrl+1 through Ctrl+9 to select tabs.
+In Files, enter
+.BI :open " path"
+or
+.B :settings
+to open a file or the settings.
+.PP
+Opening a video in Files takes over the main pane. Space pauses or
+resumes, n and p change tracks, and q closes the player.
+.B shaddai play
+opens a media playlist. Ctrl+Shift+Alt+R or
+.B :record
+toggles workspace recording with FFmpeg and default audio.
+.SH BUILD
+Run
+.B make tty-build
+from the YHWH checkout to compile the Linux console helpers, or
+.B make deps
+from the Shaddai directory to prepare the Python environment.
+Python 3.11 or later is required.
+.SH FILES
+.TP
+.I $XDG_CONFIG_HOME/shaddai/etc/config.toml
+Shaddai-specific settings, using
+.I ~/.config
+when XDG_CONFIG_HOME is unset.
+.TP
+.IR ~/.bashrc ", " ~/.bshrc
+Host startup files read by embedded Bash.
+.SH SEE ALSO
+.BR shdi (1),
+.BR shaddai-fonts (1),
+.BR yhwh (1),
+.BR vision (1)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/lib/shaddai

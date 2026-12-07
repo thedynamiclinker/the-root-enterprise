@@ -1,0 +1,48 @@
+.TH "UN" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+un \- select a provider directory or dispatch a local extension
+.SH SYNOPSIS
+.B un
+.RB [ \-C
+.IR directory ]
+.RI [ command
+.RI [ argument " ...]]"
+.SH DESCRIPTION
+Run
+.B un providers
+to find matching provider roots.
+.B un open
+links a provider at
+.IR ... ,
+.B un switch
+changes the selected link, and
+.B un close
+removes it. Provider roots come from the colon-separated
+.B UNPATH
+variable. If
+.B UNROOT
+is set, relative subdirectories within that root map to the same
+relative location in providers.
+.PP
+.B un clone
+makes a Git-managed provider checkout.
+.B un export
+exports a revision to a plain directory.
+.B un path
+prints or saves the default provider path.
+.B un completion
+prints Bash completion and the provider command's shell function.
+.PP
+With no arguments,
+.B un
+lists executable
+.B un-
+extensions on
+.BR PATH .
+An unrecognized command dispatches to the matching extension.
+.SH SEE ALSO
+.BR dn (1),
+.BR up (1),
+.BR lord (7)
+.SH SOURCE
+.I src/the-third-mountain/lord/bin/un

@@ -1,0 +1,29 @@
+.TH "landfill-root" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-root \- archived New World root filesystem and ports
+.SH DESCRIPTION
+This checkout contains a New World filesystem overlay and the machinery to
+install its command family. The build places Toybox, BusyBox, Make and nsh in
+a small chroot. A further tools target adds Git, HTTPS and optional package
+recipes. The default chroot root is /mnt/new-world.
+.SH USAGE
+.B "make chroot"
+.br
+.B "make check"
+.br
+.B "make tools"
+.SH FILES
+.TP
+.I "dst/"
+Guest filesystem overlay.
+.TP
+.I "dst/src/"
+Ports list and additional package recipes.
+.TP
+.I "src/Makefile"
+Host-side build targets.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/root"
+.SH SEE ALSO
+.BR "landfill-ix" (7),
+.BR "landfill-wtf-was-this-root" (7)

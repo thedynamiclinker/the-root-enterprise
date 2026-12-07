@@ -1,0 +1,25 @@
+.TH "landfill-LD" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-LD \- prose-program loader and ATA entry point
+.SH DESCRIPTION
+LD reads a program file and passes its arguments and standard input through.
+An ordinary shebang selects a native interpreter. An LD shebang or a prose
+file selects the prose runner. The separate ATA command loads the bundled
+general-purpose instructions. The installer also registers the nsh-ld and #!
+aliases.
+.SH FILES
+.TP
+.I "LD"
+Program dispatcher and command linking.
+.TP
+.I "ATA"
+Launcher for the bundled ATA prose program.
+.TP
+.I "share/new-world/ATA.md"
+Instructions used by ATA.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/LD"
+.SH SEE ALSO
+.BR "landfill-LD" (1),
+.BR "landfill-nsh" (7),
+.BR "landfill-lord" (7)

@@ -1,0 +1,18 @@
+.TH "landfill-gen-codex" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-gen-codex \- ask the Codex CLI for one text response
+.SH SYNOPSIS
+.B "gen-codex < PROMPT"
+.SH DESCRIPTION
+The adapter reads a prompt from standard input and starts an ephemeral read-
+only Codex CLI invocation. GEN_CODEX overrides the executable. GEN_EFFORT
+controls reasoning effort. NSH_FAST_MODEL can choose a model when effort is
+low.
+.SH FILES
+.TP
+.I "bin/gen-codex"
+Shell adapter.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/gen"
+.SH SEE ALSO
+.BR "landfill-gen" (1)

@@ -1,0 +1,31 @@
+.TH "landfill-gen" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-gen \- list, fetch and install ports or issue a text request
+.SH SYNOPSIS
+.B "gen list"
+.br
+.B "gen fetch [ORG/REPO]"
+.br
+.B "gen install ORG/REPO"
+.br
+.B "gen ask [EFFORT]"
+.SH DESCRIPTION
+The list, fetch and install actions delegate to the ports Makefile. GEN_PORTS
+selects a ports file. Otherwise gen tries lib/ix/ports.mk under the home
+directory and then under /. The ask action reads a prompt from standard input
+and sends it to GEN_AGENT or selects an available adapter.
+.SH FILES
+.TP
+.I "bin/gen"
+Client and adapter selection.
+.TP
+.I "bin/gen-http"
+HTTP chat-completions adapter selected when GEN_URL is set.
+.TP
+.I "bin/gen-codex"
+Adapter invoking the Codex CLI.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/gen"
+.SH SEE ALSO
+.BR "landfill-gen" (7),
+.BR "landfill-gen2" (1)

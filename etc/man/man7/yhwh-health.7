@@ -1,0 +1,27 @@
+.TH "YHWH-HEALTH" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+yhwh-health \- Android step counter and walking companion
+.SH DESCRIPTION
+Tap Start tracking and grant physical activity and notification access.
+YHWH Health uses a hardware step detector or counter. Distance is estimated
+at 0.75 metres per step, and the daily count resets at local midnight.
+The count stays on the phone.
+.PP
+Tracking continues with the screen off and resumes after reboot while
+enabled. Some phones batch sensor readings until waking. Stop tracking
+from the app or its ongoing Android notification.
+.SH BUILD
+Run
+.B make health-apk
+from the YHWH checkout. The APK appears at
+.IR var/tmp/yhwh/health/yhwh-health-debug.apk .
+Use
+.B make health-install
+with an adb-connected device or open the APK on an Android 8.0 or later device.
+.B make health-check
+runs the walking notification cadence tests.
+.SH SEE ALSO
+.BR yhwh-mobile (7),
+.BR ten-is-time (7)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/src/yhwh-health

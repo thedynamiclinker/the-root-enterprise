@@ -1,0 +1,37 @@
+.TH "OLD-BOOKS-ENGLAND" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+old-books-england \- Old English and English reading edition of Beowulf
+.SH DESCRIPTION
+Beowulf pairs the Old English witness with J. Lesslie Hall's English translation. Its front matter includes a specimen on the history of English letters.
+Run the targets below from the collection root.
+.SH BOOK TARGETS
+.nf
+beowulf
+.fi
+.SH BUILD TARGETS
+.TP
+.BI "make " book
+Stage the selected reading PDF from \fIeditions/\fR and open it
+with \fBROOT_OPEN\fR, which defaults to \fBxdg-open\fR.
+Plain \fBmake\fR selects \fBbeowulf\fR.
+.TP
+.B make build
+Stage the checked-in PDFs in \fIbuild/\fR.
+.TP
+.BI "make rebuild-" book
+Typeset the editable source and stage its PDF in \fIbuild/\fR.
+.TP
+.B make check
+Validate the available source data.
+.TP
+.B make install, make develop
+Copy or link the reading PDFs under
+\fBPREFIX\fR/\fIshare/doc/old-books/england/\fR.
+The default prefix is \fI~/.global\fR.
+.SH FILES
+.I SCRIPT-HISTORY.md
+provides source or writing-history notes.
+See the editable edition's README for text witnesses and review status.
+.SH SOURCE
+.PP
+.I src/the-old-books/england

@@ -1,0 +1,34 @@
+.TH "WE-GILGAMESH" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+we-gilgamesh \- build the active Gilgamesh commentary and translation variants
+.SH DESCRIPTION
+The active edition uses Andrew George's English translation and retained
+cuneiform evidence, with additional N. K. Sandars and Logos Demos
+English selections.
+Run the targets from the active edition directory.
+.SH BUILD TARGETS
+.TP
+.B make build-pdf
+Typeset the default edition to \fIbuild/master.pdf\fR.
+.TP
+.B make logos
+Build and open the literary adaptation in \fIbuild/logos-demos/\fR.
+.TP
+.B make sanders, make sanders-bw
+Typeset the Sandars selection under \fIbuild/nk-sanders/\fR or its
+monochrome version under \fIbuild/nk-sanders-bw/\fR.
+The color target opens its PDF.
+.TP
+.B make translations-check, make translations-test
+Verify captured translation coverage and run the translation tests.
+.SH FILES
+.I nt/README.md
+describes translation format and editorial decisions.
+.I tex/
+contains the commentary and parallel text.
+.SH SEE ALSO
+.BR we-logos (7),
+.BR gilgamesh-interlinear (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless/logos/01-gilgamesh

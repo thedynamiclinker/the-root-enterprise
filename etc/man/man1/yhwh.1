@@ -1,0 +1,91 @@
+.TH "YHWH" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+yhwh \- open a workspace or dispatch a YHWH command
+.SH SYNOPSIS
+.B yhwh
+.I command
+.RI [ argument " ...]"
+.br
+.B yhwh open
+.RB [ default | three | obsidian | sinammon | tty ]
+.RI [ path ]
+.br
+.B yhwh prefix
+.RB [ \-\-json ]
+.br
+.B yhwh rc
+.RB [ \-\-bshrc\-only | \-\-status ]
+.SH DESCRIPTION
+.B yhwh open
+opens a file or directory in a graphical or terminal workspace. With no
+interface specified, it uses the originating workspace or the configured
+default. Run
+.B yhwh commands
+to list built-ins and executable
+.BI yhwh\- name
+extensions on
+.BR PATH .
+.B yhwh help
+shows command descriptions.
+.SH COMMANDS
+.TP
+.BR inbox " [" \fImessage-id\fP "]"
+Read bundled YHWH emails.
+.TP
+.B ps
+List open windows and tabs, including current directory and anchor.
+.TP
+.B get at
+Print a tab's directory anchor.
+.B set at
+assigns one. Run
+.B yhwh set at \-\-help
+for window and tab selectors.
+.TP
+.B prefix
+Print the installation prefix.
+.B \-\-json
+reports its commands, libraries, configuration, manuals, and logs.
+.TP
+.B rc
+Install shell startup integration.
+.B \-\-status
+reports its current state.
+.TP
+.B completion
+Write Bash or Zsh completion code.
+.TP
+.B help nsh
+Read the bundled NSH guide.
+.B help dict
+describes extensionless dictionary notes.
+.SH ENVIRONMENT
+.TP
+.B PREFIX
+Installation prefix. Defaults to
+.IR ~/.global .
+.TP
+.B YHWH_INTERFACE
+Select the interface for
+.B yhwh open
+when a name is omitted.
+.SH FILES
+.TP
+.I ~/.bshrc
+Host shell startup and shared prefix selection.
+.TP
+.I $PREFIX/var/log/yhwh/
+Graphical application diagnostics.
+.SH EXAMPLES
+.EX
+yhwh open three ~/Documents
+yhwh prefix \-\-json
+yhwh help nsh
+.EE
+.SH SEE ALSO
+.BR yhwh (7),
+.BR yhwh-default (1),
+.BR yhwh-three (1),
+.BR shaddai (1)
+.SH SOURCE
+.I src/the-third-mountain/YHWH

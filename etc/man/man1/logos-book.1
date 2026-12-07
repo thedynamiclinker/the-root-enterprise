@@ -1,0 +1,64 @@
+.TH "LOGOS-BOOK" 1 "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+logos-book \- render and inspect linked reading editions
+.SH SYNOPSIS
+.B ./bin/book
+.RI "{check|website|book|ebook|dict|graph}"
+.PP
+.B ./bin/book trace
+.I term
+.PP
+.B ./bin/book sync
+.SH DESCRIPTION
+Each checkout ships a launcher called \fBbin/book\fR.
+It reads the edition name, local vocabulary, and imported dependencies
+from that checkout's \fIetc/\fR directory.
+Set \fBPYTHON\fR to override the default \fBpython3\fR interpreter.
+.SH COMMANDS
+.TP
+.B check
+Validate definitions and linked reading tokens.
+.TP
+.B website
+Write the reader to \fIdist/\fR.
+.TP
+.B book, ebook
+Render a PDF or EPUB into \fIbuild/\fR.
+.TP
+.B dict
+Write one linked note per headword to \fIetc/dict/\fR.
+.TP
+.B graph
+Export the lexicon graph as JSON to standard output by default.
+.TP
+.BI "trace " term
+Print the visible definitions of the term and its dependencies in
+lexicon order.
+.TP
+.B sync
+From Alpha Omega, refresh shared code and imported vocabulary in the
+companion checkouts present in the workspace.
+.SH OPTIONS
+.TP
+.BI "\-\-output " path
+Select an output directory for \fBwebsite\fR or an output file for
+\fBbook\fR, \fBebook\fR, or \fBgraph\fR.
+.SH EXAMPLES
+.nf
+\&./bin/book trace before
+\&./bin/book website \-\-output /tmp/alpha-preview
+.fi
+.SH SEE ALSO
+.BR alpha-omega (7),
+.BR standard-human-nature (7),
+.BR new-human-school (7),
+.BR seneh-nahas-hasen (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/alpha-omega/bin
+.PP
+.I src/logos-demos/standard-human-nature/bin
+.PP
+.I src/shower-shoes/new-human-school/bin
+.PP
+.I src/the-old-books/seneh-nahas-hasen/bin

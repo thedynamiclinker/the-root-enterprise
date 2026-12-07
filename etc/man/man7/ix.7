@@ -1,0 +1,43 @@
+.TH "IX" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+ix \- small Linux roots for Horeb and Sinai experiments
+.SH DESCRIPTION
+This checkout builds two Linux root trees. Horeb uses a static Toybox
+alongside selected host tools and their ELF dependencies. Sinai adds
+its own init and boot or console entry points. The default
+.B make
+target builds Horeb under
+.IR mnt/horeb .
+.SH TARGETS
+.TP
+.B make build-horeb
+Assemble Horeb without entering it.
+.TP
+.B make sinai
+Assemble Sinai under
+.IR mnt/sinai .
+.TP
+.BR "make container-horeb" ", " "make container-sinai"
+Run the corresponding tree with the namespace wrapper.
+.TP
+.BR "make vm-horeb" ", " "make vm-sinai"
+Boot the corresponding tree with the VM wrapper.
+.PP
+.B HOREB_ROOT
+and
+.B SINAI_ROOT
+override the root tree locations. Set
+.B TOYBOX
+to a compatible static binary when the default x86-64 download is unsuitable.
+.SH FILES
+.TP
+.I Makefile
+Root assembly and execution targets.
+.TP
+.IR container.sh ", " vm.sh
+Namespace and QEMU launchers.
+.TP
+.IR horeb-init.sh ", " sinai-init.c
+Init entry points.
+.SH SOURCE
+.I src/the-third-mountain/ix

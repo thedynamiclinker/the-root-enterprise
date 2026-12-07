@@ -1,0 +1,26 @@
+.TH "landfill-radicalize" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-radicalize \- index characters and their component radicals
+.SH DESCRIPTION
+The Python script turns the colon-delimited primitives table into JSON Lines
+in the working directory. Each record contains an identifier, character,
+keyword, alternatives and the component radicals resolved from keywords. The
+companion Bash script is a reference filter for the generated data.
+.SH FILES
+.TP
+.I "primitives.txt"
+Source table.
+.TP
+.I "radicalize.py"
+Index generator.
+.TP
+.I "radicalize.jsonl"
+Generated index.
+.TP
+.I "radicalize"
+Reference search script.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/radicalize"
+.SH SEE ALSO
+.BR "landfill-radicalize" (1),
+.BR "landfill-the-radicals" (7)

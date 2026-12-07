@@ -1,0 +1,19 @@
+.TH "landfill-noelf" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-noelf \- Nix packaging for a raw machine-code loader
+.SH DESCRIPTION
+A Linux Nix derivation builds an LD loader and raw mkdir and rmdir examples
+using NASM and Make. It wraps each example with a command that feeds it to
+LD. The flake obtains the implementation through a separate source input.
+.SH FILES
+.TP
+.I "flake.nix"
+Package outputs and overlay.
+.TP
+.I "noelf.nix"
+Loader and example installation rules.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/noelf"
+.SH SEE ALSO
+.BR "landfill-noelf-2" (7),
+.BR "landfill-noelf" (1)

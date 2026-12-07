@@ -1,0 +1,27 @@
+.TH "MUFFIN" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+muffin \- run the Cinnamon window manager and compositor
+.SH SYNOPSIS
+.B muffin
+.RI [ option " ...]"
+.SH DESCRIPTION
+Muffin manages windows, workspaces, and compositing. Cinnamon normally
+starts it as part of the session.
+.SH OPTIONS
+.TP
+.BI \-\-display " display"
+Select the X display.
+.TP
+.B \-\-replace
+Replace the window manager currently running on the selected display.
+.TP
+.B \-\-sm\-disable
+Run without session management.
+.TP
+.BR \-\-help ", " \-\-version
+Show options or print the installed version.
+.SH SEE ALSO
+.BR muffin (7),
+.BR binnamon (7)
+.SH SOURCE
+.I src/the-third-mountain/muffin

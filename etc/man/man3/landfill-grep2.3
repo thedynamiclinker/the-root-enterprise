@@ -1,0 +1,20 @@
+.TH "landfill-grep2" "3" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-grep2 \- extract text using a natural-language match description
+.SH DESCRIPTION
+Import grep2 and call search(irregex, text). The first argument describes
+what to extract and the second supplies the input text. search creates a
+gpts.Mixtral client and sends it a prompt containing both arguments. Its
+return value is the client’s response. Treat it as untrusted text when using
+it downstream.
+.SH FILES
+.TP
+.I "src/grep2/extract.py"
+Function and prompt template.
+.TP
+.I "tests/test_address.py"
+Address extraction example.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/grep2"
+.SH SEE ALSO
+.BR "landfill-grep2" (7)

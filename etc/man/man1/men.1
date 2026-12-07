@@ -1,0 +1,24 @@
+.TH "MEN" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+men \- read a linked plain-text page from the Lord checkout
+.SH SYNOPSIS
+.B men
+.RI [ section ]
+.I page
+.br
+.B men \-\-completion
+.SH DESCRIPTION
+Look up a page under
+.I zan/men/
+in the Lord checkout. Sections are numbered 1 through 9. With no
+section specified, the first matching page in section order is used.
+.PP
+When attached to an interactive terminal, the reader opens a curses
+view with selectable wiki links. When redirected, it writes the raw
+UTF-8 page to standard output.
+.B \-\-completion
+prints Bash completion code.
+.SH SEE ALSO
+.BR lord (7)
+.SH SOURCE
+.I src/the-third-mountain/lord/bin/men

@@ -1,0 +1,44 @@
+.TH "landfill-LD" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-LD \- dispatch native and prose programs
+.SH SYNOPSIS
+.B "LD [OPTIONS] PROGRAM [ARG ...]"
+.br
+.B "LD \-\-compile PROGRAM [REQUEST ...]"
+.br
+.B "LD \-\-link NAME INTERPRETER SOURCE"
+.br
+.B "LD \-\-native COMMAND [ARG ...]"
+.SH DESCRIPTION
+LD selects a native interpreter from a regular shebang or uses a text runner
+for a prose program. Program arguments become request text when using the
+prose runner. The runner can consume standard input. The LD_RUNNER variable
+selects the runner executable, with LORD_RUNNER and lord as fallbacks.
+.SH OPTIONS
+.TP
+.B "\-\-effort LEVEL"
+Set the text runner’s reasoning effort.
+.TP
+.B "\-\-permission LEVEL"
+Choose the runner permission. The default is text.
+.TP
+.B "\-\-compile"
+Write shell source to stdout after checking its syntax.
+.TP
+.B "\-\-link"
+Install a source file as an executable using the named interpreter.
+.TP
+.B "\-\-native"
+Run through the native command helper.
+.SH FILES
+.TP
+.I "LD"
+Loader implementation.
+.TP
+.I "share/new-world/ATA.md"
+Instructions used by the ATA companion command.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/LD"
+.SH SEE ALSO
+.BR "landfill-LD" (7),
+.BR "landfill-ATA" (1)

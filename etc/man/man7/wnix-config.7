@@ -1,0 +1,42 @@
+.TH "WNIX-CONFIG" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+wnix\-config \- NixOS and Home Manager configurations for WNIX
+.SH DESCRIPTION
+The flake defines host configurations for
+.B turing
+and
+.BR kleene ,
+stage-one variants for initial setup, and configurations for Home Manager
+and Nix-on-Droid.
+.B make check
+evaluates the NixOS bootable-system derivations.
+.B make system
+selects the short hostname and invokes a privileged NixOS rebuild.
+.B make home
+activates the matching Home Manager profile.
+.PP
+Use
+.B ACTION=build
+with a host target to select a build action.
+.B FLAKE
+overrides the default
+.BR path: "$(CURDIR)" .
+Some configurations fetch private desktop sources using the caller's Git
+credentials.
+.SH FILES
+.TP
+.I flake.nix
+System and home configuration outputs.
+.TP
+.I etc/README.md
+Portable desktop preferences and adapter behavior.
+.TP
+.I desktops/ and os/
+Desktop and operating system modules.
+.TP
+.I overlay/
+Standalone package overlay.
+.SH SEE ALSO
+.BR wnix-overlay (7)
+.SH SOURCE
+.I "src/notarealdeveloper/nix"

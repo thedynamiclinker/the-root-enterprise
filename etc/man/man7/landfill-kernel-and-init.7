@@ -1,0 +1,22 @@
+.TH "landfill-kernel-and-init" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-kernel-and-init \- minimal Linux and init boot example
+.SH DESCRIPTION
+The Nix flake builds an x86-64 Linux kernel, a statically linked musl init
+program, and a compressed initramfs containing that program. The QEMU app
+starts the kernel with init=/init and a serial console.
+.SH USAGE
+.B "make run"
+.br
+.B "nix run .#qemu"
+.SH FILES
+.TP
+.I "init.c"
+Initial userspace process.
+.TP
+.I "flake.nix"
+Nix packages and QEMU launcher.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/kernel-and-init"
+.SH SEE ALSO
+.BR "landfill-kernel-and-init" (1)

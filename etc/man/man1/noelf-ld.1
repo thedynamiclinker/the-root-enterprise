@@ -1,0 +1,17 @@
+.TH "NOELF-LD" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+noelf\-ld \- load a local flat binary using the noelf demonstration loader
+.SH SYNOPSIS
+.B ./bin/LD
+.I FILE
+.SH DESCRIPTION
+From the noelf checkout, run
+.B make build
+before invoking this loader. The loader maps the specified flat x86-64
+binary and calls its entry point. The build supplies
+.I bin/mkdir.bin
+and
+.I bin/rmdir.bin
+as demonstrations of Linux directory operations.
+.SH SEE ALSO
+.BR noelf (7)

@@ -1,0 +1,27 @@
+.TH "TEN-IS-TIME" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+ten-is-time \- Android alarm clock using number bases
+.SH DESCRIPTION
+Open YHWH Alarm in Android. Select bases for the hour and minute.
+The value 10 in base 5 for the hour and base 17 for the minute yields
+05:17. Use literal zero for midnight or an exact hour. Each enabled
+alarm repeats daily in local time. A daylight saving gap skips that day's
+alarm, and a repeated local hour uses its first occurrence.
+.PP
+Mo Sleep controls snooze and defaults to ten minutes. Elarm suspends alarm
+delivery for the app. Allow precise alarm access if Android requests it.
+Open the app again after an Android force-stop to restore scheduling.
+.SH BUILD
+From YHWH, run
+.B make ten-is-time-apk
+for
+.IR var/tmp/yhwh/ten-is-time/ten-is-time-debug.apk .
+.B make ten-is-time-install
+installs the APK through adb.
+.B make ten-is-time-check
+runs tests and Android lint. The app supports Android 8.0 and later.
+.SH SEE ALSO
+.BR yhwh-mobile (7),
+.BR yhwh-health (7)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/src/ten-is-time

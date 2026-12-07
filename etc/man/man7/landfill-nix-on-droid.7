@@ -1,0 +1,19 @@
+.TH "landfill-nix-on-droid" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-nix-on-droid \- aarch64 Nix-on-Droid configuration
+.SH DESCRIPTION
+The flake defines nixOnDroidConfigurations.default for aarch64-linux using
+matching NixOS and Nix-on-Droid 24.05 inputs. The local module controls the
+application’s packages and settings.
+.SH FILES
+.TP
+.I "flake.nix"
+Pinned input channels and exported device configuration.
+.TP
+.I "nix-on-droid.nix"
+Configuration module.
+.TP
+.I "flake.lock"
+Locked source revisions.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/nix-on-droid"

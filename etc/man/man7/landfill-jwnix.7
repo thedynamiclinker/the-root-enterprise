@@ -1,0 +1,30 @@
+.TH "landfill-jwnix" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-jwnix \- educational x86 kernel and boot images
+.SH DESCRIPTION
+An educational x86 kernel with a BIOS bootstrap, a UEFI loader and first
+steps into protected and long modes. The standalone BIOS launcher starts
+QEMU. Optional targets build a UEFI disk image or bootable ISO.
+.SH USAGE
+.B "make"
+.br
+.B "make efi"
+.br
+.B "make iso"
+.SH FILES
+.TP
+.I "boot/"
+BIOS and UEFI loader code.
+.TP
+.I "kernel/"
+Kernel entry points and core routines.
+.TP
+.I "drivers/"
+Hardware support.
+.TP
+.I "linker.ld"
+Kernel link layout.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/jwnix"
+.SH SEE ALSO
+.BR "landfill-jwnix-bios" (1)

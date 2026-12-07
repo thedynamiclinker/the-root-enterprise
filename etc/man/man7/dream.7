@@ -1,0 +1,36 @@
+.TH "DREAM" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+dream \- build the illustrated Dream of the Red Chamber edition
+.SH DESCRIPTION
+The illustrated edition follows the 120-chapter received text.
+H. Bencraft Joly's English accompanies chapters 1 through 56.
+The remaining chapters continue in Chinese.
+The paintings are from the Qing album credited to Sun Wen and Sun Yunmo.
+Passage addresses such as \fB001:001\fR are editorial chapter-local identifiers.
+.SH BUILD TARGETS
+.TP
+.B make build-pdf
+Write \fIbuild/dream.pdf\fR with Python 3.11 or later, LuaLaTeX, latexmk,
+and qpdf. The main fonts are Source Han Serif TC, Libertinus Serif,
+and Noto Sans Cuneiform.
+.TP
+.B make open
+Build and open the edition.
+.TP
+.B make data
+Generate chapter sources and \fIbuild/alignment.jsonl\fR.
+.TP
+.B make check
+Verify chapter and passage coverage with pytest.
+.SH EDITING
+The opening bilingual blocks have direct checks, and later bilingual
+correspondences are draft. The alignment log records source segments
+and review states. To add commentary to a passage, put TeX in
+\fIcom/001/001.tex\fR for passage \fB001:001\fR, for example.
+See \fIdata/README.md\fR for the concordance format.
+.SH SEE ALSO
+.BR old-books-china (7),
+.BR china-dream-of-the-red-chamber (7)
+.SH SOURCE
+.PP
+.I src/the-old-books/dream

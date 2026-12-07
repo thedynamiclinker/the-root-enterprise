@@ -1,0 +1,25 @@
+.TH "landfill-overlay" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-overlay \- Nix overlay and development environments
+.SH DESCRIPTION
+This flake extends a pinned Nixpkgs with local package definitions and Python
+environments. It exposes an overlay, packages and dependent flake checks. The
+Makefile wraps ordinary Nix builds and flake checks.
+.SH USAGE
+.B "make build"
+.br
+.B "make check"
+.SH FILES
+.TP
+.I "src/default.nix"
+Overlay composition.
+.TP
+.I "head.nix"
+Head package selection.
+.TP
+.I "flake.nix"
+Packages, overlay and checks.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/overlay"
+.SH SEE ALSO
+.BR "landfill-python-packages" (7)

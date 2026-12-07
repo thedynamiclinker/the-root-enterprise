@@ -1,0 +1,35 @@
+.TH "TWO" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+two \- run or inspect a numbered TWO program
+.SH SYNOPSIS
+.B two
+.RI [ file " ...]"
+.br
+.B know
+.RI [ path " ...]"
+.SH DESCRIPTION
+A TWO program is a UTF-8 text file. Its
+.B #!lord
+header names the operation, followed by numbered targets and one
+indented implementation line per target.
+.B two
+validates the entries and passes the program and operation to the
+configured Lord runner in write mode. It defaults to
+.IR TWO .
+Pass a lone hyphen to read standard input.
+.PP
+.B know
+reads and displays matching program entries for a path. Its default
+operand is the current directory. It can locate a containing
+.I TWO
+program when given a target path.
+.SH FILES
+.TP
+.I etc/two
+Runner and line-length configuration. Override with
+.BR TWO_CONFIG .
+.SH SEE ALSO
+.BR lord (1),
+.BR lord (7)
+.SH SOURCE
+.I src/the-third-mountain/lord/bin/two

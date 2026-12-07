@@ -1,0 +1,53 @@
+.TH "YHWH" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+yhwh \- filesystem workspace for graphical and terminal interfaces
+.SH DESCRIPTION
+YHWH combines a file browser, document editor, terminal, and programmable
+command interface. The desktop applications open ordinary directories and files.
+They share key bindings and shell configuration with other interfaces through
+readable configuration files and directory-local prefixes.
+.PP
+The default desktop uses Electron. Three adds animated surfaces to the same
+desktop, Sinammon runs the shared UI in GTK, and Shaddai and shdi provide
+terminal workspaces. The Obsidian plugin uses the host's vault boundaries.
+Android and iOS share the desktop renderer and adapt its host operations to
+mobile storage.
+.SH BUILD
+Run
+.B make help
+from the checkout to list targets.
+.B make
+starts the default application.
+.B make build
+builds the graphical interfaces and shared mobile UI.
+.B make test
+runs the core and workflow tests.
+The JavaScript workspace requires Node.js 22.12 or later and npm.
+.SH FILES
+.TP
+.I src/yhwh-default/
+Shared graphical renderer and default desktop entry point.
+.TP
+.I lib/shaddai/
+Python console implementation.
+.TP
+.I lib/shdi/
+Native C console implementation.
+.TP
+.I doc/keys.md
+Keyboard and prefix configuration reference.
+.TP
+.I var/declarative/
+Declared behavior of the workspace and its interfaces.
+.SH SEE ALSO
+.BR yhwh (1),
+.BR yhwh-default (1),
+.BR yhwh-three (1),
+.BR sinammon (1),
+.BR shaddai (1),
+.BR shdi (1),
+.BR yhwh-obsidian (1),
+.BR yhwh-mobile (7),
+.BR yhwh-company (7)
+.SH SOURCE
+.I src/the-third-mountain/YHWH

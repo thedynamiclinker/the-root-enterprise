@@ -1,0 +1,16 @@
+.TH "NEMO-CONNECT-SERVER" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+nemo-connect-server \- open Nemo's remote connection dialog
+.SH SYNOPSIS
+.B nemo-connect-server
+.RI [ URI ]
+.SH DESCRIPTION
+Open the connection dialog for a remote location. Supported connection
+types include SSH, Windows shares, FTP, and WebDAV when the relevant
+GIO or GVfs backend is installed. A successful connection opens the
+location in Nemo.
+.SH SEE ALSO
+.BR nemo (1),
+.BR nemo (7)
+.SH SOURCE
+.I src/the-third-mountain/nemo/src/nemo-connect-server-dialog-main.c

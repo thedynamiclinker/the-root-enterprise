@@ -1,0 +1,22 @@
+.TH "landfill-eshf" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-eshf \- run a greeting installed as a Python entry point
+.SH SYNOPSIS
+.B "python -m pip install ."
+.br
+.B "eshf"
+.SH DESCRIPTION
+The project’s [project.scripts] table registers eshf, which calls the
+package’s main function. Install the example from this directory into the
+active Python environment with pip.
+.SH FILES
+.TP
+.I "pyproject.toml"
+Package name and entry point.
+.TP
+.I "src/python_pyproject/"
+Python entry point implementation.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/hellos/python-pyproject"
+.SH SEE ALSO
+.BR "landfill-hellos" (7)

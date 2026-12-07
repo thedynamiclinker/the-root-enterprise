@@ -1,0 +1,30 @@
+.TH "CHINA-GREAT-LEARNING" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+china-great-learning \- read and rebuild the bilingual edition of The Great Learning
+.SH DESCRIPTION
+The root text and ten commentary chapters in Zhu Xi's arrangement, paired with James Legge's English.
+.SH BUILD TARGETS
+In the Old Books China checkout, run \fBmake great-learning\fR to
+stage and open the checked-in reading PDF.
+Run \fBmake rebuild-great-learning\fR to typeset the editable sources into
+\fIbuild/great-learning.pdf\fR.
+.PP
+The title directory has its own Make entry points.
+Run \fBmake pdf\fR there to typeset the reading edition or
+\fBmake validate\fR to inspect its data.
+In the We The Nameless demos collection, the parent aliases include
+\fBmake great-learning\fR and \fBmake great-learning-ebook\fR.
+.SH FILES
+.I README.md
+records the witnesses, numbering, and alignment status.
+\fIcorpus.json.gz\fR stores normalized text and source evidence.
+In the generated \fItex/\fR passages, the third verse argument is
+reserved for commentary.
+.SH SEE ALSO
+.BR old-books-china (7),
+.BR we-logos-demos (7)
+.SH SOURCE
+.PP
+.I src/the-old-books/china/china-great-learning
+.PP
+.I src/logos-demos/we-the-nameless/logos/demos/china-great-learning

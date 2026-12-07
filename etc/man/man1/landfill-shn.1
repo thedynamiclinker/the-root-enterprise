@@ -1,0 +1,22 @@
+.TH "landfill-shn" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-shn \- run the New World speech dialect
+.SH SYNOPSIS
+.B "shn -c SOURCE"
+.br
+.B "shn [FILE]"
+.SH DESCRIPTION
+shn and snh interpret short lines. A line may start with a numeric verse. The
+builtins include say TEXT, input and define CATEGORY/TERM. The default
+maximum line length is 120 characters, configurable through SHN_MAX_LINE.
+.SH FILES
+.TP
+.I "share/new-world/speech.sh"
+Speech dialect implementation.
+.TP
+.I "share/speech/"
+Speech commands.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/nsh"
+.SH SEE ALSO
+.BR "landfill-nsh" (7)

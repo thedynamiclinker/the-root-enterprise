@@ -1,0 +1,29 @@
+.TH "NOELF" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+noelf \- minimal loader for raw x86-64 Linux programs
+.SH DESCRIPTION
+
+The checkout demonstrates a small Linux loader and two flat-binary
+examples assembled with NASM. Run
+.B make build
+to create
+.IR bin/LD ,
+.IR bin/mkdir.bin ,
+and
+.IR bin/rmdir.bin .
+The loader runs native code with the caller's permissions. Use the supplied
+examples or other local programs you trust.
+.SH FILES
+.TP
+.I src/LD.asm
+Loader built by the default Make target.
+.TP
+.I src/LD.c
+Companion C implementation.
+.TP
+.I bin/
+Generated loader and flat binaries.
+.SH SEE ALSO
+.BR noelf-ld (1)
+.SH SOURCE
+.I "src/worse-is-better/noelf"

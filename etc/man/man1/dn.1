@@ -1,0 +1,22 @@
+.TH "DN" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+dn \- list provider entries or copy them down
+.SH SYNOPSIS
+.B dn
+.RB [ -- ]
+.RI [ name " ...]"
+.br
+.B dn \-\-cached
+.SH DESCRIPTION
+With no operands, list entries from the provider selected by
+.BR un .
+With names, copy those provider files or directories to the working
+directory. Matching local files can be overwritten. The transfer keeps
+local entries that are absent in the source. Use
+.B \-\-cached
+to list a local Git-managed provider without fetching.
+.SH SEE ALSO
+.BR un (1),
+.BR up (1)
+.SH SOURCE
+.I src/the-third-mountain/lord/bin/dn

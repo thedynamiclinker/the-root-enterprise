@@ -1,0 +1,43 @@
+.TH "TRANSCRIPT" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+transcript \- download video captions and prepare transcripts
+.SH SYNOPSIS
+.B transcript
+.RI [ OPTIONS ]
+.I URL
+.RI [ ...]
+.SH DESCRIPTION
+The script uses yt-dlp to obtain subtitle tracks, preferring subtitles
+supplied by the video uploader. It retains the timestamped VTT and
+defaults to a Markdown transcript.
+.SH OPTIONS
+.TP
+.BI "\-o " FORMAT
+Select
+.BR md ,
+.BR txt ,
+or
+.BR vtt .
+.TP
+.BI "\-p " PREFIX
+Prefix the normalized output name. A trailing slash selects a destination
+directory.
+.TP
+.BI "\-l " LANGUAGE
+Pass a subtitle language selector to yt-dlp. The default is
+.BR en.* .
+.TP
+.BR "\-\-human-only" ", " "\-\-auto-only"
+Restrict the caption source.
+.TP
+.BI "\-j " COUNT
+Limit the number of simultaneous downloads. The default is one.
+.TP
+.BI "\-\-browser " BROWSER
+Use the specified browser's cookies. Chrome is the default.
+.TP
+.B \-\-no-metadata
+Omit the title and source header in Markdown output.
+.SH SEE ALSO
+.BR yt-dlp (1),
+.BR personal-tools (1)

@@ -1,0 +1,30 @@
+.TH "THE-BIG-LD-DICT" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+the-big-ld-dict \- typeset the Sudocode dictionary as a reading PDF
+.SH DESCRIPTION
+The project assembles Sudocode dictionary entries into Markdown and
+converts them with Pandoc and a Lua filter before typesetting.
+Building uses Python, Pandoc, LuaLaTeX, and latexmk.
+.SH BUILD TARGETS
+.TP
+.B make compilation
+Populate the local \fIcompilation/\fR snapshot, if absent.
+Set \fBDICT_SOURCE\fR to choose a dictionary directory.
+With no local source, the target fetches from \fBSUDOCODE_REMOTE\fR.
+.TP
+.B make build
+Build \fIbuild/dictionary.pdf\fR and report unresolved links in
+\fIbuild/unresolved-links.md\fR.
+.TP
+.B make pdf
+Build, copy the result to \fIthe-big-ld-dict.pdf\fR, and open it.
+.TP
+.B make install
+Copy the result to \fBPREFIX\fR/\fIshare/the-big-ld-dict/dictionary.pdf\fR.
+The default prefix is \fI~/.global\fR.
+\fBmake develop\fR links it and \fBmake uninstall\fR removes it.
+.SH SEE ALSO
+.BR sudocode (7)
+.SH SOURCE
+.PP
+.I src/shower-shoes/the-big-ld-dict

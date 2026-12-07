@@ -1,0 +1,33 @@
+.TH "NEMO" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+nemo \- open the Cinnamon file manager
+.SH SYNOPSIS
+.B nemo
+.RI [ option " ...]"
+.RI [ URI " ...]"
+.SH DESCRIPTION
+Nemo opens files and directories in the Cinnamon file manager. Use a
+local path or a URI handled by GIO. Nemo also supports tabs, bookmarks,
+file search, and filesystem actions.
+.SH OPTIONS
+.TP
+.BR \-t ", " \-\-tabs
+Open multiple locations in tabs.
+.TP
+.B \-\-existing\-window
+Open in an existing window.
+.TP
+.BR \-n ", " \-\-no\-default\-window
+Open windows only for explicit locations.
+.TP
+.BR \-g ", " \-\-geometry
+Set the initial window geometry.
+.TP
+.BR \-q ", " \-\-quit
+Quit the file manager.
+.SH SEE ALSO
+.BR nemo (7),
+.BR nemo-desktop (1),
+.BR nemo-connect-server (1)
+.SH SOURCE
+.I src/the-third-mountain/nemo/src/nemo-application.c

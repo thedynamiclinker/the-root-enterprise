@@ -1,0 +1,30 @@
+.TH "CHINA-BOOK-OF-DOCUMENTS" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+china-book-of-documents \- read and rebuild the bilingual edition of Book of Documents
+.SH DESCRIPTION
+Received documents with source chapter boundaries, including the disputed Old Text chapters, paired with James Legge's English.
+.SH BUILD TARGETS
+In the Old Books China checkout, run \fBmake book-of-documents\fR to
+stage and open the checked-in reading PDF.
+Run \fBmake rebuild-book-of-documents\fR to typeset the editable sources into
+\fIbuild/book-of-documents.pdf\fR.
+.PP
+The title directory has its own Make entry points.
+Run \fBmake pdf\fR there to typeset the reading edition or
+\fBmake validate\fR to inspect its data.
+In the We The Nameless demos collection, the parent aliases include
+\fBmake book-of-documents\fR and \fBmake book-of-documents-ebook\fR.
+.SH FILES
+.I README.md
+records the witnesses, numbering, and alignment status.
+\fIcorpus.json.gz\fR stores normalized text and source evidence.
+In the generated \fItex/\fR passages, the third verse argument is
+reserved for commentary.
+.SH SEE ALSO
+.BR old-books-china (7),
+.BR we-logos-demos (7)
+.SH SOURCE
+.PP
+.I src/the-old-books/china/china-book-of-documents
+.PP
+.I src/logos-demos/we-the-nameless/logos/demos/china-book-of-documents

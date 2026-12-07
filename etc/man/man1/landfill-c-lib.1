@@ -1,0 +1,24 @@
+.TH "landfill-c-lib" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-c-lib \- link a C greeting to a shared library
+.SH SYNOPSIS
+.B "gcc -fPIC -shared -o libhello.so hello.c"
+.br
+.B "gcc -o c-lib c-lib.c -L. -lhello"
+.br
+.B "LD_LIBRARY_PATH=$PWD ./c-lib"
+.SH DESCRIPTION
+Compile hello.c as a position-independent shared object, then link the c-lib
+executable against that library. Set LD_LIBRARY_PATH to the directory
+containing libhello.so when running the local build.
+.SH FILES
+.TP
+.I "hello.c"
+Library implementation.
+.TP
+.I "c-lib.c"
+Client program.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/hellos/c-lib"
+.SH SEE ALSO
+.BR "landfill-hellos" (7)

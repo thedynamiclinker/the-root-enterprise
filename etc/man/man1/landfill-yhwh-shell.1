@@ -1,0 +1,32 @@
+.TH "landfill-yhwh-shell" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-yhwh-shell \- launch the archived Bash-first YHWH shell
+.SH SYNOPSIS
+.B "yhwh shell"
+.br
+.B "yhwh -c COMMAND"
+.br
+.B "yhwh -- REQUEST"
+.br
+.B "yhwh remember WORD MEANING"
+.SH DESCRIPTION
+The executable installed by this checkout is named yhwh. yhwh shell starts
+the interactive interface. The -c form runs a command through Bash and
+preserves its exit status. An explicit request after -- goes to semantic
+handling. A bare invocation may start the El frontend when installed and
+available.
+.SH FILES
+.TP
+.I "bin/yhwh"
+Command dispatcher.
+.TP
+.I "lib/"
+Shell support.
+.TP
+.I "etc/yhwh/words"
+Installed path, relative to the chosen prefix, for remembered word mappings.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/yhwh-shell"
+.SH SEE ALSO
+.BR "landfill-yhwh-shell" (7),
+.BR "landfill-lord" (1)

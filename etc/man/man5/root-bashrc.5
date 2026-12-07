@@ -1,0 +1,55 @@
+.TH "ROOT-BASHRC" "5" "2026-12-06" "Root Enterprise" "File Formats"
+.SH NAME
+root\-bashrc \- Root Enterprise Bash paths and prefix configuration
+.SH SYNOPSIS
+.B source /path/to/root/etc/bashrc
+.SH DESCRIPTION
+Sourcing the file defines
+.B ROOT
+from the location of the startup file, loads the workspace Bash modules,
+and sets up directory and prefix search paths.
+.B cd yhwh
+uses an explicit destination for the YHWH checkout.
+.B import
+.I NAME
+searches enabled prefixes for
+.I lib/bash/NAME.sh
+and sources the first readable match in the current shell.
+.SH PREFIXES
+An enabled prefix contributes
+.I bin
+to
+.B PATH,
+.I lib
+to
+.B LD_LIBRARY_PATH,
+matching
+.I lib/python*
+directories to
+.B PYTHONPATH,
+and
+.I etc/man
+to
+.BR MANPATH .
+.B add_prefix
+and
+.B del_prefix
+modify the current shell.
+.B refresh_prefixes
+rereads the configuration when it changes.
+.SH FILES
+.TP
+.I ~/.config/root/prefixes
+One absolute prefix per line, with blank lines and lines beginning with a
+number sign ignored. The defaults are the workspace and
+.BR PREFIX ,
+which defaults to
+.IR ~/.global .
+.B PREFIX_FILE
+overrides this file's location.
+.TP
+.I lib/bash/
+Workspace directory, path and prefix modules.
+.SH SEE ALSO
+.BR bash (1),
+.BR root-enterprise (7)

@@ -1,0 +1,38 @@
+.TH "OLD-BOOKS-GREECE" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+old-books-greece \- polytonic Greek and English editions of the Iliad and Odyssey
+.SH DESCRIPTION
+The Homeric editions retain Greek line numbering and pair ranges with A. T. Murray's English prose. Their front matter includes Greek lettering and an explanation of accent marks.
+Run the targets below from the collection root.
+.SH BOOK TARGETS
+.nf
+iliad
+odyssey
+.fi
+.SH BUILD TARGETS
+.TP
+.BI "make " book
+Stage the selected reading PDF from \fIeditions/\fR and open it
+with \fBROOT_OPEN\fR, which defaults to \fBxdg-open\fR.
+Plain \fBmake\fR selects \fBiliad\fR.
+.TP
+.B make build
+Stage the checked-in PDFs in \fIbuild/\fR.
+.TP
+.BI "make rebuild-" book
+Typeset the editable source and stage its PDF in \fIbuild/\fR.
+.TP
+.B make check
+Validate the available source data.
+.TP
+.B make install, make develop
+Copy or link the reading PDFs under
+\fBPREFIX\fR/\fIshare/doc/old-books/greece/\fR.
+The default prefix is \fI~/.global\fR.
+.SH FILES
+.I SCRIPT-HISTORY.md
+provides source or writing-history notes.
+See the editable edition's README for text witnesses and review status.
+.SH SOURCE
+.PP
+.I src/the-old-books/greece

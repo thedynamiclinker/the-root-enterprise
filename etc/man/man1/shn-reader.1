@@ -1,0 +1,26 @@
+.TH "SHN-READER" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+shn\-reader \- build the static Super Human Nonsense reader
+.SH SYNOPSIS
+.B make website
+.RI [ GRAPH=FILE ]
+.br
+.B make serve
+.RI [ PORT=NUMBER ]
+.br
+.B make check
+.SH DESCRIPTION
+Run these targets in the Super Human Nonsense checkout.
+The Python builder reads a dictionary graph and the room definitions,
+checks the vocabulary links, and writes the site and directory under
+.IR build/ .
+By default it uses
+.IR etc/graph.json .
+.PP
+Set
+.B PUBLIC=1
+to include a fetched public repository list in the directory build.
+The default build uses the local graph and directory data.
+.SH SEE ALSO
+.BR super-human-nonsense (7),
+.BR human-says-nonsense (7)

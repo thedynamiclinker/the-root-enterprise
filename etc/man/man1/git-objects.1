@@ -1,0 +1,50 @@
+.TH "GIT-OBJECTS" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+git\-objects \- browse and read objects stored in Git
+.SH SYNOPSIS
+.B git find
+.RB [ \-t ]
+.RI [ REF/PATH " | " TREE " | " PATH "] ..."
+.RI [ TEST " ...]"
+.br
+.B git ls
+.RB [ \-t ]
+.RB [ \-R ]
+.RI [ REF/PATH " | " TREE " | " PATH "] ..."
+.br
+.B git cat
+.RB [ \-t ]
+.I REF/PATH | BLOB | PATH
+.RI [ ...]
+.SH DESCRIPTION
+These Exec commands use Git's stored trees and blobs. Install Exec's
+.I bin/
+on the executable path to invoke them as Git subcommands.
+.TP
+.B git find
+Walk stored paths and filter them with
+.BR \-type ,
+.BR \-name ,
+.BR \-iname ,
+.BR \-path ,
+.BR \-ipath ,
+.BR \-mindepth ,
+or
+.BR \-maxdepth .
+.TP
+.B git ls
+List objects. Use
+.B \-R
+to recurse through trees.
+.TP
+.B git cat
+Write the contents of selected blobs to standard output.
+.SH EXAMPLES
+.EX
+git find HEAD/ \-name '*.md'
+git cat HEAD/README.md
+.EE
+.SH SEE ALSO
+.BR git (1),
+.BR git-ls-tree (1),
+.BR exec-suite (7)

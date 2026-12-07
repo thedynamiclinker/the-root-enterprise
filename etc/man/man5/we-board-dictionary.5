@@ -1,0 +1,34 @@
+.TH "WE-BOARD-DICTIONARY" "5" "2026-12-06" "Root Enterprise" "File Formats"
+.SH NAME
+we-board-dictionary \- editable dictionary for the We Board input method
+.SH DESCRIPTION
+Export a UTF-8 dictionary from We Board's
+.B Dictionary
+screen. Import with
+.B Merge
+to add mappings, or
+.B Replace
+to use the selected file as the dictionary.
+.SH FORMAT
+Each entry contains a keyword, a tab, and the output text. Use another
+line with the same keyword for each additional candidate.
+A hash after whitespace starts a note.
+Use backslash-hash for a literal hash and two backslashes for a
+literal backslash.
+.PP
+In v2, write language pairs as
+.B #@source>target
+after the output. Separate multiple pairs with commas.
+Legacy Glyphboard files use a space or tab between a one-word keyword
+and the output.
+.SH EXAMPLE
+.EX
+# weboard dictionary
+water	水
+water	𒀀	# Sumerian
+thanks	Thank you!
+.EE
+.SH SEE ALSO
+.BR the-we-board (7)
+.SH SOURCE
+.I src/the-third-mountain/the-we-board/app

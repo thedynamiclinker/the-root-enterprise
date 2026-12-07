@@ -1,0 +1,28 @@
+.TH "QDE" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+qde \- KDE Plasma fork with a YHWH desktop and Dolphin
+.SH DESCRIPTION
+QDE is based on Plasma Workspace 6.8.4. The
+.B QDE
+LightDM entry starts a KWin Wayland session with YHWH as the shell.
+Dolphin is available from the Files button. Native windows become tabs and
+the selected window is placed inside the active workspace pane.
+.PP
+Super+Shift+F1 returns to YHWH. Super+D toggles the Plasma Folder View in a
+Desktop tab. Set the terminal emulator in Plasma Default Applications.
+Closing the YHWH window ends the session.
+.SH FILES
+.TP
+.I qde/
+Session launcher, KWin integration, Electron adapter, and recording tool.
+.TP
+.I qde/README.md
+Session configuration and shortcuts.
+.SH SEE ALSO
+.BR qde-session (7),
+.BR qde-recorder (1),
+.BR yhwh-default (1),
+.BR kde-x11 (7),
+.BR binnamon (7)
+.SH SOURCE
+.I src/the-third-mountain/qde

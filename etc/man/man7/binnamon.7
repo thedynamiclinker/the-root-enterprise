@@ -1,0 +1,37 @@
+.TH "BINNAMON" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+binnamon \- Cinnamon session with the YHWH workspace
+.SH DESCRIPTION
+Binnamon combines the Cinnamon panel and preferences with YHWH as the
+workspace, Nemo for desktop icons, and Muffin for window management.
+Select
+.B Binnamon
+in LightDM on a configured NixOS system.
+The session looks for a built YHWH checkout under
+.IR ~/Desktop/stuff/root/src/the-third-mountain/YHWH .
+.B BINNAMON_YHWH_CHECKOUT
+overrides that location.
+.PP
+Native windows appear as workspace tabs. Super+Shift+Esc returns to the
+workspace, Ctrl+T opens a Welcome tab, and the Cinnamon Show Desktop
+shortcut opens the Desktop tab on X11. Ctrl+B cycles the built-in terminal
+through split, maximized, and hidden states. Ctrl+Shift+Alt+R toggles
+full-desktop recording with system audio and saves a WebM file.
+.SH FILES
+.TP
+.I binnamon/session/
+LightDM session integration.
+.TP
+.I binnamon/electron/
+Native-window and workspace tab integration.
+.TP
+.I man/
+Upstream Cinnamon command manuals.
+.SH SEE ALSO
+.BR binnamon-yhwh (7),
+.BR yhwh-default (1),
+.BR muffin (7),
+.BR nemo (7),
+.BR qde (7)
+.SH SOURCE
+.I src/the-third-mountain/binnamon

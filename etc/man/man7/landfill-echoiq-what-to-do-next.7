@@ -1,0 +1,24 @@
+.TH "landfill-echoiq-what-to-do-next" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-echoiq-what-to-do-next \- build a dated EchoIQ project document
+.SH DESCRIPTION
+A dated project snapshot includes the text and TeX source for a document. Its
+Makefile runs LuaLaTeX twice, keeping intermediate output under build and
+copying the resulting master.pdf to the source directory. The default target
+also attempts to open the PDF.
+.SH USAGE
+.B "make pdf"
+.SH FILES
+.TP
+.I "master.tex"
+Source used by the Makefile.
+.TP
+.I "master.md and master.txt"
+Other text versions.
+.TP
+.I "master.pdf"
+Built PDF.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/EchoIQ/history/20260916-what-to-do-next"
+.SH SEE ALSO
+.BR "landfill-EchoIQ" (7)

@@ -1,0 +1,30 @@
+.TH "landfill-nsh" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-nsh \- native-first shell, Python and speech dialects
+.SH DESCRIPTION
+New World shells share a launcher but select a different interpreter by
+command name. nsh runs shell code, nhs runs Python, shn and snh interpret
+lines of speech, and @ chains byte streams through native or semantic stages.
+An interactive terminal opens a REPL.
+.SH USAGE
+.B "make check"
+.SH FILES
+.TP
+.I "bin/new-world"
+Common launcher.
+.TP
+.I "share/new-world/"
+Shell, Python, speech and REPL implementation.
+.TP
+.I "share/speech/"
+Installed speech behavior.
+.TP
+.I "tests/check.py"
+Command interface checks.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/nsh"
+.SH SEE ALSO
+.BR "landfill-nsh" (1),
+.BR "landfill-nhs" (1),
+.BR "landfill-shn" (1),
+.BR "landfill-at" (1)

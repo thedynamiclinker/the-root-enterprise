@@ -1,0 +1,24 @@
+.TH "SUDOCODE-ASSEMBLE" 1 "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+sudocode-assemble \- assemble the Sudocode Obsidian vault for typesetting
+.SH SYNOPSIS
+.B python3 src/assemble.py
+.RB [ \-\-image\-transcripts ]
+.SH DESCRIPTION
+From the vault root, assemble a Markdown manuscript at \fIsrc/build/story.md\fR,
+with staged figures under \fIsrc/build/images/\fR.
+The assembler starts with the vault README and adds notes in
+pathname order, converting wiki links into print navigation.
+The Makefile sends the result through Pandoc and LuaLaTeX.
+.SH OPTIONS
+.TP
+.B \-\-image\-transcripts
+Include draft OCR or ASCII annotations beside their source images.
+.SH DIAGNOSTICS
+An unresolved narrative destination stops manuscript generation.
+Unresolved image embeds are reported to standard error.
+.SH SEE ALSO
+.BR sudocode (7),
+.BR sudocode-compilation (7)
+.SH SOURCE
+.I src/logos-demos/sudocode/src/

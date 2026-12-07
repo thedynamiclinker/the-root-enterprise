@@ -1,0 +1,27 @@
+.TH "landfill-obsidian-to-book" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-obsidian-to-book \- stage Obsidian notes and build a book
+.SH DESCRIPTION
+This repository pairs an Obsidian vault staging script with a Pandoc and
+LuaLaTeX book template. The staging script selects Markdown notes, gathers
+linked images and rewrites the links for publication. The Makefile renders
+the staged notes in the specified reading order.
+.SH USAGE
+.B "make pdf"
+.SH FILES
+.TP
+.I "obsidian-to-book"
+Python staging tool.
+.TP
+.I "toc.txt"
+One note per entry in reading order.
+.TP
+.I "defaults.yaml and template.tex"
+Pandoc defaults and book layout.
+.TP
+.I "meta.yaml"
+Book metadata.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/obsidian-to-book"
+.SH SEE ALSO
+.BR "landfill-obsidian-to-book" (1)

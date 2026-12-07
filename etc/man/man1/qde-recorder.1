@@ -1,0 +1,19 @@
+.TH "QDE-RECORDER" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+qde-recorder \- record a QDE Wayland desktop and its system audio
+.SH SYNOPSIS
+.B qde-recorder
+.SH DESCRIPTION
+The QDE session launches its recorder when you press Ctrl+Shift+Alt+R.
+The recorder uses the KWin screencast protocol and KPipeWire to capture
+the desktop and system audio. A red dot shows recording is active.
+Press the shortcut again to stop. The file is saved as WebM in the
+desktop's Videos directory.
+.PP
+The helper uses a KWin Wayland session. It reports the completed path on
+standard output when it has recorded a nonempty file.
+.SH SEE ALSO
+.BR qde-session (7),
+.BR qde (7)
+.SH SOURCE
+.I src/the-third-mountain/qde/qde/recording

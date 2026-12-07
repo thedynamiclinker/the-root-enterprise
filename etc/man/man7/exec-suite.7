@@ -1,0 +1,34 @@
+.TH "EXEC-SUITE" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+exec\-suite \- Root Enterprise shell utilities and developer commands
+.SH DESCRIPTION
+
+Exec collects small tools for working with many checkouts, searching Git
+objects, looking up text, and using Linux desktop software.
+Its
+.I bin/
+directory contains the command entry points. Commands meant to be run as
+Git subcommands have filenames beginning with
+.BR git\- .
+.PP
+The checkout also distributes existing command manuals. To consult that
+tree from the workspace, run
+.B man \-M "$PWD/src/thedynamiclinker/exec/share/man"
+followed by the topic.
+.SH FILES
+.TP
+.I bin/
+Runnable utilities.
+.TP
+.I lib/bash/ and lib/python/
+Shell and Python modules.
+.TP
+.I share/man/man1/
+Existing manuals distributed with Exec.
+.SH SEE ALSO
+.BR gits (1),
+.BR makes (1),
+.BR git-objects (1),
+.BR text (1)
+.SH SOURCE
+.I "src/thedynamiclinker/exec"

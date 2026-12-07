@@ -1,0 +1,29 @@
+.TH "NOTAREALDEVELOPER-GRUG" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+notarealdeveloper\-grug \- standalone Bash recipe runner checkout
+.SH DESCRIPTION
+
+This checkout publishes the
+.B grug
+Bash executable. Put the file on
+.B PATH
+to make it available to other directories. Its Makefile's
+.B install
+target prints placement instructions.
+For an example recipe collection with a runner under
+.IR bin/ ,
+see
+.BR worse-is-better-grug (7) .
+
+.SH FILES
+.TP
+.I grug
+Bash recipe runner.
+.TP
+.I Makefile
+Installation directions.
+.SH SEE ALSO
+.BR grug (1),
+.BR grug-recipes (5)
+.SH SOURCE
+.I "src/notarealdeveloper/grug"

@@ -1,0 +1,37 @@
+.TH "OLD-BOOKS-ROME" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+old-books-rome \- Latin and English reading edition of the Aeneid
+.SH DESCRIPTION
+The edition pairs numbered Latin lines with John Dryden's English poem. Its front matter includes a plate on Roman lettering.
+Run the targets below from the collection root.
+.SH BOOK TARGETS
+.nf
+aeneid
+.fi
+.SH BUILD TARGETS
+.TP
+.BI "make " book
+Stage the selected reading PDF from \fIeditions/\fR and open it
+with \fBROOT_OPEN\fR, which defaults to \fBxdg-open\fR.
+Plain \fBmake\fR selects \fBaeneid\fR.
+.TP
+.B make build
+Stage the checked-in PDFs in \fIbuild/\fR.
+.TP
+.BI "make rebuild-" book
+Typeset the editable source and stage its PDF in \fIbuild/\fR.
+.TP
+.B make check
+Validate the available source data.
+.TP
+.B make install, make develop
+Copy or link the reading PDFs under
+\fBPREFIX\fR/\fIshare/doc/old-books/rome/\fR.
+The default prefix is \fI~/.global\fR.
+.SH FILES
+.I SCRIPT-HISTORY.md
+provides source or writing-history notes.
+See the editable edition's README for text witnesses and review status.
+.SH SOURCE
+.PP
+.I src/the-old-books/rome

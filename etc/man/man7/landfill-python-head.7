@@ -1,0 +1,17 @@
+.TH "landfill-python-head" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-python-head \- notes for building CPython from its upstream checkout
+.SH DESCRIPTION
+This checkout records a workflow for building upstream CPython on NixOS. The
+helper discovers available Nix development packages, sets pkg-config search
+paths, then invokes configure and Make from a CPython source directory. Its
+configure prefix is under the caller’s home directory.
+.SH FILES
+.TP
+.I "README.md"
+Intent and project status.
+.TP
+.I "howto"
+Build helper and the expected development-package names.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/python-head"

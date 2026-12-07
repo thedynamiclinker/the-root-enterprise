@@ -1,0 +1,43 @@
+.TH "NEW-HUMAN-SCHOOL" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+new-human-school \- build a beginner reader on counting, observation, and cooperation
+.SH DESCRIPTION
+New Human School teaches through short linked readings and practical lessons, including counting stones, making predictions, and sharing tools. Its local terms and reading build against imported vocabulary snapshots.
+Run the targets below from the checkout root.
+Website generation needs Python 3.9 or newer.
+The EPUB uses Pandoc for source notes, and the PDF uses LuaLaTeX
+and the fonts listed in the repository README.
+.SH BUILD TARGETS
+.TP
+.B make website
+Generate the linked site in \fIdist/\fR.
+This is the default target.
+.TP
+.B make serve
+Build the website and preview it on \fB127.0.0.1:8411\fR.
+Set \fBPORT\fR to use a different port.
+.TP
+.B make book
+Write \fIbuild/new-human-school.pdf\fR.
+Use \fBmake pdf\fR to build and open it.
+.TP
+.B make ebook
+Write \fIbuild/new-human-school.epub\fR.
+.TP
+.B make dict
+Export the linked dictionary to \fIetc/dict/\fR for use as a YHWH folder root.
+.TP
+.B make check
+Check term definitions and reading references.
+.SH FILES
+.I etc/reading.txt
+contains the linked reading.
+.I etc/terms.tsv
+contains local terms and additional definitions.
+.I etc/imports/
+contains distributed vocabulary snapshots.
+.SH SEE ALSO
+.BR logos-book (1)
+.SH SOURCE
+.PP
+.I src/shower-shoes/new-human-school

@@ -1,0 +1,54 @@
+.TH "SHDI" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+shdi \- open the native C YHWH terminal workspace
+.SH SYNOPSIS
+.B shdi
+.RB [ \-\-text | \-\-drm ]
+.RB [ \-\-font
+.IR file ]
+.RI [ path ]
+.br
+.B shdi \-\-snapshot
+.I width\fBx\fPheight
+.RB [ \-\-ppm
+.IR file ]
+.RI [ path ]
+.SH DESCRIPTION
+shdi opens an ordinary directory or file in a terminal workspace.
+Files, documents, media, and one or more shells share a window. Workspace
+tabs retain their shells and pane geometry. The graphics build supports
+direct Linux console output through DRM/KMS and still snapshots.
+.SH OPTIONS
+.TP
+.B \-\-text
+Use the character-cell terminal renderer.
+.TP
+.B \-\-drm
+Select the DRM renderer on a supported Linux console.
+.TP
+.BI \-\-snapshot " width\fBx\fPheight"
+Capture a still with dimensions between 20 by 10 and 512 by 256 cells.
+.TP
+.BI \-\-ppm " file"
+Write a PPM image of a snapshot with the graphics build.
+.TP
+.BI \-\-font " file"
+Choose the font for DRM and PPM output.
+.SH KEYS
+F1 opens Help, F5 reloads configuration, F6 cycles panes, and F10 quits.
+F12 lists resolved chords. Ctrl+P opens Commands and Alt+Enter
+maximizes the focused pane. Alt+Shift+H/J/K/L resizes dividers.
+.SH CONFIGURATION
+Use literal chord and action pairs in
+.IR ~/.bshrc .
+The Electron and Binnamon workspaces read the same bindings.
+Build with
+.B make shdi-build
+and test with
+.B make shdi-check
+from the YHWH checkout.
+.SH SEE ALSO
+.BR shaddai (1),
+.BR yhwh (7)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/lib/shdi

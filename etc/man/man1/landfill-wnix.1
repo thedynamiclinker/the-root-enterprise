@@ -1,0 +1,17 @@
+.TH "landfill-wnix" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-wnix \- install packages in a Wnix From Scratch guest
+.SH SYNOPSIS
+.B "wnix install PACKAGE [PACKAGE ...]"
+.SH DESCRIPTION
+Inside the Wnix guest, the install action prefixes each package name with
+nixpkgs# and delegates to Nix profile install. The guest therefore uses the
+Nix profile for the installed packages.
+.SH FILES
+.TP
+.I "wnix"
+Guest package installation wrapper.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/wfs/root/bin"
+.SH SEE ALSO
+.BR "landfill-wfs" (7)

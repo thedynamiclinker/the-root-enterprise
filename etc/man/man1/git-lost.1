@@ -1,0 +1,22 @@
+.TH "GIT-LOST" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+git\-lost \- search Git tree listings throughout the history of a ref
+.SH SYNOPSIS
+.B git lost
+.I REGEXP
+.RI [ REF ]
+.SH DESCRIPTION
+Walk commits reachable from
+.I REF
+and match a Perl-compatible regular expression against the recursive
+tree listing of each commit. Each match includes the commit ID and the
+matching tree entry. Paths in multiple commits can produce repeated
+matches. The default ref is
+.BR HEAD .
+.SH EXAMPLES
+.EX
+git lost 'README[.]md$' HEAD
+.EE
+.SH SEE ALSO
+.BR git-objects (1),
+.BR git-ls-tree (1)

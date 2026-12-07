@@ -1,0 +1,20 @@
+.TH "VISION" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+vision \- console and X11 media player built on mpv
+.SH DESCRIPTION
+The checkout pairs a Bash launcher with a Lua playback interface.
+The launcher selects Linux KMS/DRM or X11 and can run from an active
+console or a Shaddai shell. The Lua interface supplies keyboard playback,
+seek, volume, playlist, and track controls.
+.SH FILES
+.TP
+.I vision
+Launch script.
+.TP
+.I vision.lua
+Playback controls and overlay. Keep it alongside the launch script.
+.SH SEE ALSO
+.BR vision (1),
+.BR shaddai (1)
+.SH SOURCE
+.I src/the-third-mountain/vision

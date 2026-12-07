@@ -1,0 +1,29 @@
+.TH "landfill-wtf-was-this-root" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-wtf-was-this-root \- archived Sinai workspace and ports entry point
+.SH DESCRIPTION
+An earlier root workspace assembles Sinai from the ix port. Its Makefile
+forwards world, check, boot, ISO, container and other distribution targets to
+ix. The ports file defines how the source tree is discovered and fetched.
+.SH USAGE
+.B "make check"
+.br
+.B "make iso"
+.SH FILES
+.TP
+.I "ports.mk"
+Ports catalog and source rules.
+.TP
+.I "mk-new-world"
+Bootstrap script.
+.TP
+.I "context/"
+Workspace context.
+.TP
+.I "doc/"
+Project notes.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/wtf-was-this-root"
+.SH SEE ALSO
+.BR "landfill-ix" (7),
+.BR "landfill-root" (7)

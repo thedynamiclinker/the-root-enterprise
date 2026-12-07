@@ -1,0 +1,33 @@
+.TH "YHWH-COMPANY" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+yhwh-company \- desktop rehearsal for Git change review
+.SH DESCRIPTION
+The company app is a rehearsal room for reviewing a draft change in a
+fictional company. Start the offline walkthrough to review a bundled
+proposal using a sample Git repository.
+The related THWH app opens a prepared review spanning multiple repositories.
+Both desktop applications offer their bundled YHWH emails through Help.
+.SH BUILD
+Run
+.B make company
+from the YHWH checkout for the preserved company app, or
+.B make \-C src/company run-thwh
+for the paired review. Use
+.B make company-check
+for the company app tests.
+.PP
+The company packages need Node.js 22.12 or newer. Git and Python 3 are
+used for prepared reviews.
+.SH FILES
+.TP
+.I docs/THWH.md
+Paired review controls and shared state reference.
+.TP
+.I reference/
+Reference material for the sample company.
+.SH SEE ALSO
+.BR thwh (1),
+.BR review (1),
+.BR yhwh (7)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/src/company

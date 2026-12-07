@@ -1,0 +1,40 @@
+.TH "LORD" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+lord \- prompt runners, provider directories, and plain-text tools
+.SH DESCRIPTION
+Lord collects shell and Python commands for prompt requests, plain-text
+project specifications, and exchanging files with provider directories.
+The
+.B lord
+command selects and wraps an installed model CLI.
+.B un
+manages provider trees and dispatches executable
+.B un-
+extensions.
+.B men
+browses plain-text pages in the checkout.
+.SH FILES
+.TP
+.I bin/
+Command launchers.
+.TP
+.I var/declarative/README.md
+Provider directory design and synchronization behavior.
+.TP
+.I etc/law.d/
+Short engineering principles used by the workspace.
+.TP
+.I zan/men/
+Sectioned plain-text pages for the
+.B men
+reader.
+.SH SEE ALSO
+.BR lord (1),
+.BR un (1),
+.BR dn (1),
+.BR up (1),
+.BR men (1),
+.BR two (1),
+.BR pun (1)
+.SH SOURCE
+.I src/the-third-mountain/lord

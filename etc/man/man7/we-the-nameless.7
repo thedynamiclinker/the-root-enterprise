@@ -1,0 +1,53 @@
+.TH "WE-THE-NAMELESS" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+we-the-nameless \- read and build the literary Bible edition
+.SH DESCRIPTION
+We The Nameless is a literary Bible edition with chapter TeX,
+source and translation files, editorial commentary, and print and EPUB tooling.
+The main \fImaster.tex\fR controls the active reading sequence and default layout.
+Individual book, chapter, and source-stratum selections use the shared subset registry.
+.SH BUILD TARGETS
+.TP
+.B make help, make list
+Show the full build help or list individual selection targets.
+.TP
+.B make build-pdf
+Typeset the current selection as \fIbuild/<mode>-<theme>/master.pdf\fR
+using LuaLaTeX and copy it to the checkout root as \fImaster.pdf\fR.
+Set \fBOUTPUT_MODE\fR, \fBTHEME\fR, or the other variables shown by help
+to override the manuscript defaults for that invocation.
+.TP
+.B make genesis
+Build and open the Genesis reading PDF.
+\fBmake genesis-1\fR selects a chapter.
+Lettered source selections such as \fBJ\fR and \fBj\fR are case-sensitive.
+.TP
+.B make ebook-release
+Build and validate the active EPUB, then stage a copy under \fIruntime/\fR.
+\fBmake genesis-ebook-release\fR selects Genesis.
+.TP
+.B make install
+Install the reading PDF, launcher, and README under \fBPREFIX\fR,
+which defaults to \fI~/.global\fR.
+\fBmake develop\fR links the reading PDF from the build directory.
+Use the same prefix for \fBmake uninstall\fR.
+.SH FILES
+.TP
+.I EDITING.md
+Manuscript editing conventions.
+.TP
+.I PUBLISH.md
+Preset semantics, dependencies, and publishing workflows.
+.TP
+.I man/pages/build.1
+Detailed native man page for \fIbin/build\fR.
+.SH SEE ALSO
+.BR we-the-nameless (1),
+.BR we-build (1),
+.BR we-book-subset (1),
+.BR we-ebook (7),
+.BR we-logos (7),
+.BR we-vault (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless

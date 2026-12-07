@@ -1,0 +1,43 @@
+.TH "ROOT-MANUAL" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+root\-manual \- find Root Enterprise project and app manuals
+.SH DESCRIPTION
+The Root Enterprise manual covers the workspace checkouts and their
+embedded applications. Section 1 describes runnable tools, section 3
+covers library interfaces, section 5 describes configuration and formats,
+and section 7 introduces repositories and projects.
+.PP
+The workspace Bash setup adds
+.I etc/man
+to the manual search path for the enabled Root Enterprise prefix.
+With another shell or when a topic has multiple installed copies, use
+.B "man \-M"
+with the full path to this checkout's manual tree.
+.SH LOOKUP
+From the workspace directory, use the catalog to find manual topics
+by source path. Its first column is the checkout or app path relative
+to the workspace. Its second column contains the topic followed by its
+section, such as
+.IR shaddai.1 .
+.SH EXAMPLES
+.EX
+man \-M "$PWD/etc/man" 1 shaddai
+man shdi
+man 7 burn\-math\-class
+man 7 we\-the\-nameless
+man \-M "$PWD/etc/man" 7 root\-enterprise
+rg 'YHWH/' etc/man\-catalog.tsv
+.EE
+.SH FILES
+.TP
+.I etc/man/
+Manual tree.
+.TP
+.I etc/man\-catalog.tsv
+Tab-separated map from source paths to manual topics and sections.
+.SH SEE ALSO
+.BR man (1),
+.BR root-bashrc (5),
+.BR root-enterprise (7)
+.SH SOURCE
+.I "etc/man"

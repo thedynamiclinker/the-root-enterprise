@@ -1,0 +1,21 @@
+.TH "landfill-jwnix-bios" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-jwnix-bios \- start the jwnix BIOS image in QEMU
+.SH SYNOPSIS
+.B "jwnix-bios [QEMU_OPTION ...]"
+.SH DESCRIPTION
+The installed jwnix-bios launcher resolves its own location and finds the
+jasonwnix BIOS image alongside it. It attaches that raw image to qemu-
+system-x86_64 and forwards its arguments. Set JWNIX_QEMU to choose another
+executable.
+.SH FILES
+.TP
+.I "scripts/jwnix-bios"
+Launcher.
+.TP
+.I "jasonwnix"
+BIOS disk image produced by make.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/jwnix"
+.SH SEE ALSO
+.BR "landfill-jwnix" (7)

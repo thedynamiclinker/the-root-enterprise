@@ -1,0 +1,36 @@
+.TH "THWH" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+thwh \- open the paired Git review desktop
+.SH SYNOPSIS
+.B thwh
+.RB [ \-\-root
+.IR directory ]
+.RB [ \-\-theme
+.BR yhwh | nietzsche | dawkins ]
+.SH DESCRIPTION
+THWH reads a prepared paired review and presents one change at a time,
+from individual hunks through the full diff and proposed commit messages.
+Use Start practice for the introductory lessons, or choose a workspace
+with a prepared plan.
+.PP
+Choose a theme with the Amount of YHWH-ness slider. The desktop levels use
+the same local review state. The full YHWH theme is the first-launch default.
+.PP
+Read hunks, comment, request changes, and revise draft patches in the
+editor. Accept paired round after inspecting the confirmation listing the
+repositories affected. The review engine prepares commits before
+updating the accepted branch references.
+.SH FILES
+.TP
+.I .review/plan.json
+Prepared plan under the selected workspace. The adjacent
+.I state.json
+records review progress.
+.TP
+.I $THWH_DATA_DIR/
+Optional override for the desktop's profile and selection state.
+.SH SEE ALSO
+.BR review (1),
+.BR yhwh-company (7)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/src/company

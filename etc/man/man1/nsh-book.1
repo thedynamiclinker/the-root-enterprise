@@ -1,0 +1,35 @@
+.TH "NSH-BOOK" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+nsh-book \- build or inspect the linked NSH edition
+.SH SYNOPSIS
+.B ./bin/book
+.BR check | website | book | ebook | dict | graph
+.br
+.B ./bin/book trace
+.I term
+.SH DESCRIPTION
+Run from the NSH checkout. The wrapper calls the edition's Python builder.
+.B check
+validates terms and references.
+.BR website ", " book ", " ebook
+produce the web, PDF, and EPUB forms.
+.B dict
+exports the extensionless dictionary.
+.B trace
+follows dependencies for a vocabulary term.
+.B graph
+exports the dictionary graph as JSON.
+.SH OPTIONS
+.TP
+.BI \-\-output " path"
+Override the website, PDF, EPUB, or graph output path.
+.TP
+.BI \-\-app " path"
+With
+.BR website ,
+also export the edition's built-in YHWH guide as JSON.
+.SH SEE ALSO
+.BR nsh (7),
+.BR yhwh (7)
+.SH SOURCE
+.I src/the-third-mountain/nsh/bin/book

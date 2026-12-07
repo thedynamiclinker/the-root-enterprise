@@ -1,0 +1,30 @@
+.TH "CHINA-ANALECTS" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+china-analects \- read and rebuild the bilingual edition of The Analects
+.SH DESCRIPTION
+Twenty books with received sayings and source character spans, paired with James Legge's English.
+.SH BUILD TARGETS
+In the Old Books China checkout, run \fBmake analects\fR to
+stage and open the checked-in reading PDF.
+Run \fBmake rebuild-analects\fR to typeset the editable sources into
+\fIbuild/analects.pdf\fR.
+.PP
+The title directory has its own Make entry points.
+Run \fBmake pdf\fR there to typeset the reading edition or
+\fBmake validate\fR to inspect its data.
+In the We The Nameless demos collection, the parent aliases include
+\fBmake analects\fR and \fBmake analects-ebook\fR.
+.SH FILES
+.I README.md
+records the witnesses, numbering, and alignment status.
+\fIcorpus.json.gz\fR stores normalized text and source evidence.
+In the generated \fItex/\fR passages, the third verse argument is
+reserved for commentary.
+.SH SEE ALSO
+.BR old-books-china (7),
+.BR we-logos-demos (7)
+.SH SOURCE
+.PP
+.I src/the-old-books/china/china-analects
+.PP
+.I src/logos-demos/we-the-nameless/logos/demos/china-analects

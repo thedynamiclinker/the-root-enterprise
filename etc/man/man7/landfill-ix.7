@@ -1,0 +1,29 @@
+.TH "landfill-ix" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-ix \- Sinai Linux root filesystem and image builder
+.SH DESCRIPTION
+Sinai combines Toybox, musl and Bash with Git, Make and the New World
+commands. The Makefile assembles a root filesystem, starts a chroot or QEMU
+guest, and can emit a BIOS ISO or container image. Building uses Docker and
+Buildx on Linux. Host filesystem and chroot operations invoke sudo.
+.SH USAGE
+.B "make world"
+.br
+.B "make check"
+.br
+.B "make iso"
+.SH FILES
+.TP
+.I "Dockerfile.base"
+Base root filesystem build.
+.TP
+.I "bin/"
+Builder, chroot entry and smoke check scripts.
+.TP
+.I "files/"
+Files overlaid into the system.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/ix"
+.SH SEE ALSO
+.BR "landfill-ix" (1),
+.BR "landfill-wtf-was-this-root" (7)

@@ -1,0 +1,22 @@
+.TH "landfill-ordinal" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-ordinal \- Lean definitions for ordinal arithmetic
+.SH DESCRIPTION
+The Lean library represents ordinals with zero, successor and a limit indexed
+by natural numbers. Definitions cover arithmetic and examples built from
+omega, including epsilon zero. The source also explores termination arguments
+for recursive definitions.
+.SH USAGE
+.B "lake build"
+.SH FILES
+.TP
+.I "Ordinal/Basic.lean"
+Ordinal definitions and worked examples.
+.TP
+.I "lakefile.toml"
+Lake library and executable declarations.
+.TP
+.I "lean-toolchain"
+Lean version.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/ordinal"

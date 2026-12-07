@@ -1,0 +1,18 @@
+.TH "landfill-grep2" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-grep2 \- Python model-backed text extraction
+.SH DESCRIPTION
+The grep2 package exports search, an experimental text extractor driven by a
+natural-language match description. It formats the description and the input
+text into a prompt and returns the output of the configured Mixtral wrapper.
+.SH FILES
+.TP
+.I "src/grep2/extract.py"
+Prompt template and search implementation.
+.TP
+.I "tests/test_address.py"
+Example extracting addresses.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/grep2"
+.SH SEE ALSO
+.BR "landfill-grep2" (3)

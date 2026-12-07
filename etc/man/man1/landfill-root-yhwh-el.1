@@ -1,0 +1,29 @@
+.TH "landfill-root-yhwh-el" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-root-yhwh-el \- build the YHWH Electron port inside Sinai
+.SH SYNOPSIS
+.B "make build"
+.br
+.B "make install"
+.br
+.B "make check"
+.SH DESCRIPTION
+This port builds the upstream Electron application in the Arch package world,
+using the upstream lockfile. The install target copies the built application
+into Sinai. The check target opens the installed application on a private
+Xvfb display.
+.SH FILES
+.TP
+.I "Makefile"
+Dependency, build, install and run targets.
+.TP
+.I "desktop"
+Installation and runtime setup script.
+.TP
+.I "check"
+Private display smoke test.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/root/dst/src/yhwh"
+.SH SEE ALSO
+.BR "landfill-root" (7),
+.BR "landfill-ix-world" (1)

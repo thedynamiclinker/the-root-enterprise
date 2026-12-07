@@ -1,0 +1,23 @@
+.TH "landfill-white" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-white \- Lean whitespace filter and correctness proof
+.SH DESCRIPTION
+The Lean example removes leading ASCII spaces from input lines. The program
+proves that trimming a character list leaves either an empty list or a first
+character other than the ASCII space.
+.SH USAGE
+.B "make check"
+.SH FILES
+.TP
+.I "Main.lean"
+Filter, stream loop and proof.
+.TP
+.I "lakefile.lean"
+Lake package and executable.
+.TP
+.I "lean-toolchain"
+Lean version.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/white"
+.SH SEE ALSO
+.BR "landfill-white" (1)

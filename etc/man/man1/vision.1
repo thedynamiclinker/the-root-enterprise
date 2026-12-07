@@ -1,0 +1,56 @@
+.TH "VISION" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+vision \- play full-screen video and images on a Linux console or X11
+.SH SYNOPSIS
+.B vision
+.RI [ option " ...]"
+.RI [ path | URL " ...]"
+.SH DESCRIPTION
+Vision uses Bash, mpv 0.40 or later, and a Lua control overlay. Start it
+on an active virtual console, in Shaddai, or in an X11 session. Pass
+files, directories, or direct media URLs. With no media it prompts for
+a path or URL.
+.PP
+Videos advance when they end. Stills remain until you move to another
+item or set a slideshow duration.
+.SH OPTIONS
+.TP
+.B \-\-check
+Report the display and playback backend.
+.TP
+.B \-\-software
+Use software rendering.
+.TP
+.BR \-\-device " " \fIpath\fP ", " \-\-connector " " \fIname\fP ", " \-\-mode " " \fImode\fP
+Select the DRM device, display connector, or mode.
+.TP
+.BR \-\-loop ", " \-\-shuffle
+Repeat or shuffle the playlist.
+.TP
+.BI \-\-slideshow " seconds"
+Set the duration for still images.
+.TP
+.BI \-\-start " time"
+Seek to a starting offset in seconds, MM:SS, or HH:MM:SS.
+.TP
+.BI \-\-playlist " file"
+Add a playlist file.
+.TP
+.BI \-\-log\-file " file"
+Write the mpv diagnostic log.
+.SH KEYS
+Space pauses or plays. Use n and p to change items, arrows to seek or
+change volume, f to toggle fit and fill, and question mark for help.
+Press q to quit. A quit from a Shaddai pane restores the workspace.
+.SH EXAMPLES
+.EX
+vision \-\-check
+vision \-\-slideshow 4 \-\-shuffle photos/
+vision \-\-playlist watch.m3u
+.EE
+.SH SEE ALSO
+.BR vision (7),
+.BR mpv (1),
+.BR shaddai (1)
+.SH SOURCE
+.I src/the-third-mountain/vision/vision

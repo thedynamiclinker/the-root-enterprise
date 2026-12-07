@@ -1,0 +1,16 @@
+.TH "landfill-python-lz4" "3" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-python-lz4 \- compress and decompress LZ4 data from Python
+.SH DESCRIPTION
+Use lz4.frame.compress(data) and lz4.frame.decompress(data) for LZ4 frame
+data. lz4.frame.open supplies a file interface. The lz4.block module
+implements the block format for callers that specifically need it. Refer to
+the checked-in docs for format and argument details.
+.SH FILES
+.TP
+.I "docs/"
+In-tree reference for frame, block and streaming bindings.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/python-lz4"
+.SH SEE ALSO
+.BR "landfill-python-lz4" (7)

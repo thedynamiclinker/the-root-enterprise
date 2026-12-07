@@ -1,0 +1,26 @@
+.TH "WE-MANUSCRIPT-TOOLS" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+we-manuscript-tools \- inspect and prepare the We The Nameless manuscript
+.SH DESCRIPTION
+The manuscript checkout has separate commands for interpreting chapter
+files, linting TeX, and preparing translated verse lookups.
+Run them from the checkout root.
+.SH COMMANDS
+.TP
+.BI "bin/book-parse " path
+Parse Markdown or TeX data into book, chapter, and verse JSON.
+\fB\-\-strip\fR removes surrounding whitespace from text fields.
+.TP
+.BI "bin/book-lint " files
+Inspect TeX files or standard input.
+\fB\-\-recursive\fR expands directories and \fB\-\-in-place\fR can rewrite files.
+.TP
+.BI "bin/book-translation-lua " "translation output"
+Generate the LuaLaTeX verse lookup from the selected directory under
+\fItranslations/\fR.
+.SH SEE ALSO
+.BR we-book-subset (1),
+.BR we-the-nameless (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless/bin

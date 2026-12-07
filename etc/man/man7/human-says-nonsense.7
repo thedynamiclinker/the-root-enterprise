@@ -1,0 +1,43 @@
+.TH "HUMAN-SAYS-NONSENSE" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+human\-says\-nonsense \- Humans, Science, Nature book and offline reader
+.SH DESCRIPTION
+
+This edition links its reading to a checked vocabulary. From the checkout,
+.B make website
+builds the offline seven-reader portal in
+.IR dist/ .
+.B make serve
+previews it on loopback port 8432. Set
+.B PORT
+to choose another port.
+.B make check
+validates readings and definitions.
+.PP
+.B make book
+writes the PDF in
+.IR build/ .
+.B make ebook
+produces an EPUB.
+.B make dict
+writes extensionless dictionary notes in
+.I etc/dict/
+for use as a folder root in YHWH.
+.SH FILES
+.TP
+.I etc/reading.txt
+Edition reading and portal entrances.
+.TP
+.I etc/terms.tsv
+Definitions as a term ID and a tab-separated list of referenced IDs.
+.TP
+.I etc/labels.tsv
+Display labels.
+.TP
+.I etc/imports/
+Snapshots of the other editions and witness files.
+.SH SEE ALSO
+.BR hsn-book (1),
+.BR super-human-nonsense (7)
+.SH SOURCE
+.I "src/thedynamiclinker/human-says-nonsense"

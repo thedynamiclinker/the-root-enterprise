@@ -1,0 +1,50 @@
+.TH "YHWH-OBSIDIAN" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+yhwh-obsidian \- build, install, or open the YHWH plugin for Obsidian
+.SH SYNOPSIS
+.B yhwh-obsidian install
+.I vault
+.RB [ \-\-config\-dir
+.IR name ]
+.RB [ \-\-enable ]
+.RB [ \-\-dry\-run ]
+.br
+.B yhwh-obsidian install \-\-plugin\-dir
+.I directory
+.br
+.B yhwh-obsidian
+.BR build | check | help
+.SH DESCRIPTION
+The plugin adds a folder navigator, vault console, and an optional WebGL
+folder view to Obsidian. Click the flame ribbon icon or press Ctrl+E to
+open the navigator and Ctrl+B to open the console. Navigation stops
+at the vault root.
+.PP
+Install copies the plugin assets into the vault. Use
+.B \-\-enable
+to update its community-plugin list, or enable YHWH in Obsidian settings
+after installation. Close Obsidian before using
+.B \-\-enable
+so its in-memory settings preserve the change.
+.SH OPTIONS
+.TP
+.BI \-\-config\-dir " name"
+Use a vault configuration directory other than
+.IR .obsidian .
+.TP
+.BI \-\-plugin\-dir " directory"
+Install directly in the named directory.
+.TP
+.B \-\-dry\-run
+Describe what the installation would do.
+.SH FILES
+.TP
+.I .obsidian/plugins/yhwh/
+Plugin assets
+.IR main.js ", " manifest.json ", " styles.css
+and locally saved settings.
+.SH SEE ALSO
+.BR yhwh (1),
+.BR yhwh-default (1)
+.SH SOURCE
+.I src/the-third-mountain/YHWH/src/yhwh-obsidian

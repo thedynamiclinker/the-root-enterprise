@@ -1,0 +1,37 @@
+.TH "landfill-yhwh-hebrew" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-yhwh-hebrew \- generate rough Biblical Hebrew verb forms
+.SH SYNOPSIS
+.B "yhwh [OPTION ...] [ROOT ...]"
+.SH DESCRIPTION
+The executable named yhwh derives one conjugated form for each three-letter
+root. Pass roots as arguments or supply one per stdin line. The default is
+the story form in third-person masculine singular. A malformed invocation or
+root produces status 2.
+.SH OPTIONS
+.TP
+.B "\-\-person CODE"
+Choose a person and number, such as 3ms or 1p.
+.TP
+.B "\-c, \-\-completed"
+Use the completed form.
+.TP
+.B "\-l, \-\-live"
+Use the prefix form.
+.TP
+.B "\-d, \-\-derivation"
+Display the derivation steps.
+.TP
+.B "\-\-tsv"
+Write the root and derived form separated by a tab.
+.SH FILES
+.TP
+.I "src/yhwh/__main__.py"
+Argument parsing and output formatting.
+.TP
+.I "src/yhwh/core.py"
+Conjugation implementation.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/yhwh-learns-biblical-hebrew"
+.SH SEE ALSO
+.BR "landfill-yhwh-learns-biblical-hebrew" (7)

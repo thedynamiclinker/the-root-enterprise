@@ -1,0 +1,38 @@
+.TH "OLD-BOOKS-BABYLON" 7 "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+old-books-babylon \- Mesopotamian reading editions of Gilgamesh and Enuma Elish
+.SH DESCRIPTION
+Both editions open with a series cover and a plate on cuneiform. The editable Gilgamesh source uses sign-by-sign evidence and Andrew George's English. The Enuma Elish draft preserves source tablet line labels.
+Run the targets below from the collection root.
+.SH BOOK TARGETS
+.nf
+gilgamesh
+enuma-elish
+.fi
+.SH BUILD TARGETS
+.TP
+.BI "make " book
+Stage the selected reading PDF from \fIeditions/\fR and open it
+with \fBROOT_OPEN\fR, which defaults to \fBxdg-open\fR.
+Plain \fBmake\fR selects \fBgilgamesh\fR.
+.TP
+.B make build
+Stage the checked-in PDFs in \fIbuild/\fR.
+.TP
+.BI "make rebuild-" book
+Typeset the editable source and stage its PDF in \fIbuild/\fR.
+.TP
+.B make check
+Validate the available source data.
+.TP
+.B make install, make develop
+Copy or link the reading PDFs under
+\fBPREFIX\fR/\fIshare/doc/old-books/babylon/\fR.
+The default prefix is \fI~/.global\fR.
+.SH FILES
+.I PROVENANCE.md
+provides source or writing-history notes.
+See the editable edition's README for text witnesses and review status.
+.SH SOURCE
+.PP
+.I src/the-old-books/babylon

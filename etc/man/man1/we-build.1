@@ -1,0 +1,45 @@
+.TH "WE-BUILD" 1 "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+we-build \- build We The Nameless reading PDFs, print pairs, or ebooks
+.SH SYNOPSIS
+.B bin/build
+.RI [ selection ]
+.RI [ preset ]
+.RI [ options ]
+.PP
+.B bin/build \-\-list
+.SH DESCRIPTION
+The build command accepts \fBall\fR for the active master, a book alias,
+a chapter such as \fBgenesis-1\fR, or a case-sensitive source selection.
+The default preset is \fBpdf\fR.
+Use \fBebook\fR for EPUB, \fBkdp\fR or \fBlulu\fR for
+matched paperback and hardcover print pairs, and the publisher's
+\fB-paperback\fR or \fB-hardcover\fR preset for one binding.
+The command writes local files.
+.SH OPTIONS
+.TP
+.B \-\-plan
+Print the resolved job and output paths without building.
+.TP
+.BI "\-\-stage " stage
+Choose an operation supported by the preset.
+Print jobs support \fBbuild\fR, \fBvectorize\fR, and \fBcheck\fR.
+Ebook \fBrelease\fR requires EPUBCheck.
+.TP
+.BI "\-\-output\-dir " directory
+Select a destination for this edition's deliverables.
+Relative path arguments are interpreted from the caller's directory.
+.SH EXAMPLES
+.nf
+bin/build genesis kdp\-hardcover \-\-plan
+bin/build genesis ebook \-\-stage release
+.fi
+.SH FILES
+See \fIPUBLISH.md\fR and \fIman/pages/build.1\fR at the checkout root
+for the complete option reference.
+.SH SEE ALSO
+.BR we-the-nameless (7),
+.BR we-ebook (7)
+.SH SOURCE
+.PP
+.I src/logos-demos/we-the-nameless/bin

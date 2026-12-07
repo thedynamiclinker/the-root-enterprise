@@ -1,0 +1,22 @@
+.TH "landfill-latex-example" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-latex-example \- build the LaTeX example
+.SH DESCRIPTION
+The example exercises LaTeX commands and layout. The pdf target uses pdfLaTeX
+and the dvi target uses LaTeX. Viewer targets run after the corresponding
+build.
+.SH USAGE
+.B "make pdf"
+.br
+.B "make dvi"
+.SH FILES
+.TP
+.I "latex.tex"
+LaTeX source.
+.TP
+.I "Makefile"
+Build and viewer settings.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/texs/2-latex"
+.SH SEE ALSO
+.BR "landfill-texs" (7)

@@ -1,0 +1,48 @@
+.TH "NSH" "7" "2026-12-06" "Root Enterprise" "Project Manuals"
+.SH NAME
+nsh \- linked reading, book, and dictionary from The Nameless
+.SH DESCRIPTION
+NSH is a linked edition whose definitions reuse a controlled vocabulary.
+It builds a website, PDF, EPUB, and a directory of extensionless
+headword notes suitable for YHWH.
+.SH BUILD
+Run
+.B make website
+for
+.IR dist/index.html ,
+.B make book
+for
+.IR build/nsh.pdf ,
+.B make ebook
+for
+.IR build/nsh.epub ,
+or
+.B make dict
+for
+.IR etc/dict/ .
+.B make serve
+previews the site on 127.0.0.1 port 8450. Set
+.B PORT
+for another port.
+.B make check
+validates definitions and reading links.
+.PP
+The site and dictionary require Python 3.9 or newer and Make. The EPUB
+uses Pandoc. The PDF also uses LuaLaTeX and the fonts specified in
+the checkout's README.
+.SH FILES
+.TP
+.I etc/reading.txt
+Linked reading text.
+.TP
+.I etc/labels.tsv
+Vocabulary identifiers and printed labels.
+.TP
+.I etc/imports/
+Imported editorial and source material.
+.SH SEE ALSO
+.BR nsh-book (1),
+.BR yhwh-nhs (1),
+.BR yhwh (7)
+.SH SOURCE
+.I src/the-third-mountain/nsh

@@ -1,0 +1,27 @@
+.TH "landfill-noelf-2" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-noelf-2 \- local source for the noelf raw binary loader
+.SH DESCRIPTION
+This repository contains a minimal loader for raw binaries. The build
+assembles the loader plus mkdir and rmdir examples. The check target
+exercises them in the build tree. The install target names the installed
+loader noelf.
+.SH USAGE
+.B "make"
+.br
+.B "make check"
+.SH FILES
+.TP
+.I "src/LD.asm"
+Loader source.
+.TP
+.I "src/mkdir.asm and src/rmdir.asm"
+Example raw programs.
+.TP
+.I "Makefile"
+Assembly, checks and installation.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/noelf-2"
+.SH SEE ALSO
+.BR "landfill-noelf" (1),
+.BR "landfill-noelf" (7)

@@ -1,0 +1,20 @@
+.TH "RUBBERHOSE-HOSED" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+rubberhose\-hosed \- historical Rubberhose userspace daemon
+.SH DESCRIPTION
+The
+.B hosed
+program manages Rubberhose device contexts and services the command
+channel used by the client. This subdirectory builds the daemon as
+part of the parent project's Autotools build.
+.SH FILES
+.TP
+.I hosed.c
+Daemon and context management implementation.
+.TP
+.I Makefile.am
+Autotools build definition.
+.SH SEE ALSO
+.BR rubberhose (7)
+.SH SOURCE
+.I "src/worse-is-better/rubberhose/hosed"

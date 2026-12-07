@@ -1,0 +1,40 @@
+.TH "landfill-obsidian-to-book" "1" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.SH NAME
+landfill-obsidian-to-book \- copy notes and linked images into a book directory
+.SH SYNOPSIS
+.B "./obsidian-to-book -i VAULT [-o DIR] -5 [NOTE ...]"
+.SH DESCRIPTION
+Supply note names in reading order as arguments or one per stdin line. Select
+a stage from 1 through 5. Higher stages include the previous stages. A
+missing or ambiguous note or image stops processing with status 1. After
+staging, use make pdf from this checkout with a matching toc.txt.
+.SH OPTIONS
+.TP
+.B "\-i VAULT"
+Read notes and images from VAULT.
+.TP
+.B "\-o DIR"
+Write staged files under DIR. The default is book.
+.TP
+.B "\-1"
+List resolved notes.
+.TP
+.B "\-2"
+Also copy notes to md.
+.TP
+.B "\-3"
+Also resolve the referenced images.
+.TP
+.B "\-4"
+Also copy the images to img.
+.TP
+.B "\-5"
+Also rewrite the staged notes to point to the copied images.
+.SH FILES
+.TP
+.I "toc.txt"
+Note order for staging and rendering.
+.SH SOURCE
+.I "src/yhwhs-sacred-landfill/obsidian-to-book"
+.SH SEE ALSO
+.BR "landfill-obsidian-to-book" (7)

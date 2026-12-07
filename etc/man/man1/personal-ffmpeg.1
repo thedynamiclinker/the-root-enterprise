@@ -1,0 +1,64 @@
+.TH "PERSONAL-FFMPEG" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.SH NAME
+personal\-ffmpeg \- split and join video files with FFmpeg helpers
+.SH SYNOPSIS
+.B ffmpeg-split
+.BI "\-i " INPUT
+.BI "\-w " WINDOWS
+.RI [ OPTIONS ]
+.br
+.B ffmpeg-slice
+.BI "\-i " INPUT
+.BI "\-w " WINDOWS
+.RB [ \-o
+.IR OUTPUT ]
+.br
+.B ffmpeg-cat-better
+.RB [ \-o
+.IR OUTPUT ]
+.RB [ \-\-chapters ]
+.RI [ FILE " ...]"
+.br
+.B ffmpeg-toml
+.RI [ OPTIONS ]
+.I TOML
+.SH DESCRIPTION
+A window is a start and end time separated by a hyphen. Separate multiple
+windows with commas.
+.TP
+.B ffmpeg-split
+Create a file for each window. An explicit
+.B \-o
+requires a single window.
+.B \-c
+copies the audio and video streams.
+.B \-n
+skips an existing output.
+.TP
+.B ffmpeg-slice
+Extract the specified windows to temporary clips and concatenate them into
+one output file.
+.TP
+.B ffmpeg-cat-better
+Use the FFmpeg concat demuxer to join compatible MKV inputs without
+re-encoding. It takes filenames on the command line and can also read
+one filename per line from standard input.
+.B \-\-chapters
+adds chapters at the clip boundaries.
+.TP
+.B ffmpeg-toml
+Read the input URL from
+.B input.url
+and each named clip's
+.B start
+and
+.B end
+from
+.BR outputs .
+The downloader uses yt-dlp. The splitter invokes
+.B ffmpeg-split
+with one output for each named clip.
+.SH SEE ALSO
+.BR ffmpeg (1),
+.BR ffprobe (1),
+.BR personal-tools (1)
