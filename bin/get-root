@@ -98,6 +98,21 @@ public_catalog() {
     awk 'NF && $1 !~ /^#/ {print $1}' "$catalog"
 }
 
+personal_repositories() {
+    local snapshot=$1 repositories
+    if repositories=$(gh api --hostname github.com --paginate '/users/notarealdeveloper/repos?type=owner&per_page=100' \
+            --jq '.[] | select(.disabled == false) | .full_name'); then
+        printf '%s\n' "$repositories"
+    else
+        error 'using the public catalog for notarealdeveloper'
+        awk -F/ '$1 == "notarealdeveloper" {print}' <<< "$snapshot"
+    fi
+
+    gh api --hostname github.com --paginate '/user/repos?visibility=private&affiliation=owner,collaborator&per_page=100' \
+        --jq '.[] | select(.owner.login == "notarealdeveloper" and .disabled == false) | .full_name' \
+        || error 'could not discover private repositories for notarealdeveloper'
+}
+
 inventory() {
     local snapshot owners owner repositories
     snapshot=$(public_catalog) || return 1
@@ -107,11 +122,11 @@ inventory() {
         return
     fi
 
-    # Personal repositories are explicit additions. Organization membership comes
-    # from the enterprise catalog, and the API discovers new and member-only repos.
+    # Organization membership comes from the enterprise catalog. The API
+    # discovers new and member-only repos for those organizations.
     owners=$(awk -F/ '$1 != "notarealdeveloper" {print $1}' <<< "$snapshot" | LC_ALL=C sort -u)
     {
-        awk -F/ '$1 == "notarealdeveloper" {print}' <<< "$snapshot"
+        personal_repositories "$snapshot"
         for owner in $owners; do
             if repositories=$(gh api --hostname github.com --paginate "/orgs/$owner/repos?type=all&per_page=100" \
                     --jq '.[] | select(.disabled == false) | .full_name'); then

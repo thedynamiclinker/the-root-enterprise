@@ -12,8 +12,11 @@ The default operation clones missing checkouts under
 and fetches remote refs. Existing checkouts retain their worktrees.
 The checkout inventory starts with
 .I etc/root-repositories.
-An authenticated GitHub session can discover additional repositories to
-which the account has access.
+The bundled inventory includes the public repositories owned by
+.BR notarealdeveloper .
+An authenticated GitHub session refreshes that list, adds accessible private
+repositories owned by that account, and discovers enterprise organization
+repositories.
 .SH COMMANDS
 .TP
 .B bootstrap

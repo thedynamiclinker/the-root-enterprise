@@ -1,12 +1,31 @@
-# Public Root Enterprise repositories. get-root also discovers authorized org repositories.
+# Public Root Enterprise and notarealdeveloper repositories. get-root also discovers authorized private repositories.
 logos-demos/.github
 logos-demos/logos-demos.github.io
 logos-demos/sudocode
 logos-demos/we-the-nameless
+notarealdeveloper/assembly
+notarealdeveloper/binaries
+notarealdeveloper/c
+notarealdeveloper/callable-module
+notarealdeveloper/disinformation
+notarealdeveloper/drivers
+notarealdeveloper/embd
 notarealdeveloper/epstein-research
 notarealdeveloper/grug
+notarealdeveloper/is-instance
+notarealdeveloper/kern
+notarealdeveloper/learn-different
+notarealdeveloper/mmry
 notarealdeveloper/nix
+notarealdeveloper/notarealdeveloper
 notarealdeveloper/personal
+notarealdeveloper/python-bin
+notarealdeveloper/signalhandlers
+notarealdeveloper/template
+notarealdeveloper/think
+notarealdeveloper/weatherspect
+notarealdeveloper/webfs
+notarealdeveloper/wnix
 shower-shoes/.github
 shower-shoes/a-taste-of-cun
 shower-shoes/heisig
