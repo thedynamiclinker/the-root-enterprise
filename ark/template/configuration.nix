@@ -572,7 +572,7 @@ in
 
   home-manager = {
     useGlobalPkgs = true;
-    useUserPackages = false;
+    useUserPackages = true;
     backupFileExtension = "backup";
     users.${user}.imports = [ ./home/user.nix ];
   };

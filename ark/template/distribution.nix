@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   system.nixos = {
@@ -7,6 +7,11 @@
     vendorId = "root-enterprise";
     vendorName = "Root Enterprise";
   };
+
+  # Stage 2 creates this directory before activation.
+  system.activationScripts.ixConfigDirectory = lib.stringAfter [ "etc" ] ''
+    ${pkgs.coreutils}/bin/rmdir /etc/nixos 2>/dev/null || true
+  '';
 
   services.displayManager = {
     defaultSession = lib.mkIf config.services.xserver.desktopManager.cinnamon.enable
