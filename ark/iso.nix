@@ -53,10 +53,10 @@ let
       nativeBuildInputs = [ pkgs.imagemagick ];
     } ''
       magick -size 800x600 xc:'${background}' \
-        -fill '${accent}' -draw 'rectangle 54,85 608,87' \
-        -draw 'rectangle 54,515 746,516' \
+        -fill '${accent}' -draw 'rectangle 54,26 746,28' \
+        -draw 'rectangle 54,515 608,516' \
         \( ${./installer/yhwh.png} -resize 112x112 \) \
-        -gravity northeast -geometry +44+42 -composite PNG24:"$out"
+        -gravity southeast -geometry +44+42 -composite PNG24:"$out"
     '';
 in
 {
@@ -64,15 +64,20 @@ in
 
   system.nixos = {
     distroId = "ix";
-    distroName = "ιχ";
+    # Syslinux uses an eight-bit font for boot menu entries.
+    distroName = "IX";
     vendorId = "root-enterprise";
     vendorName = "Root Enterprise";
     variantName = "Ark installer";
+    extraOSReleaseArgs = {
+      NAME = "ιχ";
+      PRETTY_NAME = "ιχ ${config.system.nixos.release} (${config.system.nixos.codeName})";
+    };
   };
   image.baseName = lib.mkForce "ix-${system}";
   isoImage = {
     volumeID = "ix-ark-${pkgs.stdenv.hostPlatform.uname.processor}";
-    configurationName = "· Ark";
+    appendToMenuLabel = " Ark Installer";
     efiSplashImage = splash "efi" "#ece2d0" "#8d7137";
     grubTheme = null;
     splashImage = splash "bios" "#111a1e" "#d5b16f";

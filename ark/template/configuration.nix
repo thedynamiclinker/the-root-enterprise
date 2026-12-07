@@ -68,7 +68,7 @@ in
     # root-man
     # radicalize
     # (python3.withPackages (_: [ root-assure ]))
-    # root-repos.logos-demos.sudocode
+    # root-repos.the-third-mountain.nsh
 
     git
     # gh

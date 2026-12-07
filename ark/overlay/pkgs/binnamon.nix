@@ -35,6 +35,7 @@ runCommand "binnamon-${runtime.version}" {
   cp -r --no-preserve=mode ${src}/js "$out/share/binnamon/js"
   ln -s ${runtime}/share/cinnamon/js/misc/config.js "$out/share/binnamon/js/misc/config.js"
   cp -r --no-preserve=mode ${src}/binnamon "$out/lib/binnamon"
+  chmod +x "$out/lib/binnamon/yhwh" "$out/lib/binnamon/yhwh-electron"
   patchShebangs "$out/lib/binnamon"
   makeWrapper "$out/lib/binnamon/yhwh" "$out/bin/binnamon-yhwh" \
     --set-default BINNAMON_YHWH_CHECKOUT "${YHWH}/lib/yhwh" \
@@ -45,16 +46,18 @@ runCommand "binnamon-${runtime.version}" {
 
   settings=${runtime}/share/cinnamon/cinnamon-settings
   binnamonSettings="$out/share/binnamon/cinnamon-settings"
+  settingsLauncher="$out/lib/binnamon/bin/cinnamon-settings"
+  mkdir -p "$(dirname "$settingsLauncher")"
   cp -rs --no-preserve=mode "$settings" "$binnamonSettings"
   unlink "$binnamonSettings/cinnamon-settings.py"
   substitute ${src}/files/usr/share/cinnamon/cinnamon-settings/cinnamon-settings.py \
     "$binnamonSettings/cinnamon-settings.py" \
       --replace-fail '#!/usr/bin/python3' "$(head -n1 "$settings/cinnamon-settings.py")" \
       --replace-fail '/usr/share/locale' '/run/current-system/sw/share/locale'
-  substitute ${runtime}/bin/cinnamon-settings "$out/bin/cinnamon-settings" \
+  substitute ${runtime}/bin/cinnamon-settings "$settingsLauncher" \
     --replace-fail "${runtime}/bin/.cinnamon-settings-wrapped" "$binnamonSettings/cinnamon-settings.py"
-  chmod +x "$out/bin/cinnamon-settings" "$binnamonSettings/cinnamon-settings.py"
-  wrapProgram "$out/bin/cinnamon-settings" --set BINNAMON_SESSION 1
+  chmod +x "$settingsLauncher" "$binnamonSettings/cinnamon-settings.py"
+  wrapProgram "$settingsLauncher" --set BINNAMON_SESSION 1
 
   for entry in ${cinnamon-settings-daemon}/etc/xdg/autostart/*.desktop \
     ${at-spi2-core}/etc/xdg/autostart/at-spi-dbus-bus.desktop \
@@ -78,6 +81,6 @@ runCommand "binnamon-${runtime.version}" {
     --set XDG_CURRENT_DESKTOP X-Cinnamon \
     --set XDG_SESSION_DESKTOP binnamon \
     --prefix GST_PLUGIN_PATH_1_0 : "${plugins}" \
-    --prefix PATH : "$out/bin:${runtime}/bin:${binnamonNemo}/bin:${xprop}/bin:${YHWH}/bin" \
+    --prefix PATH : "$out/lib/binnamon/bin:$out/bin:${runtime}/bin:${binnamonNemo}/bin:${xprop}/bin:${YHWH}/bin" \
     --prefix XDG_DATA_DIRS : "$out/share:${runtime}/share:${binnamonNemo}/share"
 ''

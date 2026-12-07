@@ -23,5 +23,5 @@ hardware, and overlays are in that Git repo. Edit `configuration.nix` and
 run `make` to switch to the new system. Use `make check` to evaluate it first.
 
 `nix shell ix#YHWH` exposes YHWH on the ISO or the installed system. Use
-`root-repos.logos-demos.sudocode` in the package list to install the Book of
-Roots source tree. Add personal recipes to `~/ix/overlay/default.nix`.
+`root-repos.the-third-mountain.nsh` in the package list to install the New
+World shell sources. Add personal recipes to `~/ix/overlay/default.nix`.
