@@ -1,4 +1,5 @@
-Ok, in order to wrangle and maintain this system, we just need to make it a distro, and I need to boot it and work from inside it until it's just completely self hosting.
+Ok, in order to wrangle and maintain this system, we just need to make it a distro,
+and I need to boot it and work from inside it until it's just completely self hosting.
 
 The distro itself should begin life as a simple fork of nixos, with some minor changes to the installer.
 
@@ -6,20 +7,106 @@ The base system should be as tiny as nixos is.
 
 The set of packages it provides should be what nixos provides plus what we provide through our Root Enterprise repositories.
 
-I don't want to put a flake.nix in every damn repo, so we're gonna have to build something like https://github.com/Foxboron/archlinux-pkgbuilds, or rather, we just need to build a little repo kinda like my nix repo in src/ with its own overlay inside it so the set of packages it provides are different.
+I don't want to put a flake.nix in every damn repo,
+so we're gonna have to build something like
+https://github.com/Foxboron/archlinux-pkgbuilds,
+or rather, we just need to build a little repo
+kinda like my nix repo in src/ with its own overlay
+inside it so the set of packages it provides are different.
 
-So, do this for me: (1) Make me a distro by forking whatever repo you need to fork in order to make a different version of nixos, it's presumably the installer.
+So, do this for me:
 
-(2) Make a new directory in this repo called ark.
+(1) Make me a distro by forking whatever repo you need to fork in order to make a different version of nixos, it's presumably the installer.
 
-(3) Put the nix installer in ark/src and add src to the .gitignore in ark so it hides it, and add a Makefile into ark that clones the nix installer into its ./src subdirectory.
+(2) Make a new directory in this repo here called ark.
 
-That'll let us stay up to date with the latest version of the nix installer while also maintaining our fork of it and building stuff around it.
+(3) Put the nix installer or iso maker (or whatever) in ark/src
+and add src to the .gitignore in ark so it hides it, and add a
+Makefile into ark that clones the nix installer into its ./src
+subdirectory when we type 'make' provided there's no src
+directory but if there is then it just assumes it's the right
+thing. 'make pull' should pull from the src directory's repos
+using the gits command. Toss the gits command in ark/bin along
+with the makes command too.
+That'll let us stay up to date with the latest version of the nix
+installer while also maintaining our fork of it and building stuff
+around it.
 
-(4) Find my nix repo, and set stuff up inside ark so it has a similar Makefile and overlay and general layout to mine, but wherever you see 'jason', replace it with 'user', and wherever you see stuff like my individual package choices, keep those in but comment them out.
+(4) Find my nix repo, and set stuff up inside ark so it has a
+similar Makefile and overlay and general layout to mine, but
+wherever you see 'jason', replace it with 'user', and wherever
+you see stuff like my individual package choices, keep those in
+the file, but comment them out.
 
-In the ark side copy of the nix repo config type files that you copy into ark, merge configuration-stage-one back into the file but don't comment that part out.
+In the ark copy of the nix (my nix repo) files that you copy into ark,
+merge configuration-stage-one back into the file but don't comment
+that part out.
 
-Then do whatever you have to do such that running 'make' inside ark, like, idk, builds a bootable iso or something.
+Then do whatever you have to do such that running 'make' inside ark,
+like, idk, builds a bootable iso or something. Whatever the normal
+thing to do is when you make a distro. I assume you start by forking
+the installer or iso maker or whatever.
 
-The iso should have the same abilities as the nixos installer iso, with the following changes: All packages in our overlay are installable, the default /etc/nixos you get if you install from the installer
+The iso should have the same abilities as the nixos installer iso,
+with the following changes:
+
+Its default package set is the stuff in nixpkgs plus the stuff in
+our overlay, so all the packages in our overlay are installable,
+and the default /etc/nixos you get if you install from our installer
+already has flakes enabled and your own private overlay like our has,
+but a more minimal version of what's already in mine. We don't need
+shit like the aws cvpn client, nix on droid, DO KEEP the home manager
+thing in there though, don't need llm-agents unless that's for either
+codex or the chatgpt app (I can't remember, figure it out), and don't
+put hyprland or the laptops inside the damn flake.nix of the system.
+However, add to the overlay we ship along in there such that if we
+uncomment (say) binnamon in the environment.systemPackages array
+then we'll get the binnamon package because it's in our overlay.
+
+Basically nix is a wonderful system but it's a bitch for humans
+to manage, so we're gonna fork it and make a way simpler system
+that's designed for humans to maintain themselves (flat text
+files with package names, stuff like that) and which is precise
+enough to let an agent like YOU turn their human config files
+into working nix code.
+
+Ok so, don't overfit to exactly what I said to do. That was
+just my best idea of how to do it, but you probably know
+better, so, here's what I REALLY want. Run this prompt,
+and make it so that I can cd into ark, type 'make <something>'
+to build a bootable iso of our fork of nixos with an /etc/nixos
+that's *sort of* like my nix repo but cleaned up (DON'T PUT
+A BUNCH OF AI GENERATED TEXT IN THERE. For each line or file
+of my stuff, either keep it, delete it, move it, or write
+some minor minor fixes to clean it up. I want to RECOGNIZE
+the text files when I see them, and AI generated text in the
+files *I* see doesn't help with that. However, for stuff I
+*don't* see, i.e., stuff that isn't based on my nix repo,
+you're 100% free to do whatever the hell you want to make
+the system work.
+
+Make sense? Great! Now make me an iso, make it be an OS,
+call the os ιχ, fill it full of YHWH vibes and make the
+YHWH app installable by just pointing the overlay to our
+git repo and doing whatever ya gotta do so that if the
+user uncomments YHWH in the nix configuration.nix then
+the app just shows up and starts workin'. Do the same
+for all our other root enterprise repos. They should
+all be installable IF the user uncomments them in the
+configuration.nix, aaaaaand let's say we make all of
+those repos be uncommented by default in the ix os'es
+default installer. Oh and one more thing. Unlike the
+default nix installer which often leaves you high and
+dry post install, there should be a very clear phase
+of the installer where the user gets to edit the
+configuration.nix that WILL end up installed on their
+machine, and importantly, by default, we don't actually
+put an /etc/nixos on their machine, we just give them
+a repo like my nix repo, with the stuff they uncommented
+already in there, including the info we got from the
+hardware setup phase like the normal nixos installer
+does, but the workflow for our os is what I already
+do. The user goes somewhere on their system, types
+make, and gets the new os. Badda bing badda boom,
+ya got an os! Now make that for me in ark, and let's
+make it sexy and tiny and make it work. Let's goooo!
