@@ -1,0 +1,67 @@
+.TH "GET-ROOT" "1" "2026-12-07" "Root Enterprise" "User Commands"
+.SH NAME
+get-root \- populate and maintain the Root Enterprise workspace
+.SH SYNOPSIS
+.B bin/get-root
+.RI [ OPTIONS ]
+.RI [ COMMAND ]
+.SH DESCRIPTION
+Run the command in the Root Enterprise workspace or invoke it by path.
+The default operation clones missing checkouts under
+.I src/OWNER/REPOSITORY
+and fetches remote refs. Existing checkouts retain their worktrees.
+The checkout inventory starts with
+.I etc/root-repositories.
+An authenticated GitHub session can discover additional repositories to
+which the account has access.
+.SH COMMANDS
+.TP
+.B bootstrap
+Clone missing repositories, fetch refs, and report behind branches.
+.TP
+.B list
+Print the current repository inventory.
+.TP
+.B status
+Show local Git status and compare branches to their recorded upstream refs.
+.TP
+.B pull
+Fetch upstream refs and fast-forward clean checkouts that can advance.
+.TP
+.B add
+Stage changes in the workspace repositories.
+.TP
+.B commit
+Use
+.B lord \-f
+to propose commit groups and messages, then commit the work locally.
+.TP
+.B push
+Push local work to its configured Git remotes.
+.TP
+.B websites
+Ask Lord to build and publish the enterprise websites using their existing
+Git and Cloudflare deployment setups.
+.SH OPTIONS
+.TP
+.BR "\-C " DIR ", " "\-\-directory " DIR
+Operate on the workspace at DIR. The default is
+.B ROOT_WORKSPACE
+when set, the source checkout when run from source, or the current
+directory when using the installed command.
+.TP
+.B \-\-catalog-only
+Use the bundled public inventory without live GitHub discovery.
+.TP
+.B \-\-no-fetch
+Clone missing repositories without refreshing refs in existing checkouts.
+.TP
+.BR "\-n" ", " "\-\-dry-run"
+Print operations that would change local or remote state.
+.SH SEE ALSO
+.BR root-enterprise (7),
+.BR root-manual (7),
+.BR gits (1),
+.BR lord (1)
+.SH SOURCE
+.I bin/get-root

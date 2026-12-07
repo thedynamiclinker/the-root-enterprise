@@ -1,4 +1,4 @@
-.TH "MAKES" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.TH "MAKES" "1" "2026-12-07" "Root Enterprise" "User Commands"
 .SH NAME
 makes \- discover Makefile directories and run GNU Make
 .SH SYNOPSIS
@@ -17,10 +17,17 @@ makes \- discover Makefile directories and run GNU Make
 .RI [ MAKE-ARGUMENTS " ...]"
 .SH DESCRIPTION
 Find directories containing Makefiles and run GNU Make in each selected
-directory. A piped directory list replaces discovery.
+directory. Discovery recognizes
+.IR Makefile ,
+.IR makefile ,
+and
+.IR GNUmakefile .
+A piped directory list replaces discovery.
 .B tab
-lists explicit targets in each directory. When listing or filtering
-targets, the tool parses the Makefiles with GNU Make.
+lists explicit targets in each directory, and
+.B makes make
+runs the default target. When listing or filtering targets, the tool
+parses the Makefiles with GNU Make.
 .SH OPTIONS
 .TP
 .BR "\-C " DIR ", " "\-\-directory " DIR
@@ -30,17 +37,29 @@ Search under DIR. The default is the current directory.
 List absolute Makefile directories when no Make arguments are supplied.
 .TP
 .BR "\-i " TARGET ", " "\-\-if " TARGET
-Select directories that declare TARGET. Run TARGET when no other Make
-arguments are supplied.
+Select directories that declare TARGET. With no Make arguments, list
+them, or start all matching servers if TARGET is
+.BR serve .
 .TP
-.BR "\-x " PATH ", " "\-\-exclude " PATH
-Skip matching directories and descendants. A bare name matches at any
-depth. Begin a relative path with
-.B ./
-to anchor it at the search root.
+.B \-\-open
+With
+.BR \-\-if " TARGET" ,
+run matching explicit
+.B open-TARGET
+recipes.
 .TP
-.BR "\-L" ", " "\-\-follow"
-Follow directory symlinks.
+.BR "\-x " REGEX ", " "\-\-exclude " REGEX
+Skip directories whose absolute paths match the regular expression.
+Repeat the option to apply multiple patterns.
+.TP
+.BR "\-P" ", " "\-\-physical"
+Skip directory symlinks. Discovery follows them by default.
+.TP
+.BR "\-n" ", " "\-\-dry-run"
+Print Make commands without running them.
+.TP
+.BR "\-v" ", " "\-\-verbose"
+Report paths skipped from a piped list.
 .TP
 .B \-\-
 Pass the following arguments directly to Make.
@@ -57,3 +76,5 @@ makes \-C src tab
 .BR make (1),
 .BR gits (1),
 .BR exec-suite (7)
+.SH SOURCE
+.I bin/makes

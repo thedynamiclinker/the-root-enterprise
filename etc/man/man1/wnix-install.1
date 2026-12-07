@@ -1,0 +1,67 @@
+.TH "WNIX-INSTALL" "1" "2026-12-07" "Root Enterprise" "User Commands"
+.SH NAME
+wnix-install \- install wnix from the live terminal
+.SH SYNOPSIS
+.B sudo wnix-install
+.RB [ \-\-root
+.IR PATH ]
+.RB [ \-\-esp
+.IR PATH ]
+.RB [ \-\-bios-disk
+.IR DISK ]
+.RB [ \-\-user
+.IR NAME ]
+.RB [ \-\-prepare ]
+.SH DESCRIPTION
+Connect the live system to the network and mount the target filesystems.
+The installer scans the hardware and generates a configuration draft.
+It opens the draft in the terminal editor and asks for explicit
+confirmation before running the installation. Set
+.B VISUAL
+or
+.B EDITOR
+to select the editor.
+.PP
+For a desktop or optional packages in a terminal installation, run
+.B sudo wnix-install \-\-prepare
+and edit the draft's
+.I selections.nix
+before continuing.
+.PP
+The graphical image starts a Calamares installer with desktop choices,
+clickable package groups, Nixpkgs search, and optional personal checkouts.
+To use the command line, choose the graphical image's shell entry or boot
+the minimal image.
+.SH OPTIONS
+.TP
+.BI \-\-root " PATH"
+Use a mounted target filesystem other than
+.IR /mnt .
+.TP
+.BI \-\-esp " PATH"
+Mount the FAT EFI system partition at this path inside the target.
+The default is
+.IR /boot .
+.TP
+.BI \-\-bios-disk " DISK"
+Use this whole-disk device for the BIOS boot loader.
+.TP
+.BI \-\-user " NAME"
+Select which configured administrator owns the installed configuration.
+.TP
+.B \-\-prepare
+Generate the draft and exit before opening the editor or installing.
+.SH FILES
+.TP
+.I /mnt/.wnix-install/
+Draft location with the default target mount.
+.TP
+.I ~/wnix/
+Installed Git checkout containing the configuration, detected hardware,
+and selected packages and services.
+.SH SEE ALSO
+.BR wnix (7),
+.BR wnix-get-personal (1),
+.BR root-manual (7)
+.SH SOURCE
+.I src/the-third-mountain/wnix/installer/install.sh

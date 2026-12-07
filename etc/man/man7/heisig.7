@@ -1,0 +1,25 @@
+.TH "HEISIG" "7" "2026-12-07" "Root Enterprise" "Project Manuals"
+.SH NAME
+heisig \- practice Chinese characters and Japanese kanji
+.SH DESCRIPTION
+The browser application contains flashcards and practice sets for
+Remembering Traditional Hanzi, Remembering Simplified Hanzi, and
+Remembering the Kanji.
+.SH TARGETS
+.TP
+.B make build
+Copy the website to the local
+.I build/
+directory.
+.TP
+.B make serve
+Build the site and serve it on 127.0.0.1 port 8000 by default.
+.B BIND
+and
+.B PORT
+override the address and port.
+.TP
+.B make check
+Check that the files expected by the site are present.
+.SH SOURCE
+.I src/shower-shoes/heisig

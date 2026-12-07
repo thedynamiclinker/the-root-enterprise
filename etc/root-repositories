@@ -1,69 +1,19 @@
-#!/bin/sh
-set -eu
-
-CDPATH='' cd -P -- "$(dirname -- "$0")"
-
-if [ -L src ]; then
-    printf 'Cannot clone through symbolic link src\n' >&2
-    exit 1
-fi
-
-matching_checkout() (
-    destination=$1
-    slug=$2
-
-    [ -d "$destination" ] && [ ! -L "$destination" ] || exit 1
-    prefix=$(git -C "$destination" rev-parse --show-prefix 2>/dev/null) || exit 1
-    [ -z "$prefix" ] || exit 1
-    origin=$(git -C "$destination" config --local --get remote.origin.url) || exit 1
-    origin=${origin%/}
-    case "${origin%.git}" in
-        "https://github.com/$slug"|"git@github.com:$slug"|"ssh://git@github.com/$slug") exit 0 ;;
-        *) exit 1 ;;
-    esac
-)
-
-clone_project() (
-    slug=$1
-    destination=src/$slug
-    parent=${destination%/*}
-    remote=https://github.com/$slug.git
-
-    if [ -L "$parent" ]; then
-        printf 'Cannot clone through symbolic link %s\n' "$parent" >&2
-        exit 1
-    fi
-
-    if [ ! -e "$destination" ] && [ ! -L "$destination" ]; then
-        mkdir -p -- "$parent" || exit 1
-        temporary=$(mktemp -d "$parent/.mkroot.XXXXXX") || exit 1
-        trap 'rm -rf -- "$temporary"' EXIT
-        trap 'exit 1' HUP INT TERM
-
-        printf 'Cloning %s\n' "$destination"
-        git clone --quiet --branch master -- "$remote" "$temporary/checkout" || exit 1
-        mv -nT -- "$temporary/checkout" "$destination" || exit 1
-    fi
-
-    if ! matching_checkout "$destination" "$slug"; then
-        printf 'Expected a checkout of %s at %s\n' "$remote" "$destination" >&2
-        exit 1
-    fi
-)
-
-status=0
-while IFS= read -r slug <&3; do
-    clone_project "$slug" || status=1
-done 3<<'REPOSITORIES'
-logos-demos/burn-math-class
+# Public Root Enterprise repositories. get-root also discovers authorized org repositories.
+logos-demos/.github
+logos-demos/logos-demos.github.io
 logos-demos/sudocode
 logos-demos/we-the-nameless
 notarealdeveloper/epstein-research
 notarealdeveloper/grug
+notarealdeveloper/nix
+notarealdeveloper/personal
+shower-shoes/.github
 shower-shoes/a-taste-of-cun
+shower-shoes/heisig
+shower-shoes/shower-shoes.github.io
 shower-shoes/the-alphabet
 shower-shoes/the-big-ld-dict
-the-old-books/.github-private
+the-old-books/.github
 the-old-books/babylon
 the-old-books/china
 the-old-books/dream
@@ -72,22 +22,33 @@ the-old-books/gilgamesh
 the-old-books/greece
 the-old-books/india
 the-old-books/rome
+the-old-books/the-old-books.github.io
+the-root-enterprise/.github
+the-root-enterprise/the-root-enterprise.github.io
 the-third-mountain/.github
 the-third-mountain/YHWH
+the-third-mountain/benammon
+the-third-mountain/ix
 the-third-mountain/lord
+the-third-mountain/the-third-mountain.github.io
 the-third-mountain/the-we-board
+the-third-mountain/vision
+the-third-mountain/wnix
+thedynamiclinker/.github
 thedynamiclinker/exec
 thedynamiclinker/the-root-enterprise
 thedynamiclinker/thedynamiclinker.com
+thedynamiclinker/thedynamiclinker.github.io
 thedynamiclinker/wethenameless.com
 worse-is-better/.github
 worse-is-better/babel
 worse-is-better/godel
+worse-is-better/grug
 worse-is-better/jwnix
 worse-is-better/noelf
 worse-is-better/rubberhose
+worse-is-better/worse-is-better.github.io
 yhwhs-sacred-landfill/.github
-yhwhs-sacred-landfill/EchoIQ
 yhwhs-sacred-landfill/LD
 yhwhs-sacred-landfill/alpha-omega
 yhwhs-sacred-landfill/assure
@@ -96,6 +57,7 @@ yhwhs-sacred-landfill/bash-bug
 yhwhs-sacred-landfill/busy
 yhwhs-sacred-landfill/cobol
 yhwhs-sacred-landfill/data
+yhwhs-sacred-landfill/dream
 yhwhs-sacred-landfill/fortran
 yhwhs-sacred-landfill/gen
 yhwhs-sacred-landfill/gen2
@@ -105,7 +67,6 @@ yhwhs-sacred-landfill/hellos
 yhwhs-sacred-landfill/human-nature-slang
 yhwhs-sacred-landfill/human-says-nonsense
 yhwhs-sacred-landfill/ix
-yhwhs-sacred-landfill/jwnix
 yhwhs-sacred-landfill/kernel-and-init
 yhwhs-sacred-landfill/lisp
 yhwhs-sacred-landfill/lord
@@ -144,6 +105,4 @@ yhwhs-sacred-landfill/wnixpkgs
 yhwhs-sacred-landfill/wtf-was-this-root
 yhwhs-sacred-landfill/yhwh-learns-biblical-hebrew
 yhwhs-sacred-landfill/yhwh-shell
-REPOSITORIES
-
-exit "$status"
+yhwhs-sacred-landfill/yhwhs-sacred-landfill.github.io

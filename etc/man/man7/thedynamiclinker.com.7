@@ -1,12 +1,20 @@
-.TH "THEDYNAMICLINKER.COM" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.TH "THEDYNAMICLINKER.COM" "7" "2026-12-07" "Root Enterprise" "Root Enterprise Manual"
 .SH NAME
-thedynamiclinker.com \- Obsidian Publish vault for The Dynamic Linker
+thedynamiclinker.com \- website source and editor for The Dynamic Linker
 .SH DESCRIPTION
 
-Open this checkout as an Obsidian vault to edit the company homepage.
-The site's content is a Markdown note with vault-local media and a
-custom stylesheet. The checked-in notes are the publishable source.
-Use the existing site's Publish panel to send approved changes live.
+Run
+.B make changes
+to open the local site editor. Its preview opens
+.I site/index.html
+when present and otherwise uses the Root Enterprise homepage source.
+Open
+.B About Us
+in the editor to work on the company Markdown note.
+Use the root workspace's
+.B make websites
+target for enterprise publishing, including this domain's Cloudflare
+deployment.
 .SH FILES
 .TP
 .I About\ Us.md
@@ -17,8 +25,12 @@ Site styling.
 .TP
 .I include/
 Media used by the notes.
+.TP
+.I .local-editor/
+Shared editor for the enterprise homepage and LD sites.
 .SH SEE ALSO
 .BR super-human-nonsense (7),
+.BR the-root-enterprise.github.io (7),
 .BR wethenameless.com (7)
 .SH SOURCE
 .I "src/thedynamiclinker/thedynamiclinker.com"

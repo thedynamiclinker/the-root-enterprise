@@ -1,0 +1,308 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+prefix=$(cd -- "$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")/.." && pwd -P)
+workspace=${ROOT_WORKSPACE:-$prefix}
+if [[ $workspace == /nix/store/* ]]; then workspace=$PWD; fi
+gits=$prefix/bin/gits
+catalog=$prefix/etc/root-repositories
+command=bootstrap
+dry_run=false
+live=true
+fetch=true
+
+usage() {
+    cat <<'HELP'
+Usage: get-root [options] [bootstrap|list|status|pull|add|commit|push|websites]
+
+  bootstrap             Clone missing checkouts, fetch and report behind branches.
+  list                  Print the current GitHub repository inventory.
+  status                Show branch and working-tree status across local checkouts.
+  pull                  Fetch and fast-forward clean, behind branches.
+  add                   Stage all changes in each checkout.
+  commit                Ask lord -f for commit groups and commit outstanding changes.
+  push                  Push each current branch to its configured remote.
+  websites              Build, commit, push and deploy the published sites.
+
+  -C, --directory DIR   Use DIR for the workspace, otherwise use ROOT_WORKSPACE or
+                        the source checkout (current directory on an installed ISO).
+  --catalog-only        Use the bundled public catalog without GitHub discovery.
+  --no-fetch            Clone missing checkouts without refreshing existing refs.
+  -n, --dry-run         Print the operations that would change local or remote state.
+  -h, --help            Show this help.
+HELP
+}
+
+error() { printf 'get-root: %s\n' "$*" >&2; }
+while (($#)); do
+    case $1 in
+        -C|--directory)
+            (($# >= 2)) || { error "$1 requires a directory"; exit 2; }
+            workspace=$2
+            shift ;;
+        --catalog-only) live=false ;;
+        --no-fetch) fetch=false ;;
+        -n|--dry-run) dry_run=true ;;
+        -h|--help) usage; exit 0 ;;
+        bootstrap|list|status|pull|add|commit|push|websites) command=$1 ;;
+        *) error "unknown argument $1"; usage >&2; exit 2 ;;
+    esac
+    shift
+done
+
+cd -P -- "$workspace"
+workspace=$PWD
+src=$workspace/src
+network_git=(git)
+github_login=false
+if [[ $command =~ ^(bootstrap|list|pull|push|websites)$ ]] &&
+    command -v gh >/dev/null && gh auth status --hostname github.com >/dev/null 2>&1; then
+    github_login=true
+    network_git+=(-c 'credential.https://github.com.helper=!gh auth git-credential')
+fi
+
+run() {
+    if $dry_run; then
+        printf '%q ' "$@"
+        printf '\n'
+    else
+        "$@"
+    fi
+}
+
+repo_slug() {
+    local url=${1%/}
+    url=${url%.git}
+    case "$url" in
+        https://github.com/*) printf '%s\n' "${url#https://github.com/}" ;;
+        git@github.com:*) printf '%s\n' "${url#git@github.com:}" ;;
+        ssh://git@github.com/*) printf '%s\n' "${url#ssh://git@github.com/}" ;;
+        *) return 1 ;;
+    esac
+}
+
+is_checkout() {
+    local repo=$1 top
+    [[ -e $repo/.git ]] || return 1
+    top=$(git -C "$repo" rev-parse --show-toplevel 2>/dev/null) || return 1
+    [[ $top == "$repo" ]]
+}
+
+origin_slug() {
+    local origin
+    origin=$(git -C "$1" config --local --get remote.origin.url) || return 1
+    repo_slug "$origin"
+}
+
+public_catalog() {
+    awk 'NF && $1 !~ /^#/ {print $1}' "$catalog"
+}
+
+inventory() {
+    local snapshot owners owner repositories
+    snapshot=$(public_catalog) || return 1
+    if ! $live || ! $github_login; then
+        if $live; then error 'using the public catalog because GitHub CLI login is unavailable'; fi
+        LC_ALL=C sort -u <<< "$snapshot"
+        return
+    fi
+
+    # Personal repositories are explicit additions. Organization membership comes
+    # from the enterprise catalog, and the API discovers new and member-only repos.
+    owners=$(awk -F/ '$1 != "notarealdeveloper" {print $1}' <<< "$snapshot" | LC_ALL=C sort -u)
+    {
+        awk -F/ '$1 == "notarealdeveloper" {print}' <<< "$snapshot"
+        for owner in $owners; do
+            if repositories=$(gh api --hostname github.com --paginate "/orgs/$owner/repos?type=all&per_page=100" \
+                    --jq '.[] | select(.disabled == false) | .full_name'); then
+                printf '%s\n' "$repositories"
+                # A newly-created local source checkout may precede its first push.
+                if [[ $owner == the-third-mountain && -e $src/the-third-mountain/wnix/.git ]]; then
+                    printf '%s\n' the-third-mountain/wnix
+                fi
+            else
+                error "using the public catalog for $owner"
+                awk -F/ -v owner="$owner" '$1 == owner {print}' <<< "$snapshot"
+            fi
+        done
+    } | LC_ALL=C sort -u | sed '/^$/d'
+}
+
+clone_project() (
+    local slug=$1 destination=$src/$1 parent remote temporary present
+    [[ $slug =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ && $slug != .*/* && $slug != */.. && $slug != */. ]] || {
+        error "invalid GitHub repository name $slug"; return 1;
+    }
+    parent=${destination%/*}
+    remote=https://github.com/$slug.git
+    if [[ -L $src || -L $parent ]]; then
+        error "cannot clone through symlink $parent"
+        return 1
+    fi
+    # This repository already lives at the workspace root on a source checkout.
+    if is_checkout "$workspace"; then
+        present=$(origin_slug "$workspace" || :)
+        if [[ ${present,,} == "${slug,,}" ]]; then return 0; fi
+    fi
+
+    if [[ ! -e $destination && ! -L $destination ]]; then
+        if $dry_run; then
+            run "${network_git[@]}" clone -- "$remote" "$destination"
+            return
+        fi
+        mkdir -p -- "$parent" || return
+        temporary=$(mktemp -d "$parent/.get-root.XXXXXXXX") || return
+        trap 'rm -rf -- "$temporary"' EXIT
+        trap 'exit 130' INT
+        trap 'exit 143' TERM
+        printf 'Cloning %s\n' "${destination#"$workspace"/}"
+        "${network_git[@]}" clone --quiet -- "$remote" "$temporary/checkout" || return
+        mv -nT -- "$temporary/checkout" "$destination" || return
+    fi
+
+    if [[ ! -L $destination ]] && is_checkout "$destination" &&
+        present=$(origin_slug "$destination") && [[ ${present,,} == "${slug,,}" ]]; then
+        return 0
+    fi
+    error "expected $remote at $destination"
+    return 1
+)
+
+checkout_paths() {
+    local path top_origin= duplicate_work
+    if is_checkout "$workspace"; then
+        printf '%s\n' "$workspace"
+        top_origin=$(origin_slug "$workspace" || :)
+    fi
+    [[ -d $src && ! -L $src ]] || return 0
+    # Owner/repo children are workspace checkouts. Vendored repos inside them
+    # can have their own Git history and should not be staged or published here.
+    while IFS= read -r -d '' path; do
+        path=${path%/.git}
+        if [[ $path == *$'\n'* ]]; then error "unsupported checkout path $(printf '%q' "$path")"; return 1; fi
+        if [[ -n $top_origin && $path == "$src/$top_origin" ]]; then
+            # Older bootstraps cloned this workspace's own remote under src too.
+            # Keep any independent work in that checkout in scope.
+            duplicate_work=$(printf '%s\n' "$path" | "$gits" --unpushed) || return
+            if [[ -z $duplicate_work ]]; then continue; fi
+        fi
+        printf '%s\n' "$path"
+    done < <(find -P "$src" -mindepth 3 -maxdepth 3 -name .git \( -type d -o -type f \) -print0 | sort -z)
+}
+
+fetch_one() {
+    local repo=$1
+    [[ -n $(git -C "$repo" remote) ]] || return 0
+    printf 'Fetching %s\n' "$repo"
+    run "${network_git[@]}" -C "$repo" fetch --all --prune --no-auto-gc
+}
+
+report_behind() {
+    local paths=$1 behind
+    behind=$(printf '%s\n' "$paths" | "$gits" --behind) || return
+    if [[ -n $behind ]]; then
+        printf 'Behind their upstream (run make pull to fast-forward):\n%s\n' "$behind"
+    fi
+}
+
+pull_one() {
+    local repo=$1 changes
+    changes=$(git --no-optional-locks -C "$repo" status --porcelain) || return
+    if [[ -n $changes ]]; then
+        error "local changes in $repo; skipped pull"
+        return 1
+    fi
+    run git -C "$repo" merge --ff-only '@{upstream}'
+}
+
+push_one() {
+    local repo=$1 branch current remote target upstream
+    current=$(git -C "$repo" symbolic-ref --quiet --short HEAD) || {
+        error "detached HEAD in $repo; skipped push"; return 1;
+    }
+    git -C "$repo" rev-parse --verify HEAD >/dev/null 2>&1 || {
+        error "no commits to push in $repo"; return 1;
+    }
+    upstream=$(git -C "$repo" config --get "branch.$current.remote" || :)
+    remote=$(git -C "$repo" config --get "branch.$current.pushRemote" || :)
+    if [[ -z $remote ]]; then remote=$(git -C "$repo" config --get remote.pushDefault || :); fi
+    remote=${remote:-${upstream:-origin}}
+    if [[ $remote == . ]] || ! git -C "$repo" remote get-url "$remote" >/dev/null 2>&1; then
+        error "no push remote for $repo ($current)"
+        return 1
+    fi
+    branch=refs/heads/$current
+    target=$branch
+    if [[ $remote == "$upstream" ]]; then
+        target=$(git -C "$repo" config --get "branch.$current.merge" || printf '%s' "$branch")
+    fi
+    [[ $target == refs/heads/* ]] || { error "unsupported branch target $target in $repo"; return 1; }
+    if [[ -n $upstream ]]; then
+        run "${network_git[@]}" -C "$repo" push --no-follow-tags -- "$remote" "HEAD:$target"
+    else
+        run "${network_git[@]}" -C "$repo" push --no-follow-tags --set-upstream -- "$remote" "HEAD:$target"
+    fi
+}
+
+commit_one() {
+    local changes
+    changes=$(git --no-optional-locks -C "$1" status --porcelain) || return
+    [[ -n $changes ]] || return 0
+    run python3 "$prefix/lib/root-commit.py" "$1"
+}
+
+for_checkouts() {
+    local operation=$1 paths=$2 repo result=0
+    while IFS= read -r repo; do
+        [[ -n $repo ]] || continue
+        "$operation" "$repo" || result=1
+    done <<< "$paths"
+    return "$result"
+}
+
+stage_one() { run git -C "$1" add -A -- .; }
+
+pull_all() {
+    local paths=$1 refreshed= behind repo result=0
+    while IFS= read -r repo; do
+        [[ -n $repo ]] || continue
+        if ! $fetch || fetch_one "$repo"; then
+            refreshed+="$repo"$'\n'
+        else
+            result=1
+        fi
+    done <<< "$paths"
+    behind=$(printf '%s' "$refreshed" | "$gits" --behind) || return
+    for_checkouts pull_one "$behind" || result=1
+    return "$result"
+}
+
+bootstrap() {
+    local repos slug paths result=0
+    repos=$(inventory) || return
+    while IFS= read -r slug; do
+        [[ -n $slug ]] || continue
+        clone_project "$slug" || result=1
+    done <<< "$repos"
+    if $fetch; then
+        paths=$(checkout_paths) || return
+        for_checkouts fetch_one "$paths" || result=1
+        report_behind "$paths" || result=1
+    fi
+    return "$result"
+}
+
+case $command in
+    bootstrap) bootstrap ;;
+    list) inventory ;;
+    status|pull|add|commit|push|websites)
+        paths=$(checkout_paths)
+        case $command in
+            status) printf '%s\n' "$paths" | "$gits" -- status --short --branch ;;
+            pull) pull_all "$paths" ;;
+            add) for_checkouts stage_one "$paths" ;;
+            commit) for_checkouts commit_one "$paths" ;;
+            push) for_checkouts push_one "$paths" ;;
+            websites) source "$prefix/lib/bash/root-websites.sh"; websites ;;
+        esac ;;
+esac

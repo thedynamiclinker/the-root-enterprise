@@ -35,3 +35,24 @@ Professionally,
 J (CEO & Founder)\
 R (COO & Founder)\
 YHWH (Old Testament God, Senior Software Developer)
+
+## The workspace
+
+Run `make` or `bin/get-root` to fill in missing enterprise checkouts under
+`src/`. Run `make status` to see local changes and ahead or behind counts.
+`make pull` fetches updates and fast-forwards eligible branches. Use `make add`,
+`make commit`, and `make push` to stage, commit with `lord`, and publish work.
+`make websites` uses `lord` to build and publish the enterprise sites, including
+the Cloudflare deployments for The Dynamic Linker and We the Nameless.
+
+The shared manuals are in `etc/man`. Try `man -M "$PWD/etc/man" root-enterprise`
+from this checkout.
+
+## wnix (doubleunix)
+
+We’re currently running **wnix**, a derivative of NixOS, while we await the
+arrival of the anointed operating system, **ix**. Build the graphical Ark
+installer with `make -C src/the-third-mountain/wnix`. The live system includes
+the workspace commands, Bash configuration, images, manuals, libraries, and
+YAMR archive in `/etc/root-enterprise`. [wnix](https://github.com/the-third-mountain/wnix),
+[ix](https://github.com/the-third-mountain/ix)

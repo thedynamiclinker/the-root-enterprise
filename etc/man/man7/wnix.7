@@ -1,0 +1,54 @@
+.TH "WNIX" "7" "2026-12-07" "Root Enterprise" "Project Manuals"
+.SH NAME
+wnix \- the Root Enterprise's NixOS derivative and installer
+.SH DESCRIPTION
+wnix, pronounced doubleunix, is the NixOS derivative currently in use.
+The Root Enterprise awaits ix, the anointed operating system.
+.PP
+The graphical image boots a live desktop and guides disk setup with
+Calamares. Choose Cinnamon, Plasma, GNOME, Xfce, Benammon, or a console
+without a desktop. Toggle individual packages, select a whole package
+group, or search Nixpkgs directly from the package chooser. Exec utilities
+are available as an optional package group.
+The wizard offers Codex, Claude, and YHWH, plus optional public and private
+GitHub checkouts for the installed user.
+.PP
+The shell-only template starts without a desktop or optional packages.
+Edit
+.I selections.nix
+to configure them during a terminal installation.
+.SH BUILD
+Run
+.B make
+in the source checkout to create the graphical image under
+.IR result/iso/ .
+.B make minimal
+creates the terminal image under
+.IR result-minimal/iso/ .
+.B make both
+builds both images. Each is bootable on BIOS and UEFI machines.
+.SH FILES
+.TP
+.I /etc/root-enterprise/
+Root Enterprise payload on the live image, including the workspace Bash
+setup, images, manual pages, utility libraries, and yamr logs.
+.TP
+.I ~/wnix/configuration.nix
+Installed base system settings.
+.TP
+.I ~/wnix/selections.nix
+Installed desktop, package, and optional repository choices.
+.PP
+From the installed configuration checkout, run
+.B make check
+to evaluate the configuration and
+.B make
+to switch to the updated system.
+.SH SEE ALSO
+.BR wnix-install (1),
+.BR wnix-get-personal (1),
+.BR root-enterprise (7),
+.BR ix (7),
+.BR ten-is-time (7)
+.SH SOURCE
+.I src/the-third-mountain/wnix

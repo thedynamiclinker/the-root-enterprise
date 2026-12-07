@@ -1,4 +1,4 @@
-.TH "ROOT-ENTERPRISE" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.TH "ROOT-ENTERPRISE" "7" "2026-12-07" "Root Enterprise" "Root Enterprise Manual"
 .SH NAME
 root\-enterprise \- workspace for the Root Enterprise projects
 .SH DESCRIPTION
@@ -15,10 +15,35 @@ lists Makefile directories.
 Use
 .B man \-M "$PWD/etc/man" 7 root-enterprise
 to open this page from the checkout.
+.SH TARGETS
+.TP
+.BR "make" ", " "make get-root"
+Clone missing repositories and fetch remote refs.
+.TP
+.B make status
+Report staged, unstaged, ahead, and behind work.
+.TP
+.B make pull
+Fetch and fast-forward clean checkouts.
+.TP
+.B make add
+Stage workspace changes.
+.TP
+.B make commit
+Use Lord to propose commit groups and messages, then create local commits.
+.TP
+.B make push
+Push eligible commits to the configured Git remotes.
+.TP
+.B make websites
+Ask Lord to build and publish the enterprise websites.
 .SH FILES
 .TP
-.I mkroot
-Clone the curated workspace repository list.
+.I bin/get-root
+Clone and maintain the workspace checkouts.
+.TP
+.I etc/root-repositories
+Fallback inventory for public repositories and supported member checkouts.
 .TP
 .I etc/bashrc
 Set up workspace paths, prefixes, and shell functions.
@@ -27,9 +52,10 @@ Set up workspace paths, prefixes, and shell functions.
 Map workspace paths to manual page names and sections.
 .SH SEE ALSO
 .BR root-manual (7),
-.BR mkroot (1),
+.BR get-root (1),
 .BR root-bashrc (5),
 .BR gits (1),
-.BR makes (1)
+.BR makes (1),
+.BR wnix (7)
 .SH SOURCE
 .I "."

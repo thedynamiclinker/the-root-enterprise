@@ -1,11 +1,20 @@
-.TH "WETHENAMELESS.COM" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.TH "WETHENAMELESS.COM" "7" "2026-12-07" "Root Enterprise" "Root Enterprise Manual"
 .SH NAME
-wethenameless.com \- Obsidian Publish vault for We the Nameless
+wethenameless.com \- website and Cloudflare deployment for We the Nameless
 .SH DESCRIPTION
 
-Open this checkout as an Obsidian vault to edit the introduction to the
-book or the learning material. The existing site's homepage note is
-The Book. Use the site's Publish panel for approved updates.
+Run
+.B make changes
+to edit the site locally. The editor previews
+.I site/
+and gives access to the original book and learning notes.
+The deployed Worker uses the assets under
+.I site/
+and the routes and entry point in
+.IR wrangler.jsonc .
+The root workspace's
+.B make websites
+target includes this deployment.
 .SH FILES
 .TP
 .I The\ Book.md
@@ -19,6 +28,12 @@ Introductory curriculum note.
 .TP
 .I publish.css
 Site styling.
+.TP
+.I site/index.html
+Public landing page.
+.TP
+.IR worker.mjs ", " wrangler.jsonc
+Cloudflare Worker and deployment configuration.
 .SH SEE ALSO
 .BR we-the-nameless (7),
 .BR thedynamiclinker.com (7)

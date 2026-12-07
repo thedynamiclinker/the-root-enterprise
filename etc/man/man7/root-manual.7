@@ -1,4 +1,4 @@
-.TH "ROOT-MANUAL" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.TH "ROOT-MANUAL" "7" "2026-12-07" "Root Enterprise" "Root Enterprise Manual"
 .SH NAME
 root\-manual \- find Root Enterprise project and app manuals
 .SH DESCRIPTION
@@ -13,6 +13,9 @@ to the manual search path for the enabled Root Enterprise prefix.
 With another shell or when a topic has multiple installed copies, use
 .B "man \-M"
 with the full path to this checkout's manual tree.
+.PP
+On the wnix live image, the tree is under
+.IR /etc/root-enterprise/etc/man/ .
 .SH LOOKUP
 From the workspace directory, use the catalog to find manual topics
 by source path. Its first column is the checkout or app path relative
@@ -38,6 +41,7 @@ Tab-separated map from source paths to manual topics and sections.
 .SH SEE ALSO
 .BR man (1),
 .BR root-bashrc (5),
-.BR root-enterprise (7)
+.BR root-enterprise (7),
+.BR wnix (7)
 .SH SOURCE
 .I "etc/man"

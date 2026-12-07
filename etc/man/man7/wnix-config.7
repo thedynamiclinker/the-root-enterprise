@@ -1,6 +1,6 @@
-.TH "WNIX-CONFIG" "7" "2026-12-06" "Root Enterprise" "Root Enterprise Manual"
+.TH "WNIX-CONFIG" "7" "2026-12-07" "Root Enterprise" "Root Enterprise Manual"
 .SH NAME
-wnix\-config \- NixOS and Home Manager configurations for WNIX
+wnix\-config \- member NixOS and Home Manager configurations
 .SH DESCRIPTION
 The flake defines host configurations for
 .B turing
@@ -23,6 +23,10 @@ overrides the default
 .BR path: "$(CURDIR)" .
 Some configurations fetch private desktop sources using the caller's Git
 credentials.
+.PP
+The wnix installer writes a separate configuration for the installed
+machine to
+.IR ~/wnix/ .
 .SH FILES
 .TP
 .I flake.nix
@@ -37,6 +41,7 @@ Desktop and operating system modules.
 .I overlay/
 Standalone package overlay.
 .SH SEE ALSO
-.BR wnix-overlay (7)
+.BR wnix-overlay (7),
+.BR wnix (7)
 .SH SOURCE
 .I "src/notarealdeveloper/nix"

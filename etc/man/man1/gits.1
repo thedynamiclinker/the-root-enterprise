@@ -1,4 +1,4 @@
-.TH "GITS" "1" "2026-12-06" "Root Enterprise" "User Commands"
+.TH "GITS" "1" "2026-12-07" "Root Enterprise" "User Commands"
 .SH NAME
 gits \- discover Git checkouts and run Git in each selected repository
 .SH SYNOPSIS
@@ -10,19 +10,21 @@ gits \- discover Git checkouts and run Git in each selected repository
 .br
 .B gits
 .RI [ OPTIONS ]
-.B \-l
+.RB { \-l | \-r | \-g | \-d | \-a | \-b | \-u | \-p }
 .SH DESCRIPTION
 Discover Git checkouts under the search directory. For each selected
 repository, print its absolute path in list mode or run Git with the
 supplied arguments. A piped list of repository paths replaces discovery.
 With a piped list, Git receives empty standard input.
+Upstream comparisons use the last fetched refs.
 .SH OPTIONS
 .TP
 .BR "\-C " DIR ", " "\-\-directory " DIR
 Search under DIR. The default is the current directory.
 .TP
 .BR "\-l" ", " "\-\-list"
-List matching paths when no Git arguments are supplied.
+List matching paths when no Git arguments are supplied. The state selectors
+also imply list mode when there are no Git arguments.
 .TP
 .BR "\-r" ", " "\-\-red"
 Select repositories with unstaged, untracked, or unmerged changes.
@@ -36,6 +38,9 @@ Select repositories matching either dirty-state filter.
 .BR "\-a" ", " "\-\-ahead"
 Select clean repositories ahead of their locally recorded upstream.
 .TP
+.BR "\-b" ", " "\-\-behind"
+Select repositories behind their locally recorded upstream.
+.TP
 .BR "\-u" ", " "\-\-unpushed"
 Select dirty repositories, repositories ahead, or local history without an upstream.
 .TP
@@ -45,20 +50,31 @@ Select repositories with no unpushed work according to local refs.
 .BR "\-c" ", " "\-\-changed"
 Require staged, unstaged, or untracked changes.
 .TP
-.BR "\-x " PATH ", " "\-\-exclude " PATH
-Skip PATH and descendants. Relative paths are based on the search root.
+.BR "\-x " REGEX ", " "\-\-exclude " REGEX
+Skip directories whose absolute paths match the regular expression.
+Repeat the option to apply multiple patterns.
 .TP
-.BR "\-L" ", " "\-\-follow"
-Follow directory symlinks during discovery.
+.BR "\-P" ", " "\-\-physical"
+Skip directory symlinks. Discovery follows them by default.
+.TP
+.BR "\-n" ", " "\-\-dry-run"
+Print Git commands without running them.
+.TP
+.BR "\-v" ", " "\-\-verbose"
+Report paths skipped from a piped list.
 .TP
 .B \-\-
 Pass the remaining arguments to Git, including options shared with gits.
 .SH EXAMPLES
 .EX
-gits \-C src \-l
+gits \-C src \-Pl
 gits \-C src \-d status \-\-short
+gits \-C src \-Pb
 .EE
 .SH SEE ALSO
 .BR git (1),
 .BR makes (1),
+.BR get-root (1),
 .BR exec-suite (7)
+.SH SOURCE
+.I bin/gits

@@ -1,0 +1,18 @@
+.TH "WNIX-GET-PERSONAL" "1" "2026-12-07" "Root Enterprise" "User Commands"
+.SH NAME
+wnix-get-personal \- fetch personal GitHub checkouts selected during setup
+.SH SYNOPSIS
+.B wnix-get-personal
+.SH DESCRIPTION
+Run this command from the installed user's session after signing in.
+The command is available when at least one personal repository is configured.
+The optional public and private GitHub repository selections are saved
+with the installed configuration. The command clones them under
+.I ~/src/OWNER/REPOSITORY
+and skips existing paths. Git uses the user's own credentials for
+repositories that require authentication.
+.SH SEE ALSO
+.BR wnix (7),
+.BR wnix-install (1)
+.SH SOURCE
+.I src/the-third-mountain/wnix/template/choices.nix
