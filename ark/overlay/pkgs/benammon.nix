@@ -5,22 +5,22 @@
 }:
 
 let
-  binnamonMuffin = muffin.overrideAttrs (old: {
-    patches = old.patches ++ [ ./binnamon/muffin.patch ];
+  benammonMuffin = muffin.overrideAttrs (old: {
+    patches = old.patches ++ [ ./benammon/muffin.patch ];
   });
-  binnamonNemo = nemo.overrideAttrs (old: {
-    patches = old.patches ++ [ ./binnamon/nemo.patch ];
+  benammonNemo = nemo.overrideAttrs (old: {
+    patches = old.patches ++ [ ./benammon/nemo.patch ];
   });
-  runtime = cinnamon.override { muffin = binnamonMuffin; nemo = binnamonNemo; };
+  runtime = cinnamon.override { muffin = benammonMuffin; nemo = benammonNemo; };
   plugins = lib.makeSearchPath "lib/gstreamer-1.0" [
     gst_all_1.gst-plugins-base
     gst_all_1.gst-plugins-good
   ];
 in
 assert lib.assertMsg (runtime.version == "6.6.9")
-  "Binnamon is based on Cinnamon 6.6.9 and needs the matching runtime.";
+  "Benammon is based on Cinnamon 6.6.9 and needs the matching runtime.";
 
-runCommand "binnamon-${runtime.version}" {
+runCommand "benammon-${runtime.version}" {
   nativeBuildInputs = [ bash makeWrapper ];
   passthru.providedSessions = [ "binnamon-session" ];
   meta = {
@@ -66,21 +66,23 @@ runCommand "binnamon-${runtime.version}" {
     ${xdg-user-dirs}/etc/xdg/autostart/xdg-user-dirs.desktop; do
     if [ -f "$entry" ]; then ln -s "$entry" "$out/etc/xdg/autostart/"; fi
   done
-  install -m644 ${src}/binnamon/session/binnamon.session "$out/share/cinnamon-session/sessions/"
+  substitute ${src}/binnamon/session/binnamon.session "$out/share/cinnamon-session/sessions/binnamon.session" \
+    --replace-fail 'Name=Binnamon' 'Name=Benammon'
   substitute ${src}/binnamon/session/binnamon.desktop "$out/share/xsessions/binnamon-session.desktop" \
+    --replace-fail 'Name=Binnamon' 'Name=Benammon' \
     --replace-fail '@session@' "$out/bin/binnamon-session"
   echo 'X-LightDM-DesktopName=X-Cinnamon' >> "$out/share/xsessions/binnamon-session.desktop"
 
   makeWrapper ${cinnamon-session}/bin/cinnamon-session "$out/bin/binnamon-session" \
     --add-flags "--session=binnamon --autostart=$out/etc/xdg/autostart" \
     --set BINNAMON_SESSION 1 \
-    --set BINNAMON_NEMO_DESKTOP "${binnamonNemo}/bin/nemo-desktop" \
+    --set BINNAMON_NEMO_DESKTOP "${benammonNemo}/bin/nemo-desktop" \
     --set BINNAMON_SCREEN_RECORDER 1 \
     --set CINNAMON_JS "$out/share/binnamon/js" \
     --set DCONF_PROFILE binnamon \
     --set XDG_CURRENT_DESKTOP X-Cinnamon \
     --set XDG_SESSION_DESKTOP binnamon \
     --prefix GST_PLUGIN_PATH_1_0 : "${plugins}" \
-    --prefix PATH : "$out/lib/binnamon/bin:$out/bin:${runtime}/bin:${binnamonNemo}/bin:${xprop}/bin:${YHWH}/bin" \
-    --prefix XDG_DATA_DIRS : "$out/share:${runtime}/share:${binnamonNemo}/share"
+    --prefix PATH : "$out/lib/binnamon/bin:$out/bin:${runtime}/bin:${benammonNemo}/bin:${xprop}/bin:${YHWH}/bin" \
+    --prefix XDG_DATA_DIRS : "$out/share:${runtime}/share:${benammonNemo}/share"
 ''

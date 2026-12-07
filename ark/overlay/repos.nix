@@ -1,15 +1,20 @@
 {
   logos-demos = {
-    ".github" = "a276c67ad5556d1b95ca13610666987d31ef9cb6";
+    ".github" = "5206501a5cdb03525ad51c18a4159846bd7bb31e";
+    "logos-demos.github.io" = "c34e3070847d9b8d8c346b0abc63653d11d33d5e";
     sudocode = "912efeaaeee254e1f263d304858d6d7b8b07c33c";
     we-the-nameless = "5c84819639285b7a25ea327f040277c4f635f3df";
   };
   shower-shoes = {
+    ".github" = "1c0c2953eafafbbffc2ef905f8ea9a8ae3b2c792";
     a-taste-of-cun = "187eb856ecbe778350d745d6bf799b243809efac";
+    heisig = "d56272869d2ce4d6ba8e1faf2784862d0c9bc6be";
+    "shower-shoes.github.io" = "c066b6b17329369cb24777ef73259cc986e308a7";
     the-alphabet = "c63ffed707307a1283f14a5a7931cb1e454f07f0";
     the-big-ld-dict = "f9b249aeb0b45ec226fd3e51ccce3f0826302cb6";
   };
   the-old-books = {
+    ".github" = "e5dd65048404eee32c3ba3dcb998d3fa66f43085";
     babylon = "72bba4ba911b88e19c1fb69daf71f5bf70ec0eb5";
     china = "cd9c458e478928695357e6a236f1d35023ef6e4a";
     dream = "293f9c5918c6cb61d2ee7c740297a0995ec43fa7";
@@ -18,31 +23,44 @@
     greece = "b08e0c0c0a3090c9135e644bdfe4a686d21f23ae";
     india = "fa00d3210b661f9d54eeabfea92015320c68cdd1";
     rome = "5b4c9e67638e9f939eb138c53d02a03d16355193";
+    "the-old-books.github.io" = "e66c5bc22cb306210515445ae34d3579f7aebe1e";
+  };
+  the-root-enterprise = {
+    ".github" = "43ed781c88ce2ca1e18afbd0b2e5d4b0c7c34a78";
+    "the-root-enterprise.github.io" = "036d6aee90f0d1a54eb4cf7264d57c70400ff9c2";
   };
   the-third-mountain = {
+<<<<<<< HEAD
     ".github" = "9385af6980a07540f92aa3ab190928f8b4bfe039";
     benammon = "b7ea9e3134a25bc4f1424019f6cb451668392a18";
+=======
+    ".github" = "1c26b08f5ab13ce6d0a32d6cfbda06447f1ac334";
+    benammon = "653a05247bfc0342c53ee8e1d1240cfef591b324";
+>>>>>>> b0000a8 (Fix up the ark.)
     ix = "4288d07edf5a1b837816974bc63d622301a0dca6";
     lord = "5066d3230d1a50c8af115b2567474035482f125e";
+    "the-third-mountain.github.io" = "ac275246b8646ac390d0665fcd4858e537099f78";
     the-we-board = "3602c86cc64464562cc3e5dc3ba045477a44f723";
     vision = "6d9d1b43a57f357552c9cb86b9cc368cda9e0b6c";
     YHWH = "350b21a6f6d108939eddb80436fb5b087f4fc7d8";
   };
   thedynamiclinker = {
-    ".github" = "a3f5ff7a72dddb8b5cb44a690e30802fcc4a851e";
+    ".github" = "400bf291ab59c489d2ab6c3bcaf64158732ad071";
     exec = "14abc4da93620f80c8af5428bd0bc40c3d327611";
     the-root-enterprise = "4a2b50fd9739fe565f3cca312ad918adb1fd1870";
     "thedynamiclinker.com" = "18517555cb1992403588c0010cdef085dc204c43";
+    "thedynamiclinker.github.io" = "a85ac098c8495dd6707d3c9d1ea234763fa3e133";
     "wethenameless.com" = "25c35ae56961b153412bd46540ce407cf0005317";
   };
   worse-is-better = {
-    ".github" = "ab9a3b711094160ff4f50a7697d8a02572581e62";
+    ".github" = "e8180367d6523872b37665684cbadb36bd3c7ab2";
     babel = "d56b180d8b1499160275fe188ac521b3b9cf80b0";
     godel = "757849558227a96178f0598965fd781abe2e05be";
     grug = "5036eb04ec5750d92e4170cdde6ec33e4609ffe9";
     jwnix = "bf52e98412ca2d9c333563dc2d4c3e4864dda8ab";
     noelf = "42d3b79ca9d97904410226eae31ca511178b337b";
     rubberhose = "40fe2fd78b57633fd2ae0e673cb43714a31328a2";
+    "worse-is-better.github.io" = "38f0b87321f89d1e35c42587aa1adf3c576a41d7";
   };
   yhwhs-sacred-landfill = {
     ".github" = "db0bc72fa9f341c2b0974d648f49a68bec9e6fcc";

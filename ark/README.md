@@ -36,5 +36,5 @@ When advancing Nixpkgs for a release, run
 configuration's pin.
 
 `nix shell ix#YHWH` exposes YHWH on the ISO or the installed system. Use
-`root-repos.the-third-mountain.nsh` in the package list to install the New
-World shell sources. Add personal recipes to `~/ix/overlay/default.nix`.
+`root-repos.the-third-mountain.benammon` in the package list to install the
+Benammon source tree. Add personal recipes to `~/ix/overlay/default.nix`.

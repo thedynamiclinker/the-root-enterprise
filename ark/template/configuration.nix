@@ -59,7 +59,7 @@ in
   environment.systemPackages = with pkgs; [
     # Root Enterprise
     YHWH
-    binnamon
+    benammon
     lord
     root-exec
     grug
@@ -68,7 +68,7 @@ in
     # root-man
     # radicalize
     # (python3.withPackages (_: [ root-assure ]))
-    # root-repos.the-third-mountain.nsh
+    # root-repos.the-third-mountain.benammon
 
     git
     # gh
