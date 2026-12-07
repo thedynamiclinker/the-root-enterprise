@@ -23,6 +23,8 @@ terminal image for a manual install.
 On the terminal image, connect to the network and mount the target
 filesystems at `/mnt` as in the [NixOS manual](https://nixos.org/manual/nixos/stable/).
 On UEFI machines, mount the EFI system partition at `/mnt/boot`.
+To dual-boot with an existing systemd-boot NixOS install, reuse its EFI system
+partition without formatting it. The systemd-boot menu lists Ark as `ιχ`.
 Run `sudo ix-install` to detect the hardware and edit `configuration.nix`.
 
 After reboot, sign in and run `cd ~/ix`. The edited configuration, detected

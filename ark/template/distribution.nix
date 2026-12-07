@@ -1,6 +1,8 @@
 { config, lib, pkgs, ... }:
 
 {
+  imports = [ ./systemd-boot.nix ];
+
   system.nixos = {
     distroId = "ix";
     distroName = "ιχ";
