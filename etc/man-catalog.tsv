@@ -181,10 +181,6 @@ src/thedynamiclinker/exec/bin/makes	makes.1
 src/thedynamiclinker/exec/bin/mn	text.1
 src/thedynamiclinker/exec/bin/sn	text.1
 src/thedynamiclinker/exec/bin/text	text.1
-src/thedynamiclinker/human-says-nonsense	human-says-nonsense.7
-src/thedynamiclinker/human-says-nonsense/bin/book	hsn-book.1
-src/thedynamiclinker/super-human-nonsense	super-human-nonsense.7
-src/thedynamiclinker/super-human-nonsense/scripts/reader.py	shn-reader.1
 src/thedynamiclinker/the-root-enterprise	the-root-enterprise.7
 src/thedynamiclinker/thedynamiclinker.com	thedynamiclinker.com.7
 src/thedynamiclinker/wethenameless.com	wethenameless.com.7
@@ -246,6 +242,8 @@ src/yhwhs-sacred-landfill/hellos/python-lib-package	landfill-python-lib-package.
 src/yhwhs-sacred-landfill/hellos/python-pyproject	landfill-eshf.1
 src/yhwhs-sacred-landfill/hellos/sh-bin	landfill-sh-bin.1
 src/yhwhs-sacred-landfill/hellos/sh-lib	landfill-sh-lib.3
+src/yhwhs-sacred-landfill/human-says-nonsense	human-says-nonsense.7
+src/yhwhs-sacred-landfill/human-says-nonsense/bin/book	hsn-book.1
 src/yhwhs-sacred-landfill/ix	landfill-ix.1
 src/yhwhs-sacred-landfill/ix	landfill-ix.7
 src/yhwhs-sacred-landfill/jwnix	landfill-jwnix-bios.1
@@ -287,6 +285,8 @@ src/yhwhs-sacred-landfill/root/dst/src/yhwh	landfill-root-yhwh-el.1
 src/yhwhs-sacred-landfill/scheme	landfill-scheme.7
 src/yhwhs-sacred-landfill/shower-shoes	landfill-shower-shoes.7
 src/yhwhs-sacred-landfill/shower-shoes/bingo	landfill-bingo.1
+src/yhwhs-sacred-landfill/super-human-nonsense	super-human-nonsense.7
+src/yhwhs-sacred-landfill/super-human-nonsense/scripts/reader.py	shn-reader.1
 src/yhwhs-sacred-landfill/texs	landfill-texs.7
 src/yhwhs-sacred-landfill/texs/1-tex	landfill-tex-example.7
 src/yhwhs-sacred-landfill/texs/2-latex	landfill-latex-example.7
