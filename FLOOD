@@ -1,0 +1,25 @@
+Ok, in order to wrangle and maintain this system, we just need to make it a distro, and I need to boot it and work from inside it until it's just completely self hosting.
+
+The distro itself should begin life as a simple fork of nixos, with some minor changes to the installer.
+
+The base system should be as tiny as nixos is.
+
+The set of packages it provides should be what nixos provides plus what we provide through our Root Enterprise repositories.
+
+I don't want to put a flake.nix in every damn repo, so we're gonna have to build something like https://github.com/Foxboron/archlinux-pkgbuilds, or rather, we just need to build a little repo kinda like my nix repo in src/ with its own overlay inside it so the set of packages it provides are different.
+
+So, do this for me: (1) Make me a distro by forking whatever repo you need to fork in order to make a different version of nixos, it's presumably the installer.
+
+(2) Make a new directory in this repo called ark.
+
+(3) Put the nix installer in ark/src and add src to the .gitignore in ark so it hides it, and add a Makefile into ark that clones the nix installer into its ./src subdirectory.
+
+That'll let us stay up to date with the latest version of the nix installer while also maintaining our fork of it and building stuff around it.
+
+(4) Find my nix repo, and set stuff up inside ark so it has a similar Makefile and overlay and general layout to mine, but wherever you see 'jason', replace it with 'user', and wherever you see stuff like my individual package choices, keep those in but comment them out.
+
+In the ark side copy of the nix repo config type files that you copy into ark, merge configuration-stage-one back into the file but don't comment that part out.
+
+Then do whatever you have to do such that running 'make' inside ark, like, idk, builds a bootable iso or something.
+
+The iso should have the same abilities as the nixos installer iso, with the following changes: All packages in our overlay are installable, the default /etc/nixos you get if you install from the installer
