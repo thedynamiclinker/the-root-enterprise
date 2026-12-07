@@ -1,16 +1,13 @@
 {
   logos-demos = {
     ".github" = "a276c67ad5556d1b95ca13610666987d31ef9cb6";
-    alpha-omega = "030afd23eb9e629811c46bd43e833aa69931d8da";
-    standard-human-nature = "70f0620afc30c1f9a75eb0e2b1a332f2b981b3da";
     sudocode = "912efeaaeee254e1f263d304858d6d7b8b07c33c";
     we-the-nameless = "5c84819639285b7a25ea327f040277c4f635f3df";
   };
   shower-shoes = {
     a-taste-of-cun = "187eb856ecbe778350d745d6bf799b243809efac";
-    new-human-school = "6df4765baa7f676a8b5bd25684c66dbaa71f9471";
     the-alphabet = "c63ffed707307a1283f14a5a7931cb1e454f07f0";
-    the-big-ld-dict = "4d0e480a599208de61f664555824911148616043";
+    the-big-ld-dict = "f9b249aeb0b45ec226fd3e51ccce3f0826302cb6";
   };
   the-old-books = {
     babylon = "72bba4ba911b88e19c1fb69daf71f5bf70ec0eb5";
@@ -21,14 +18,12 @@
     greece = "b08e0c0c0a3090c9135e644bdfe4a686d21f23ae";
     india = "fa00d3210b661f9d54eeabfea92015320c68cdd1";
     rome = "5b4c9e67638e9f939eb138c53d02a03d16355193";
-    seneh-nahas-hasen = "708f84e9dce7d38ef8aa130d12366e6da30fa45d";
   };
   the-third-mountain = {
     ".github" = "9385af6980a07540f92aa3ab190928f8b4bfe039";
     binnamon = "b7ea9e3134a25bc4f1424019f6cb451668392a18";
     ix = "4288d07edf5a1b837816974bc63d622301a0dca6";
     lord = "5066d3230d1a50c8af115b2567474035482f125e";
-    nsh = "089169f459bec135b859fe2b3965c4153bff15d3";
     the-we-board = "3602c86cc64464562cc3e5dc3ba045477a44f723";
     vision = "6d9d1b43a57f357552c9cb86b9cc368cda9e0b6c";
     YHWH = "350b21a6f6d108939eddb80436fb5b087f4fc7d8";
@@ -45,13 +40,13 @@
     babel = "d56b180d8b1499160275fe188ac521b3b9cf80b0";
     godel = "757849558227a96178f0598965fd781abe2e05be";
     grug = "5036eb04ec5750d92e4170cdde6ec33e4609ffe9";
-    human-nature-slang = "f8073d42b65b383eb2a0c4bfd959b9a20efef1d0";
     jwnix = "bf52e98412ca2d9c333563dc2d4c3e4864dda8ab";
     noelf = "42d3b79ca9d97904410226eae31ca511178b337b";
     rubberhose = "40fe2fd78b57633fd2ae0e673cb43714a31328a2";
   };
   yhwhs-sacred-landfill = {
     ".github" = "db0bc72fa9f341c2b0974d648f49a68bec9e6fcc";
+    alpha-omega = "030afd23eb9e629811c46bd43e833aa69931d8da";
     assure = "06f06ba86493307f5bf88ee87a59f2ac523d03d1";
     bash = "637f5c8696a6adc9b4519f1cd74aa78492266b7f";
     bash-bug = "89dd2dd972fd0873aef446c05e465e063460f1dc";
@@ -65,6 +60,7 @@
     grep2 = "ed8dc6d838678a97c73d7cd8b3d277c80cec2be8";
     hello-corporation = "24a174ba0731bdb5f3e6f52e3c6fc1af33fb5ef1";
     hellos = "522296d94e4f26f710cb79ff3a85539afaec0444";
+    human-nature-slang = "f8073d42b65b383eb2a0c4bfd959b9a20efef1d0";
     human-says-nonsense = "20ad35b86053c52c07cd56a4e3fefb7d54a0daa3";
     ix = "0b2c40436ecdd9ae0d89a2d54be8eeecaeab29d0";
     kernel-and-init = "7235ba764f5837b6bc2d5900472715d1037dde7d";
@@ -72,10 +68,12 @@
     lisp = "7afa33ac4438d1cc057c0b3eb1f7115abb6a49db";
     lord = "11597d28a04bbff3ecc5548c81713d9f9ac20e68";
     man = "08d047422a0ea6c859a949a3e4914ec8bf6aeb2d";
+    new-human-school = "6df4765baa7f676a8b5bd25684c66dbaa71f9471";
     nix-on-droid = "f421be8f6962eb5a0bb3131c13a73dc059386d15";
     noelf = "5ac3d08ad3893304dc18f14baaca9cce4e3a61f5";
     noelf-2 = "55c0e4db32c4a03301697c1d3aac49f0905cab64";
     nsh = "9a215ba3bbf3ff261aad1d10997b8e0115c20ea3";
+    nsh-book = "089169f459bec135b859fe2b3965c4153bff15d3";
     o = "106f24075b0e44ae407833a8e26efc057b0081c8";
     obsidian-to-book = "175c52cc82559a0c6f85a705f2881b2da63c8f21";
     ordinal = "ffaf80de37db621db069367023f488ba890aeaab";
@@ -88,7 +86,9 @@
     radicalize = "6100e4bd2049fb1c6fc84d592f520c21e7125571";
     root = "2edde2c3f6ee2c1aa1c7b15269306796d3ba1634";
     scheme = "b42ba9d76bfba3e67db5d5be6fe8b44235dcd886";
+    seneh-nahas-hasen = "708f84e9dce7d38ef8aa130d12366e6da30fa45d";
     shower-shoes = "f7d610fc1d242aecaf8c12f75d88ec082d03134a";
+    standard-human-nature = "70f0620afc30c1f9a75eb0e2b1a332f2b981b3da";
     super-human-nonsense = "45ba1ceb6326e59d6617ee9881c06ed07984e493";
     texs = "52a584dcb5ca666c37a568e18a0cc15fe48d8e9a";
     the-radicals = "75b80ccd0b8002ff072d76b5c720770bc040b3e0";
