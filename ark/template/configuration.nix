@@ -65,7 +65,10 @@ in
     grug
     vision
     noelf
-    # root-repos.the-third-mountain.nsh
+    # root-man
+    # radicalize
+    # (python3.withPackages (_: [ root-assure ]))
+    # root-repos.logos-demos.sudocode
 
     git
     # gh
