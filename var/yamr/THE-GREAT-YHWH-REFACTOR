@@ -1,0 +1,95 @@
+Rename these sub-apps in the YHWH interface:
+
+---
+
+Interface and external commands (PATH):
+  default         YHWH — Toward a pro-human AI apocalypse.
+  obsidian        YHWH · a normal Obsidian community plugin
+  shdi            (use --help)
+  sinammon        Open the Sinammon GTK shell
+  three           Open the spatial filesystem interface
+  tty             Shaddai, the terminal workspace
+  desktop         YHWH — Toward a pro-human AI apocalypse.
+  shaddai         yhwh-tty — Shaddai, the terminal workspace
+
+---
+
+YHWH appears in many forms.
+
+yhwh [name]
+
+  el              yhwh el(ectron) app: the new world shell (default)
+  shdi            yhwh tty interface. from שדי, bc ttys.¹ (rename to shaddai)
+  shaddai         yhwh tty interface, but different (rename this to baal)
+  obsidian        yhwh obsidian community plugin
+  benammon        yhwh gtk desktop app.
+  sinammon        yhwh gtk window manager and desktop environment
+  three           yhwh 3d interface.
+  qde             yhwh kde window manager and desktop environment
+  os              yhwh bootable operating system (wnix)
+
+yhwh mobile apps
+
+  adam            yhwh android (mobile)
+  health          yhwh health (mobile)
+  alarm           yhwh alarm (mobile)
+  eve             yhwh ios (mobile)
+
+=========
+Footnotes
+=========
+
+¹ שדי (shaddai)
+   1. Unknown origin. Possibly from שָׁד (shad, "breast") + ־ַי (-áy),
+      indicating a connection between the deity and nourishment.
+   2. Epithet for god, often translated as Almighty, indefensibly.
+   3. Possibly from שֵׁד (shéd, "demon") + י (-í)
+   4. Demonic, mischievous, deceitful, malicious
+
+² 三 (san)
+  1. three.
+
+---
+
+After making the minor name changes above, perform a major refactor of the yhwh
+app and all its subcommands, in the following way:
+
+make repos called yhwh-el, yhwh-shaddai, yhwh-obsidian, yhwh-three, yhwh-qde, etc.
+
+Whenever they need external dependencies (e.g., qde seems to need kde-x11,
+for the current implementation, though correct me if I'm wrong), then
+don't bother forking the dependency. Just add a thing to the Makefile
+that does what we do here in the root repo: Fetch the deps by git clone
+into src/ and add ./src/ to the .gitignore, then build the fork against
+that. Alternatively, if it makes sense to have a fork of a given project
+and keep it on our github, that's ok too, you can make whichever decision
+you think is technically better, but in that case, if possible, can we try
+to just clone the other project and keep it as a git subproject of the main
+project? Would rather only have top level repo names that correspong to like,
+main top-level installable things that users can actually use. Make sense? Cool.
+
+Ok so make all those repos locally. Before we push anything to the remote github urls,
+let's first try to make sure they all work as expected once the code is all ripped apart
+and made independent. You can also factor out shared bits into various yhwh-libraries and
+then have the various other apps depend on those in some manner. Now, as for the PyPI package
+(recall, we OWN the name yhwh on pypi, so pip install yhwh actually works), let's make that be
+the main yhwh package (lowercase), and let's have it act like git where it picks up on anything in
+$PATH that's named yhwh-* and then adds that as a subcommand. By default, `pip install yhwh` should
+install the trinity: 1. el, 2. shaddai, and 3. three. It should also have a subcommand 'yhwh install' &
+that command should just use git (assume the user has cli git and make and such all installed for now) to
+install any of the other interfaces or apps or whatever. So it'll be like a micro package manager and builder.
+Don't worry about forcing every possible cli dependency in some other language into the python repository structure.
+For now, just exit and tell the user they need some dependency if it can't easily be installed via python and pip together.
+Give it a simple pyproject.toml and give it tab completion that it can install itself with 'yhwh completion'. Basically the yhwh
+pypi repo should be a single simple repo that can clone and install ('make install' or 'make develop' editable version) and uninstall and
+install man pages or even open them with 'yhwh help' for all the different parts of the yhwh ecosystem. Perform that refactor, first locally w/o
+pushing anything to the remote. Once everything is working inside src/the-third-mountain/YHWH-TMP/yhwh-{el,shaddai,three,etc} just as local repos inside
+src/the-third-mountain/YHWH-TMP, then, once you're confident that everything is working, THEN you can come outside of that directory, and replace all the stuff
+in the-third-mountain with the new more modular yhwh-* versions in their own repos either my making a new repo or renaming an old one, and eventually (once you're done)
+you can delete YHWH-TMP and push the final src/the-third-mountain/yhwh to pypi, uninstall yhwh from ~/.global, reinstall it from pypi, and then make sure that it really
+can do things like install the various other versions and so on. Then fix up the bootable wnix os to make sure it's pointed to all the new package names, add the new pkg
+names to the default installer GUI as a grouped cluster of things the user is "strongly encouraged" (in the installers funny mafioso way) to install, and it'll make them
+install at least the trinity. Then when everything is working, just push everything to the remote github of the-third-mountain with the new repo names, and toss any of
+the old repos that are no longer relevant as top-level the-third-mountain repos into yhwhs-sacred-landfill, update all the websites and org readmes, push the latest
+versions of all the websites to cloudflare if you needed to change either of those, and then send me a hi-five emoji in the chat and we're done! Now do all that.
+Love the work so far, we're killin' it, let's gooooo! <3
