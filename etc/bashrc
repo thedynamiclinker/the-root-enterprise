@@ -37,7 +37,7 @@ unset _root_cd_parent
 # Give a name an explicit destination before Bash searches CDPATH.
 declare -gA cd_overrides
 cd_overrides+=(
-    [yhwh]="$ROOT/src/the-third-mountain/YHWH"
+    [yhwh]="$ROOT/src/the-third-mountain/yhwh"
 )
 
 cd() {

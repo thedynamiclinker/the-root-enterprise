@@ -7,47 +7,46 @@ command interface. The desktop applications open ordinary directories and files.
 They share key bindings and shell configuration with other interfaces through
 readable configuration files and directory-local prefixes.
 .PP
-The default desktop uses Electron. Three adds animated surfaces to the same
-desktop, Sinammon runs the shared UI in GTK, and Shaddai and shdi provide
-terminal workspaces. The Obsidian plugin uses the host's vault boundaries.
+El is the default Electron desktop. Three adds a spatial filesystem to the
+shared desktop, Sinammon runs the shared UI in GTK, and Shaddai and Baal
+provide two terminal layouts. The Obsidian plugin uses the host's vault boundaries.
 Android and iOS share the desktop renderer and adapt its host operations to
 mobile storage.
-.SH BUILD
-Run
-.B make help
-from the checkout to list targets.
-.B make
-starts the default application.
-.B make build
-builds the graphical interfaces and shared mobile UI.
-.B make test
-runs the core and workflow tests.
-The JavaScript workspace requires Node.js 22.12 or later and npm.
+.SH INSTALLATION
+.B pip install yhwh
+installs the launcher, El, Shaddai, and Three.
+Use
+.B yhwh install
+for other interfaces kept in their own
+.B yhwh-
+repositories. Run
+.B yhwh help
+to open the launcher manual.
 .SH FILES
 .TP
-.I src/yhwh-default/
+.I yhwh-el/src/yhwh-default/
 Shared graphical renderer and default desktop entry point.
 .TP
-.I lib/shaddai/
-Python console implementation.
+.I yhwh-shaddai/
+Native C console implementation for Shaddai and Baal.
 .TP
-.I lib/shdi/
-Native C console implementation.
+.I yhwh-baal/
+The framed layout and optional legacy Python workspace.
 .TP
-.I doc/keys.md
+.I yhwh-el/doc/keys.md
 Keyboard and prefix configuration reference.
 .TP
-.I var/declarative/
+.I yhwh-el/var/declarative/
 Declared behavior of the workspace and its interfaces.
 .SH SEE ALSO
 .BR yhwh (1),
-.BR yhwh-default (1),
+.BR yhwh-el (1),
 .BR yhwh-three (1),
 .BR sinammon (1),
-.BR shaddai (1),
-.BR shdi (1),
+.BR yhwh-shaddai (1),
+.BR yhwh-baal (1),
 .BR yhwh-obsidian (1),
 .BR yhwh-mobile (7),
 .BR yhwh-company (7)
 .SH SOURCE
-.I src/the-third-mountain/YHWH
+.I src/the-third-mountain/yhwh
