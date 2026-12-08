@@ -1,0 +1,11 @@
+# Already sent all these to the queue
+
+Also:
+- add 'make short' make target to sudocode that only builds the subset of the book from README through lost+found and /etc/group and ends once we get to root/bin/sleep?
+- add vectorization make targets to all the books that work the same way as the ones in we-the-nameless, I think they're called 'make publish' or something.
+- add ebook make targets to all the books that work the same way as the ones in we-the-nameless, I think they're called 'make ebook.
+- set up the two yhwh merch stores inside the yhwh app, ask me for credentials as you need them, and let me know any time payment is needed and how much it is.
+- set me up whatever account I need in order to upload the yhwh android app to the google play store, and link it to notarealdeveloper@gmail.com
+- add pics of yhwh app (desktop and mobile versions) to the-third-mountain.github.io and to the dynamiclinker.com somewhere that draws the eye, looks nice & makes sense.
+- add links to thedynamiclinker.com inside the yhwh app
+- add links to wethenameless.com inside the yhwh app
