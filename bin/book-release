@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Build a print PDF with outlined fonts or a checked EPUB from a manuscript."""
+
+import argparse
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+
+GS_OPTIONS = [
+    '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite', '-dNoOutputFonts',
+    '-dAutoRotatePages=/None', '-sColorConversionStrategy=LeaveColorUnchanged',
+    '-dDownsampleColorImages=false', '-dDownsampleGrayImages=false',
+    '-dDownsampleMonoImages=false', '-dAutoFilterColorImages=false',
+    '-sColorImageFilter=FlateEncode', '-dAutoFilterGrayImages=false',
+    '-sGrayImageFilter=FlateEncode', '-dPassThroughJPEGImages=true',
+    '-dPassThroughJPXImages=true', '-dPreserveOverprintSettings=true',
+    '-dPreserveAnnots=false',
+]
+QPDF_OPTIONS = [
+    '--remove-info', '--remove-metadata', '--remove-page-labels',
+    '--remove-structure', '--stream-data=preserve', '--deterministic-id',
+]
+
+
+def run(*args, capture=False):
+    return subprocess.run(args, check=True, text=True, stdout=subprocess.PIPE if capture else None).stdout
+
+
+def page_geometry(path):
+    page_count = run('qpdf', '--show-npages', path, capture=True).strip()
+    page_info = run('pdfinfo', '-f', '1', '-l', page_count, '-box', path, capture=True)
+    # Ignore metadata and file sizes. Compare every page's rotation and boxes.
+    return page_count, [
+        ' '.join(line.split()) for line in page_info.splitlines()
+        if re.match(r'^Page\s+\d+\s+(?:rot|[A-Z][a-z]+Box):', line)
+    ]
+
+
+def vectorize(source, candidate):
+    outlined = candidate.with_name('outlined.pdf')
+    run('gs', '-q', *GS_OPTIONS, f'-sOutputFile={outlined}', source)
+    run('qpdf', outlined, *QPDF_OPTIONS, candidate)
+    run('qpdf', '--check', candidate)
+    if run('pdffonts', candidate, capture=True).splitlines()[2:]:
+        raise ValueError('the print PDF still contains fonts')
+    if page_geometry(source) != page_geometry(candidate):
+        raise ValueError('the print PDF changed page count, rotation, or page boxes')
+
+
+def ebook(source, candidate, pandoc_options):
+    run('pandoc', source, '--to=epub3', '--table-of-contents', *pandoc_options, '-o', candidate)
+    run('epubcheck', candidate)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    for name in ('vectorize', 'ebook'):
+        command = commands.add_parser(name)
+        command.add_argument('input', type=Path)
+        command.add_argument('output', type=Path)
+        if name == 'ebook':
+            command.add_argument('pandoc_options', nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+
+    try:
+        source = args.input.resolve(strict=True)
+        output = args.output.resolve()
+        if source == output:
+            raise ValueError('choose an output path separate from the input')
+        tools = ('gs', 'qpdf', 'pdfinfo', 'pdffonts') if args.command == 'vectorize' else ('pandoc', 'epubcheck')
+        missing = [tool for tool in tools if not shutil.which(tool)]
+        if missing:
+            raise ValueError(f'install the required tools: {", ".join(missing)}')
+
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='.book-release-', dir=output.parent) as staging:
+            candidate = Path(staging) / ('publish.pdf' if args.command == 'vectorize' else 'book.epub')
+            if args.command == 'vectorize':
+                vectorize(source, candidate)
+            else:
+                ebook(source, candidate, args.pandoc_options)
+            os.replace(candidate, output)
+        print(f'Built {output}')
+    except (OSError, subprocess.CalledProcessError, ValueError) as error:
+        print(f'book-release: {error}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
