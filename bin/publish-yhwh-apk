@@ -15,6 +15,7 @@ from zipfile import BadZipFile, ZipFile
 HOST = "thedynamiclinker.com"
 APPS = {
     "adam": "yhwh-android.apk",
+    "files": "yhwh-files.apk",
     "health": "yhwh-health.apk",
     "alarm": "yhwh-alarm.apk",
 }
