@@ -18,6 +18,8 @@ APPS = {
     "files": "yhwh-files.apk",
     "health": "yhwh-health.apk",
     "alarm": "yhwh-alarm.apk",
+    "weboard": "weboard.apk",
+    "weather": "yhwh-weather.apk",
 }
 CHUNK_SIZE = 8 * 1024 * 1024
 
