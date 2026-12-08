@@ -16,8 +16,8 @@ GS_OPTIONS = [
     '-dAutoRotatePages=/None', '-sColorConversionStrategy=LeaveColorUnchanged',
     '-dDownsampleColorImages=false', '-dDownsampleGrayImages=false',
     '-dDownsampleMonoImages=false', '-dAutoFilterColorImages=false',
-    '-sColorImageFilter=FlateEncode', '-dAutoFilterGrayImages=false',
-    '-sGrayImageFilter=FlateEncode', '-dPassThroughJPEGImages=true',
+    '-dColorImageFilter=/FlateEncode', '-dAutoFilterGrayImages=false',
+    '-dGrayImageFilter=/FlateEncode', '-dPassThroughJPEGImages=true',
     '-dPassThroughJPXImages=true', '-dPreserveOverprintSettings=true',
     '-dPreserveAnnots=false',
 ]
@@ -43,8 +43,10 @@ def page_geometry(path):
 
 def vectorize(source, candidate):
     outlined = candidate.with_name('outlined.pdf')
-    run('gs', '-q', *GS_OPTIONS, f'-sOutputFile={outlined}', source)
-    run('qpdf', outlined, *QPDF_OPTIONS, candidate)
+    # Use the We The Nameless default print encoding.
+    run('gs', '-q', *GS_OPTIONS, '-dCompatibilityLevel=1.7', f'-sOutputFile={outlined}', source)
+    run('qpdf', '--empty', '--pages', outlined, '1-z', '--',
+        *QPDF_OPTIONS, '--object-streams=generate', candidate)
     run('qpdf', '--check', candidate)
     if run('pdffonts', candidate, capture=True).splitlines()[2:]:
         raise ValueError('the print PDF still contains fonts')
