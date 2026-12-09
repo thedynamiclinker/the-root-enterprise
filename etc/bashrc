@@ -23,6 +23,11 @@ else
     unset _root_prefixes
 fi
 
+for _root_dir in "$ROOT"/src/{logos-demos/logos-demos,the-third-mountain/the-third-mountain,the-third-mountain/yhwh}/bin; do
+    [[ ! -d $_root_dir ]] || _path_add PATH "$_root_dir"
+done
+unset _root_dir
+
 # Search the current directory first, then the parents of the places we use.
 export CDPATH=":$ROOT/src:$ROOT/src/thedynamiclinker:$ROOT/src/logos-demos:$ROOT/src/the-third-mountain"
 CDPATH+=":$ROOT/src/notarealdeveloper:$ROOT/src/shower-shoes:$ROOT/src/the-old-books:$ROOT/src/worse-is-better"

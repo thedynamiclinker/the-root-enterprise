@@ -1,5 +1,6 @@
 # Public Root Enterprise and notarealdeveloper repositories. get-root also discovers authorized private repositories.
 logos-demos/.github
+logos-demos/logos-demos
 logos-demos/logos-demos.github.io
 logos-demos/sudocode
 logos-demos/we-the-nameless
@@ -48,6 +49,7 @@ the-third-mountain/.github
 the-third-mountain/danger
 the-third-mountain/ix
 the-third-mountain/lord
+the-third-mountain/the-third-mountain
 the-third-mountain/the-third-mountain.github.io
 the-third-mountain/the-we-board
 the-third-mountain/vision
