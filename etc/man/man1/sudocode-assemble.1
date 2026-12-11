@@ -8,7 +8,7 @@ sudocode-assemble \- assemble a Sudocode volume from its Obsidian vault
 .IR path ]
 .RB [ \-\-build\-dir
 .IR path ]
-.RB [ "\-\-short | \-\-prefix"
+.RB [ "\-\-short | \-\-root\-volume | \-\-prefix"
 .IR path " | "
 .B \-\-base\-vault
 .IR path ]
@@ -33,6 +33,10 @@ The direct invocation defaults to \fIsrc/build\fR.
 .TP
 .B \-\-short
 Follow the README's reading path through \fI/root/bin/sleep\fR.
+.TP
+.B \-\-root\-volume
+Follow the README's reading path through sleep and reboot to the creation
+shell in \fI/boot/this\fR. Include the nearby reference notes.
 The Vol 0 build uses this option with \fImnt/root\fR.
 .TP
 .BI \-\-prefix " path"
