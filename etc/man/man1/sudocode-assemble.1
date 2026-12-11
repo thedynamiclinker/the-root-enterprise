@@ -9,6 +9,8 @@ sudocode-assemble \- assemble a Sudocode volume from its Obsidian vault
 .RB [ \-\-build\-dir
 .IR path ]
 .RB [ "\-\-short | \-\-prefix"
+.IR path " | "
+.B \-\-base\-vault
 .IR path ]
 .RB [ \-\-image\-transcripts ]
 .SH DESCRIPTION
@@ -35,7 +37,11 @@ The Vol 0 build uses this option with \fImnt/root\fR.
 .TP
 .BI \-\-prefix " path"
 Include notes under a vault prefix in pathname order and add a pathname index.
-The Vol 1 build uses \fB\-\-prefix /usr\fR with \fImnt/user\fR.
+.TP
+.BI \-\-base\-vault " path"
+Include notes with paths absent from the base vault, with a pathname index.
+The Vol 1 build uses \fImnt/root\fR as the base and reads \fImnt/user\fR.
+Shared notes and media in the users vault can still be referenced.
 .TP
 .B \-\-image\-transcripts
 Include draft OCR or ASCII annotations beside their source images.
