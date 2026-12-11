@@ -1,21 +1,48 @@
-.TH "SUDOCODE" 7 "2026-12-07" "Root Enterprise" "Project Manuals"
+.TH "SUDOCODE" 7 "2026-12-10" "Root Enterprise" "Project Manuals"
+.nh
 .SH NAME
-sudocode \- read, typeset, and install The Book of Roots
+sudocode \- read, typeset, and publish The Book of Roots and The Book of Users
 .SH DESCRIPTION
-Sudocode is The Book of Roots, a company handbook for developers arranged
-as a Unix-style Obsidian vault.
-The root \fIREADME.md\fR starts the reading, the vault holds linked notes,
-and \fIusr/share/dict/\fR holds the dictionary used by The Big LD Dict.
+Sudocode is a company handbook for developers arranged as Unix-style
+Obsidian vaults.
+The \fIlogos-demos/sudocode\fR repository holds the tools for typesetting
+the series.
+\fIthedynamiclinker/the-book-of-roots\fR holds the short reading path for
+Vol 0 (\fI/\fR).
+\fIthedynamiclinker/the-book-of-users\fR contains the root vault's content
+plus additional notes under \fIusr/\fR for Vol 1 (\fI/usr\fR).
+Each vault can be opened and published from Obsidian, starting with its
+\fIREADME.md\fR.
 .SH BUILD TARGETS
+Run these commands from the \fIlogos-demos/sudocode\fR checkout.
+.TP
+.B make clone
+Clone the two vaults into \fImnt/root\fR and \fImnt/user\fR.
+.TP
+.B make pull
+Clone any missing vault and fast-forward both checkouts.
+Book builds run this target before reading manuscript content.
 .TP
 .B make pdf
-Assemble the Markdown, typeset \fIsrc/sudocode.pdf\fR, and open it.
-Set \fBOPEN=true\fR to suppress the viewer.
+Assemble, typeset, and open Vol 0 as \fIsrc/sudocode.pdf\fR.
+Run \fBmake pdf VOLUME=1\fR to build and open
+\fIsrc/sudocode-usr.pdf\fR. Use \fBmake build-pdf\fR to build without a viewer.
 Set \fBIMAGE_TRANSCRIPTS=1\fR to print draft OCR and ASCII transcriptions
 beside the manuscript images.
 .TP
+.B make short
+Build and open Vol 0 as \fIsrc/sudocode-short.pdf\fR.
+.TP
+.B make publish
+Build the selected volume's vectorized PDF and checked EPUB in \fIruntime/\fR
+and include its KDP paperback pair in \fIpub/kdp/\fR for Vol 0.
+Select the volume with \fBVOLUME\fR.
+Use \fBmake publish-kdp\fR for the paperback pair when the selected volume
+fits the paper stock's page limit, or \fBmake cover\fR for the wrap.
+.TP
 .B make install
-Copy the dictionary and README under \fBPREFIX\fR, which defaults to
+Copy the dictionary from \fImnt/user/usr/share/dict/\fR and the README
+from \fImnt/root/\fR under \fBPREFIX\fR, which defaults to
 \fI/usr/local\fR.
 .TP
 .B make develop

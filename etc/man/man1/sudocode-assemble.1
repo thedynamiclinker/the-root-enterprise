@@ -1,16 +1,41 @@
-.TH "SUDOCODE-ASSEMBLE" 1 "2026-12-07" "Root Enterprise" "User Commands"
+.TH "SUDOCODE-ASSEMBLE" 1 "2026-12-10" "Root Enterprise" "User Commands"
+.nh
 .SH NAME
-sudocode-assemble \- assemble the Sudocode Obsidian vault for typesetting
+sudocode-assemble \- assemble a Sudocode volume from its Obsidian vault
 .SH SYNOPSIS
 .B python3 src/assemble.py
+.RB [ \-\-vault
+.IR path ]
+.RB [ \-\-build\-dir
+.IR path ]
+.RB [ "\-\-short | \-\-prefix"
+.IR path ]
 .RB [ \-\-image\-transcripts ]
 .SH DESCRIPTION
-From the vault root, assemble a Markdown manuscript at \fIsrc/build/story.md\fR,
-with staged figures under \fIsrc/build/images/\fR.
-The assembler starts with the vault README and adds notes in
-pathname order, converting wiki links into print navigation.
-The Makefile sends the result through Pandoc and LuaLaTeX.
+Run from the publication checkout to assemble \fIstory.md\fR and stage
+figures in \fIimages/\fR under the build directory.
+The assembler reads from the selected vault, converting wiki links into
+print navigation.
+Use \fBmake manuscript\fR for Vol 0 (\fI/\fR) or
+\fBmake manuscript VOLUME=1\fR for Vol 1 (\fI/usr\fR).
+These targets clone and update both vaults before assembly.
+The PDF build sends the resulting manuscript through Pandoc and LuaLaTeX.
 .SH OPTIONS
+.TP
+.BI \-\-vault " path"
+Read the Obsidian vault at \fIpath\fR. Defaults to \fImnt/root\fR.
+.TP
+.BI \-\-build\-dir " path"
+Write the manuscript and staged figures under \fIpath\fR.
+The direct invocation defaults to \fIsrc/build\fR.
+.TP
+.B \-\-short
+Follow the README's reading path through \fI/root/bin/sleep\fR.
+The Vol 0 build uses this option with \fImnt/root\fR.
+.TP
+.BI \-\-prefix " path"
+Include notes under a vault prefix in pathname order and add a pathname index.
+The Vol 1 build uses \fB\-\-prefix /usr\fR with \fImnt/user\fR.
 .TP
 .B \-\-image\-transcripts
 Include draft OCR or ASCII annotations beside their source images.
